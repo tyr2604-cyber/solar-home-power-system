@@ -6,13 +6,13 @@
 
 ### Stromausfallsichere Energie für eine Wohnung: Solar, Netz, ein selbst gebauter Lithium-Akku und ein Python-Gehirn, das vorausplant
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-35%20%2B%2010%20Browser-2ea44f)
 ![License](https://img.shields.io/badge/Lizenz-MIT-blue)
 ![Installs](https://img.shields.io/badge/installiert-3%20Haushalte-f5b82e)
 
-**[▶ Die Geschichte in 3 Minuten](https://OWNER.github.io/REPO/?lang=de#video)** · **[🌐 Projekt-Website](https://OWNER.github.io/REPO/?lang=de)** · **[📐 Hardware](docs/de/hardware.md)** · **[🧠 Software](docs/de/software.md)** · **[🛠 Bautagebuch](docs/de/build-log.md)**
+**[▶ Die Geschichte in 3 Minuten](https://tyr2604-cyber.github.io/solar-home-power-system/?lang=de#video)** · **[🌐 Projekt-Website](https://tyr2604-cyber.github.io/solar-home-power-system/?lang=de)** · **[📐 Hardware](docs/de/hardware.md)** · **[🧠 Software](docs/de/software.md)** · **[🛠 Bautagebuch](docs/de/build-log.md)**
 
 <img src="docs/assets/img/banner.jpg" alt="Solar-Heimkraftwerk: echte Fotos der Akkumodule, Pouchzellen, eines installierten Wechselrichters und der Module" width="900">
 
@@ -109,7 +109,7 @@ Das EMS glättet den Verbrauch (EMA, τ ≈ 1 h), prognostiziert Stunden und Tag
 ## Schnellstart (Software)
 
 ```bash
-git clone https://github.com/OWNER/REPO.git && cd REPO
+git clone https://github.com/tyr2604-cyber/solar-home-power-system.git && cd REPO
 pip install -e ".[dev]"        # oder: make install  (inkl. Website-Werkzeuge)
 
 solar-ems status --soc 0.65 --load 180       # Laufzeitprognose

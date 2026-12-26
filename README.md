@@ -6,13 +6,13 @@
 
 ### Blackout-proof energy for an apartment: solar, grid, a hand-built lithium battery and a Python brain that plans ahead
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-35%20%2B%2010%20browser-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Installs](https://img.shields.io/badge/installed-3%20homes-f5b82e)
 
-**[▶ Watch the 3-minute story](https://OWNER.github.io/REPO/#video)** · **[🌐 Project website](https://OWNER.github.io/REPO/)** · **[📐 Hardware](docs/en/hardware.md)** · **[🧠 Software](docs/en/software.md)** · **[🛠 Build log](docs/en/build-log.md)**
+**[▶ Watch the 3-minute story](https://tyr2604-cyber.github.io/solar-home-power-system/#video)** · **[🌐 Project website](https://tyr2604-cyber.github.io/solar-home-power-system/)** · **[📐 Hardware](docs/en/hardware.md)** · **[🧠 Software](docs/en/software.md)** · **[🛠 Build log](docs/en/build-log.md)**
 
 <img src="docs/assets/img/banner.jpg" alt="Home Solar Power Station: real photos of the battery modules, pouch cells, an installed inverter and the panels" width="900">
 
@@ -109,7 +109,7 @@ The EMS smooths the load (EMA, τ ≈ 1 h), forecasts hours and days of runtime,
 ## Quick start (software)
 
 ```bash
-git clone https://github.com/OWNER/REPO.git && cd REPO
+git clone https://github.com/tyr2604-cyber/solar-home-power-system.git && cd REPO
 pip install -e ".[dev]"        # or: make install  (also installs the website tooling)
 
 solar-ems status --soc 0.65 --load 180       # runtime forecast
