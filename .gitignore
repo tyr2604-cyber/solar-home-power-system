@@ -8,3 +8,6 @@ build/
 dist/
 *.csv
 tools/video/build/
+node_modules/
+test-results/
+playwright-report/

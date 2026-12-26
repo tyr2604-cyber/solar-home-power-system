@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-23%20passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-35%20%2B%2010%20browser-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Installs](https://img.shields.io/badge/installed-3%20homes-f5b82e)
 
@@ -110,13 +110,13 @@ The EMS smooths the load (EMA, τ ≈ 1 h), forecasts hours and days of runtime,
 
 ```bash
 git clone https://github.com/OWNER/REPO.git && cd REPO
-pip install -e ".[dev]"
+pip install -e ".[dev]"        # or: make install  (also installs the website tooling)
 
 solar-ems status --soc 0.65 --load 180       # runtime forecast
 solar-ems plan --soc 0.40 --window 2         # charge plan for a 2 h grid window
 solar-ems simulate --days 7 --csv week.csv   # a week of blackouts
 solar-ems autonomy                           # days on battery alone
-pytest -q                                    # 23 tests
+make check                                   # ruff, mypy --strict, pytest, ESLint, Playwright
 ```
 
 ```text
@@ -131,23 +131,28 @@ No grid, no sun, essential loads: 4.9 days
 ## Repository structure
 
 ```text
-├── src/solar_ems/        energy management package
-│   ├── controller.py     EnergyManager: one decision per tick
-│   ├── charging.py       outage-aware charge planner (BALANCED / FAST / thermal limits)
-│   ├── discharge.py      discharge governor with the protected 3-day reserve
-│   ├── estimator.py      load smoothing and runtime forecast
-│   ├── schedule.py       outage schedule model
-│   ├── simulator.py      battery + PV + household simulation
-│   └── __main__.py       CLI
-├── tests/                pytest suite (23 tests)
-├── tools/make_charts.py  regenerates the documentation charts
-├── tools/video/          code that produced the video (TTS, robot, renderer)
-├── docs/                 GitHub Pages website (EN/DE), photos, video, docs
-│   ├── index.html        scroll-driven site (GSAP ScrollTrigger + Lenis, vendored)
-│   ├── assets/site.js    i18n, scroll story, interactions
-│   ├── en/  de/          hardware, software, build log, safety
-│   └── video/            storyboard and subtitles
-└── .github/workflows/    CI: lint + tests on Python 3.10-3.12
+├── src/solar_ems/            typed energy-management package (mypy --strict, py.typed)
+│   ├── models.py             config / state / decision types
+│   ├── estimator.py          load smoothing and runtime forecast
+│   ├── charging.py           outage-aware charge planner (BALANCED / FAST / thermal limits)
+│   ├── discharge.py          discharge governor with the protected 3-day reserve
+│   ├── schedule.py           outage schedule model
+│   ├── controller.py         EnergyManager: one decision per tick
+│   ├── simulator.py          battery + PV + household simulation
+│   └── __main__.py           solar-ems CLI
+├── tests/                    pytest (35 tests, 98 %+ coverage)
+│   └── web/                  Playwright browser tests (desktop + mobile)
+├── docs/                     GitHub Pages site + documentation
+│   ├── index.html            static, scroll-driven site (no build step)
+│   ├── assets/css/site.css   cascade layers, design tokens
+│   ├── assets/js/            ES modules: main, i18n, ui/*, motion (lazy GSAP)
+│   ├── architecture.md       how the parts fit together, performance budget
+│   ├── adr/                  architecture decision records
+│   ├── en/  de/              hardware, software, build log, safety
+│   └── video/                storyboard (generated from the film's timing data)
+├── tools/                    chart generator, film pipeline (TTS, robot, renderer, music)
+├── Makefile                  make check = everything CI runs
+└── .github/workflows/ci.yml  Python 3.10–3.12 + website job
 ```
 
 ## Documentation
@@ -159,6 +164,17 @@ No grid, no sun, essential loads: 4.9 days
 | Build log: every step, in order | [build-log.md](docs/en/build-log.md) | [build-log.md](docs/de/build-log.md) |
 | Safety: what can go wrong and how it's prevented | [safety.md](docs/en/safety.md) | [safety.md](docs/de/safety.md) |
 | Video storyboard (second by second) | [storyboard.md](docs/video/storyboard.md) | |
+| Architecture and performance budget | [architecture.md](docs/architecture.md) | |
+| Decision records (why, not just what) | [docs/adr](docs/adr/) | |
+
+## Engineering quality
+
+| | |
+|---|---|
+| **Python** | `mypy --strict` clean · 35 tests · 98 %+ branch-aware coverage (CI gate 95 %) · ruff |
+| **Website** | ESLint · html-validate · 10 Playwright tests on desktop and mobile |
+| **Performance** | Lighthouse mobile: 93 performance · 96 accessibility · 100 best practices · 100 SEO · CLS 0 |
+| **Process** | CI on every push · pre-commit hooks · `make check` · decision records |
 
 ## Skills demonstrated
 

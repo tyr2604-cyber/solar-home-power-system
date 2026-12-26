@@ -18,7 +18,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "ruff>=0.4", "matplotlib>=3.7"]
+dev = ["pytest>=7", "pytest-cov>=5", "ruff>=0.4", "mypy>=1.10", "matplotlib>=3.7"]
 
 [project.scripts]
 solar-ems = "solar_ems.__main__:main"
@@ -26,9 +26,20 @@ solar-ems = "solar_ems.__main__:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+solar_ems = ["py.typed"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.coverage.run]
+source = ["solar_ems"]
+branch = true
 
 [tool.ruff]
 line-length = 110

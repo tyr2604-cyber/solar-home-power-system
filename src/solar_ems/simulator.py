@@ -42,7 +42,8 @@ def pv_power_w(t_h: float, peak_w: float = 1800.0, sunrise: float = 7.0,
     if not sunrise < hour < sunset:
         return 0.0
     x = (hour - sunrise) / (sunset - sunrise)
-    return peak_w * 0.8 * weather * math.sin(math.pi * x) ** 1.3  # 0.8 = real-world derate
+    shape: float = math.sin(math.pi * x) ** 1.3
+    return peak_w * 0.8 * weather * shape  # 0.8 = real-world derate
 
 
 @dataclass
@@ -84,11 +85,12 @@ def simulate(schedule: OutageSchedule | None, hours: float, soc0: float = 1.0,
         grid_on = schedule.grid_on(t) if schedule else False
         load = household_load_w(t, rng, essentials_only)
         pv = pv_power_w(t, pv_peak_w) if pv_peak_w > 0 else 0.0
+        window = schedule.current_window(t) if schedule else None
         state = SystemState(
             soc=soc, load_w=load, pv_w=pv,
             grid=GridState.ONLINE if grid_on else GridState.OUTAGE,
-            hours_until_outage=schedule.hours_until_outage(t) if (schedule and grid_on) else None,
-            grid_window_h=schedule.current_window(t).length_h if (schedule and grid_on) else None,
+            hours_until_outage=window.end_h - t if window else None,
+            grid_window_h=window.length_h if window else None,
         )
         d = em.tick(state, dt_h)
         if grid_on:

@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-23%20bestanden-2ea44f)
+![Tests](https://img.shields.io/badge/tests-35%20%2B%2010%20Browser-2ea44f)
 ![License](https://img.shields.io/badge/Lizenz-MIT-blue)
 ![Installs](https://img.shields.io/badge/installiert-3%20Haushalte-f5b82e)
 
@@ -110,33 +110,40 @@ Das EMS glättet den Verbrauch (EMA, τ ≈ 1 h), prognostiziert Stunden und Tag
 
 ```bash
 git clone https://github.com/OWNER/REPO.git && cd REPO
-pip install -e ".[dev]"
+pip install -e ".[dev]"        # oder: make install  (inkl. Website-Werkzeuge)
 
 solar-ems status --soc 0.65 --load 180       # Laufzeitprognose
 solar-ems plan --soc 0.40 --window 2         # Ladeplan für ein 2-h-Netzfenster
 solar-ems simulate --days 7 --csv week.csv   # eine Woche mit Abschaltungen
 solar-ems autonomy                           # Tage nur mit dem Akku
-pytest -q                                    # 23 Tests
+make check                                   # ruff, mypy --strict, pytest, ESLint, Playwright
 ```
 
 ## Aufbau des Repositorys
 
 ```text
-├── src/solar_ems/        Paket für das Energiemanagement
-│   ├── controller.py     EnergyManager: eine Entscheidung pro Takt
-│   ├── charging.py       Ladeplaner nach Abschaltplan (BALANCED / FAST / Temperaturgrenzen)
-│   ├── discharge.py      Entladebegrenzer mit geschützter 3-Tage-Reserve
-│   ├── estimator.py      Lastglättung und Laufzeitprognose
-│   ├── schedule.py       Modell des Abschaltplans
-│   ├── simulator.py      Simulation von Akku, PV und Haushalt
-│   └── __main__.py       Kommandozeile
-├── tests/                pytest-Suite (23 Tests)
-├── tools/make_charts.py  erzeugt die Diagramme der Dokumentation
-├── tools/video/          Code, der das Video erzeugt hat (TTS, Roboter, Renderer)
-├── docs/                 GitHub-Pages-Website (EN/DE), Fotos, Video, Doku
-│   ├── index.html        Scroll-Story-Website (GSAP ScrollTrigger + Lenis, lokal eingebunden)
-│   ├── assets/site.js    Übersetzung, Scroll-Animationen, Interaktion
-└── .github/workflows/    CI: Lint + Tests unter Python 3.10-3.12
+├── src/solar_ems/            typisiertes Energiemanagement-Paket (mypy --strict, py.typed)
+│   ├── models.py             Typen für Konfiguration, Zustand, Entscheidung
+│   ├── estimator.py          Lastglättung und Laufzeitprognose
+│   ├── charging.py           Ladeplaner nach Abschaltplan (BALANCED / FAST / thermal limits)
+│   ├── discharge.py          Entladebegrenzer mit geschützter 3-Tage-Reserve
+│   ├── schedule.py           Modell des Abschaltplans
+│   ├── controller.py         EnergyManager: eine Entscheidung pro Takt
+│   ├── simulator.py          Simulation von Akku, PV und Haushalt
+│   └── __main__.py           solar-ems CLI
+├── tests/                    pytest (35 tests, 98 %+ coverage)
+│   └── web/                  Playwright-Browsertests (Desktop + Mobil)
+├── docs/                     GitHub-Pages-Website + Dokumentation
+│   ├── index.html            statische Scroll-Story-Website (ohne Build-Schritt)
+│   ├── assets/css/site.css   Cascade Layers, Design-Tokens
+│   ├── assets/js/            ES modules: main, i18n, ui/*, motion (lazy GSAP)
+│   ├── architecture.md       Zusammenspiel der Teile, Performance-Budget
+│   ├── adr/                  Architektur-Entscheidungen (ADR)
+│   ├── en/  de/              Hardware, Software, Bautagebuch, Sicherheit
+│   └── video/                Storyboard (aus den Zeitdaten des Films erzeugt)
+├── tools/                    Diagramm-Generator, Film-Pipeline (TTS, Roboter, Renderer, Musik)
+├── Makefile                  make check = alles, was die CI prüft
+└── .github/workflows/ci.yml  Python 3.10–3.12 + Website-Job
 ```
 
 ## Dokumentation
@@ -147,6 +154,15 @@ pytest -q                                    # 23 Tests
 | Software: Algorithmen und Design | [software.md](docs/de/software.md) | [software.md](docs/en/software.md) |
 | Bautagebuch: jeder Schritt der Reihe nach | [build-log.md](docs/de/build-log.md) | [build-log.md](docs/en/build-log.md) |
 | Sicherheit: Risiken und Gegenmaßnahmen | [safety.md](docs/de/safety.md) | [safety.md](docs/en/safety.md) |
+
+## Technische Qualität
+
+| | |
+|---|---|
+| **Python** | `mypy --strict` ohne Fehler · 35 Tests · 98 %+ Abdeckung (CI-Grenze 95 %) · ruff |
+| **Website** | ESLint · html-validate · 10 Playwright-Tests auf Desktop und Mobil |
+| **Performance** | Lighthouse mobil: 93 Performance · 96 Barrierefreiheit · 100 Best Practices · 100 SEO · CLS 0 |
+| **Prozess** | CI bei jedem Push · Pre-commit-Hooks · `make check` · Entscheidungsprotokolle |
 
 ## Gezeigte Kompetenzen
 

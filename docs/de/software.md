@@ -59,7 +59,9 @@ Minutengenaues Modell von Akku, PV (sinusförmiger Tag, realistischer Abschlag),
 
 ## 5. Qualität
 
-- 23 pytest-Tests: Physik, Ladestrategie, Temperaturgrenzen, Entladebegrenzer, Abschaltplan, ganze Wochen
+- 35 pytest-Tests mit 99 % Zeilenabdeckung: Physik, Ladestrategie, Temperaturgrenzen, Entladebegrenzer, Abschaltplan, Kommandozeile, ganze Wochen
+- `mypy --strict` ohne Fehler, das Paket liefert `py.typed` mit
+- 10 Playwright-Browsertests für die Website (Desktop + Mobil)
 - `ruff`-Lint (pyflakes, bugbear, pyupgrade, isort)
 - GitHub-Actions-CI unter Python 3.10, 3.11 und 3.12
 - Typisierte Dataclasses, keine Laufzeitabhängigkeiten

@@ -1,0 +1,19 @@
+{
+  "name": "solar-home-power-system-site",
+  "private": true,
+  "description": "Tooling for the GitHub Pages site in docs/ (the site itself has no build step).",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8765 --directory docs",
+    "lint": "eslint docs/assets/js tests/web && html-validate docs/index.html",
+    "test": "playwright test",
+    "check": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@playwright/test": "^1.49.1",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "html-validate": "^9.1.0"
+  }
+}
