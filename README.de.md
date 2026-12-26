@@ -12,7 +12,7 @@
 ![License](https://img.shields.io/badge/Lizenz-MIT-blue)
 ![Installs](https://img.shields.io/badge/installiert-3%20Haushalte-f5b82e)
 
-**[▶ Die Geschichte in 3 Minuten](https://tyr2604-cyber.github.io/solar-home-power-system/?lang=de#video)** · **[🌐 Projekt-Website](https://tyr2604-cyber.github.io/solar-home-power-system/?lang=de)** · **[📐 Hardware](docs/de/hardware.md)** · **[🧠 Software](docs/de/software.md)** · **[🛠 Bautagebuch](docs/de/build-log.md)**
+**[▶ Die Geschichte in 3 Minuten](https://tyr2604-cyber.github.io/solar-home-power-system/?lang=de#film)** · **[🌐 Projekt-Website](https://tyr2604-cyber.github.io/solar-home-power-system/?lang=de)** · **[📐 Hardware](docs/de/hardware.md)** · **[🧠 Software](docs/de/software.md)** · **[🛠 Bautagebuch](docs/de/build-log.md)**
 
 <img src="docs/assets/img/banner.jpg" alt="Solar-Heimkraftwerk: echte Fotos der Akkumodule, Pouchzellen, eines installierten Wechselrichters und der Module" width="900">
 

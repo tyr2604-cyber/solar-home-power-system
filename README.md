@@ -12,7 +12,7 @@
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Installs](https://img.shields.io/badge/installed-3%20homes-f5b82e)
 
-**[▶ Watch the 3-minute story](https://tyr2604-cyber.github.io/solar-home-power-system/#video)** · **[🌐 Project website](https://tyr2604-cyber.github.io/solar-home-power-system/)** · **[📐 Hardware](docs/en/hardware.md)** · **[🧠 Software](docs/en/software.md)** · **[🛠 Build log](docs/en/build-log.md)**
+**[▶ Watch the 3-minute story](https://tyr2604-cyber.github.io/solar-home-power-system/#film)** · **[🌐 Project website](https://tyr2604-cyber.github.io/solar-home-power-system/)** · **[📐 Hardware](docs/en/hardware.md)** · **[🧠 Software](docs/en/software.md)** · **[🛠 Build log](docs/en/build-log.md)**
 
 <img src="docs/assets/img/banner.jpg" alt="Home Solar Power Station: real photos of the battery modules, pouch cells, an installed inverter and the panels" width="900">
 

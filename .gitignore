@@ -11,3 +11,6 @@ tools/video/build/
 node_modules/
 test-results/
 playwright-report/
+.coverage
+coverage.xml
+htmlcov/
