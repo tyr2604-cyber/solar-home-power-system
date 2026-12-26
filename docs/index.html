@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Solar Power Station: blackout-proof energy, built from scratch</title>
+<meta name="description" content="Solar panels, grid connection, a hand-built lithium battery and a Python energy manager that plans charging around scheduled blackouts. Up to 5 days of autonomy, installed in 3 homes.">
+<meta property="og:title" content="Home Solar Power Station">
+<meta property="og:description" content="Blackout-proof energy for an apartment: solar, grid, custom Li-ion battery, Python EMS.">
+<meta property="og:image" content="assets/video/poster.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='22' fill='%23f5b82e'/><g stroke='%23f5b82e' stroke-width='7' stroke-linecap='round'><path d='M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M20 80l9-9M71 29l9-9'/></g></svg>">
+<style>
+:root{
+  --bg:#0b1220;--bg2:#0f1828;--panel:#131d31;--line:rgba(255,255,255,.08);
+  --ink:#e6edf7;--muted:#8a97ad;--amber:#f5b82e;--cyan:#55e6ff;--green:#4dff8c;--red:#ff5a4d;--violet:#b38cff;
+  --r:20px;--max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);overflow-x:clip;color:var(--ink);font:17px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:
+  radial-gradient(1000px 600px at 70% -10%,rgba(245,184,46,.10),transparent 60%),
+  radial-gradient(900px 600px at -10% 30%,rgba(85,230,255,.06),transparent 60%),
+  linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/60px 60px,
+  linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/60px 60px;pointer-events:none;z-index:-1}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--amber),var(--cyan));z-index:60}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.top.scrolled{background:rgba(11,18,32,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;letter-spacing:.2px}
+.brand i{width:26px;height:26px;border-radius:50%;background:var(--amber);box-shadow:0 0 22px rgba(245,184,46,.6)}
+nav.top ul{display:flex;gap:4px;list-style:none;margin-left:auto}
+nav.top ul a{display:block;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:15px;font-weight:600;transition:.2s}
+nav.top ul a:hover,nav.top ul a.on{color:var(--ink);background:rgba(255,255,255,.06)}
+.gh{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:14px;transition:.2s}
+.gh:hover{border-color:var(--amber);color:var(--amber)}
+/* language switch on the side */
+.lang{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:16px;background:rgba(19,29,49,.88);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.lang button{all:unset;cursor:pointer;width:44px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.6px;color:var(--muted);transition:.2s}
+.lang button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.lang button[aria-pressed=true]{background:var(--amber);color:#111}
+.lang button:focus-visible{outline:2px solid var(--cyan)}
+/* hero */
+header.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--amber)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--amber)}
+h1{font-size:clamp(44px,6.4vw,84px);line-height:1.02;font-weight:850;letter-spacing:-1.5px;margin:18px 0 22px}
+h1 em{font-style:normal;color:var(--amber)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:#c3cede;max-width:600px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:14px;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;border:1px solid var(--line)}
+.btn.primary{background:var(--amber);color:#111;border-color:var(--amber);box-shadow:0 10px 30px rgba(245,184,46,.25)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(245,184,46,.35)}
+.btn.ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:700;border:1px solid var(--line);color:#c3cede;background:rgba(255,255,255,.03)}
+.robot{position:relative;justify-self:center}
+.robot img{width:min(420px,90%);margin:0 auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:bob 4s ease-in-out infinite}
+.robot::before{content:"";position:absolute;inset:12% 10% 20%;background:radial-gradient(circle,rgba(245,184,46,.18),transparent 65%);z-index:-1}
+.bubble{position:absolute;top:0;left:-18%;background:var(--panel);border:1px solid rgba(245,184,46,.4);padding:12px 16px;border-radius:16px 16px 16px 4px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pop .6s .8s both}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8) translateY(10px)}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none}
+.scroll-hint span{width:22px;height:34px;border:2px solid var(--muted);border-radius:12px;position:relative}
+.scroll-hint span::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--amber);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(10px);opacity:0}}
+@media (max-height:960px){.scroll-hint{display:none}}
+/* sections */
+section{padding:110px 0;position:relative}
+.sec-head{max-width:760px;margin-bottom:54px}
+.num{font-weight:800;color:var(--amber);font-size:14px;letter-spacing:2px}
+h2{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-1px;font-weight:850;margin:10px 0 16px}
+h3{font-size:22px;line-height:1.25;font-weight:800;margin-bottom:10px}
+.sub{color:#b5c1d3;font-size:19px}
+.muted{color:var(--muted)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:rgba(245,184,46,.35);transform:translateY(-3px)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.grid2>*,.stats>*,.feature>*{min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:18px;background:rgba(245,184,46,.12);border:1px solid rgba(245,184,46,.3)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+/* video */
+.video{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);background:#000;aspect-ratio:16/9}
+.video video{width:100%;height:100%;display:block}
+.vmeta{display:flex;flex-wrap:wrap;gap:22px;margin-top:18px;color:var(--muted);font-size:15px;font-weight:600}
+.vmeta a{color:var(--amber);text-decoration:none}
+/* problem timeline */
+.day{position:relative;height:74px;border-radius:14px;background:rgba(255,90,77,.16);border:1px solid rgba(255,90,77,.35);overflow:hidden;margin:24px 0 10px}
+.day b{position:absolute;top:0;bottom:0;background:rgba(77,255,140,.22);border-left:1px solid rgba(77,255,140,.5);border-right:1px solid rgba(77,255,140,.5);display:grid;place-items:center;font-weight:800;color:var(--green);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.in .day b{transform:scaleX(1)}
+.hours{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:600}
+.legend{display:flex;gap:22px;font-size:14px;font-weight:700;margin-top:18px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.goal{margin-top:34px;padding:24px 28px;border-radius:18px;border:1px solid rgba(245,184,46,.45);background:rgba(245,184,46,.07);font-size:22px;font-weight:800}
+.goal span{color:var(--amber)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{padding:28px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.stat .v{font-size:58px;font-weight:850;line-height:1;letter-spacing:-1px}
+.stat .u{font-size:20px;font-weight:800;margin-left:6px}
+.stat p{color:var(--muted);margin-top:10px;font-size:15px}
+/* diagram */
+.diagram{padding:26px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.diagram svg{width:100%;height:auto;display:block}
+.flow{stroke-dasharray:6 14;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.step{padding:22px;border-radius:16px;border:1px solid var(--line)}
+.step b{display:block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+/* feature rows */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:90px}
+.feature:last-child{margin-bottom:0}
+.feature.flip .media{order:2}
+.media{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.media.pad{padding:26px}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;border-radius:8px;background:rgba(85,230,255,.1);color:var(--cyan);margin-bottom:14px}
+ul.ticks{list-style:none;margin-top:16px}
+ul.ticks li{padding-left:30px;position:relative;margin:10px 0;color:#c9d3e2}
+ul.ticks li::before{content:"";position:absolute;left:0;top:9px;width:16px;height:10px;border-left:3px solid var(--amber);border-bottom:3px solid var(--amber);transform:rotate(-45deg)}
+.bars .row{display:grid;grid-template-columns:110px 1fr 70px;gap:14px;align-items:center;margin:16px 0;font-weight:700}
+.bars .track{height:16px;border-radius:9px;background:rgba(255,255,255,.06);overflow:hidden}
+.bars .fill{height:100%;border-radius:9px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .bars .fill{width:var(--w)}
+/* timeline */
+.timeline{position:relative;margin-left:12px}
+.timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--amber),var(--cyan),var(--violet))}
+.t-item{position:relative;padding:0 0 30px 40px}
+.t-item::before{content:"";position:absolute;left:-7px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--amber)}
+.t-item h4{font-size:19px;font-weight:800}
+.t-item h4 small{font-size:12px;letter-spacing:1.5px;color:var(--amber);margin-right:10px;font-weight:800}
+.t-item p{color:#b5c1d3;font-size:16px;margin-top:4px}
+.t-item .res{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;color:var(--green)}
+/* code */
+pre{background:#0a1020;border:1px solid var(--line);border-radius:18px;padding:22px 24px;overflow:auto;font:14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d8e1ee}
+pre .k{color:var(--violet)}pre .c{color:#6fdc9a}pre .s{color:#ffcf7a}pre .n{color:var(--cyan)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.mode{padding:24px;border-radius:18px;border:1px solid}
+.mode.b{border-color:rgba(77,255,140,.45);background:rgba(77,255,140,.06)}
+.mode.f{border-color:rgba(245,184,46,.5);background:rgba(245,184,46,.07)}
+.mode .w{font-size:14px;font-weight:700;color:var(--muted)}
+.mode .m{font-size:32px;font-weight:850;margin:4px 0 8px}
+.mode.b .m{color:var(--green)}.mode.f .m{color:var(--amber)}
+.figure{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.caption{font-size:14px;color:var(--muted);margin-top:10px}
+/* safety table */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+td:first-child{font-weight:800;width:30%}
+/* skills */
+.skills{display:flex;flex-wrap:wrap;gap:12px}
+.skills span{padding:12px 20px;border-radius:999px;font-weight:800;border:1px solid;font-size:16px}
+.note{margin-top:60px;padding:24px 28px;border-radius:18px;border:1px dashed rgba(255,255,255,.18);color:#b5c1d3;font-size:15.5px}
+footer{padding:60px 0 80px;border-top:1px solid var(--line);color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:22px}
+footer a:hover{color:var(--amber)}
+@media (max-width:980px){
+  nav.top ul{display:none}
+  .hero .wrap,.feature,.grid2{grid-template-columns:1fr}
+  .feature.flip .media{order:0}
+  .grid3,.steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr);gap:12px}
+  .stat{padding:20px}.stat .v{font-size:42px}.stat .u{font-size:16px;display:block;margin:6px 0 0}
+  .robot{order:-1}.robot img{width:240px}.bubble{left:0}
+  .lang{top:auto;bottom:18px;transform:none;flex-direction:row}
+  .modes{grid-template-columns:1fr}
+  .diagram{overflow-x:auto;padding:16px}.diagram svg{min-width:720px}
+  section{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i><span data-i18n="brand">Solar Station</span></a>
+    <ul>
+      <li><a href="#video" data-i18n="nav.video">Video</a></li>
+      <li><a href="#problem" data-i18n="nav.problem">Problem</a></li>
+      <li><a href="#architecture" data-i18n="nav.arch">Architecture</a></li>
+      <li><a href="#engineering" data-i18n="nav.eng">Engineering</a></li>
+      <li><a href="#software" data-i18n="nav.sw">Software</a></li>
+      <li><a href="#process" data-i18n="nav.process">Process</a></li>
+    </ul>
+    <a class="gh" id="ghlink" href="https://github.com/OWNER/REPO" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </div>
+</nav>
+
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true" title="English">EN</button>
+  <button type="button" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-i18n="hero.eyebrow">Power electronics · Batteries · Python</span>
+      <h1 data-i18n-html="hero.title">Blackouts happen.<br><em>Nobody notices.</em></h1>
+      <p class="lead" data-i18n="hero.lead">A home solar power station built from scratch: solar panels, a grid connection, a hand-built lithium battery and a Python energy manager that plans its charging around scheduled power cuts.</p>
+      <div class="cta">
+        <a class="btn primary" href="#video">▶ <span data-i18n="hero.watch">Watch the 3-minute story</span></a>
+        <a class="btn ghost" href="#architecture" data-i18n="hero.how">How it works ↓</a>
+      </div>
+      <div class="chips">
+        <span class="chip" data-i18n="chip.1">⚡ ~10 ms switchover</span>
+        <span class="chip" data-i18n="chip.2">🔋 up to 5 days autonomy</span>
+        <span class="chip" data-i18n="chip.3">🏠 3 homes</span>
+        <span class="chip" data-i18n="chip.4">🔧 5 inverters sold</span>
+      </div>
+    </div>
+    <div class="robot">
+      <div class="bubble" data-i18n="hero.bubble">Hi, I'm Volt. Let me show you around!</div>
+      <img src="assets/img/volt-robot.png" alt="Volt, the chrome engineer robot who narrates the project video" width="600" height="760">
+    </div>
+  </div>
+  <a class="scroll-hint" href="#video"><span></span><b data-i18n="hero.scroll">Scroll</b></a>
+</header>
+
+<section id="video">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">00</div>
+      <h2 data-i18n="video.title">The story in 3 minutes</h2>
+      <p class="sub" data-i18n="video.sub">Volt walks through every step: from the problem to the inverter rework, the battery builds, the software and the results. English narration with subtitles.</p>
+    </div>
+    <div class="video reveal">
+      <video controls preload="metadata" poster="assets/video/poster.jpg" playsinline>
+        <source src="assets/video/solar-story-720p.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="en" label="English" src="assets/video/subtitles.en.vtt">
+      </video>
+    </div>
+    <div class="vmeta reveal">
+      <span>⏱ 3:21</span><span>🎙 <span data-i18n="video.voice">English narration</span></span><span>💬 <span data-i18n="video.subs">English subtitles</span></span>
+      <a href="assets/video/solar-story-1080p.mp4" download data-i18n="video.dl">Download 1080p ↓</a>
+      <a href="https://github.com/OWNER/REPO/blob/main/docs/video/storyboard.md" class="repo-link" data-i18n="video.sb">Storyboard, second by second →</a>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">01</div>
+      <h2 data-i18n="problem.title">The problem: scheduled blackouts, every day</h2>
+      <p class="sub" data-i18n="problem.sub">Several outages a day. Sometimes the grid came back for four hours, sometimes for only two. Fridge, router, lights, laptop: everything went dark with it.</p>
+    </div>
+    <div class="reveal">
+      <div class="day">
+        <b style="left:0;width:16.66%">4 h</b>
+        <b style="left:33.33%;width:8.33%;transition-delay:.15s">2 h</b>
+        <b style="left:58.33%;width:16.66%;transition-delay:.3s">4 h</b>
+        <b style="left:87.5%;width:8.33%;transition-delay:.45s">2 h</b>
+      </div>
+      <div class="hours"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span></div>
+      <div class="legend"><span><i style="background:var(--green)"></i><span data-i18n="problem.on">grid on</span></span><span><i style="background:var(--red)"></i><span data-i18n="problem.off">outage</span></span></div>
+      <div class="goal"><span data-i18n="problem.goal1">Goal:</span> <span data-i18n="problem.goal2" style="color:var(--ink)">an outage you never notice. No flicker, no reboot, no counting hours.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="results" style="padding-top:20px">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><span class="v" style="color:var(--cyan)" data-count="10">0</span><span class="u">ms</span><p data-i18n="stat.1">switchover to battery, clean sine wave</p></div>
+      <div class="stat"><span class="v" style="color:var(--amber)" data-count="5">0</span><span class="u" data-i18n="u.days">days</span><p data-i18n="stat.2">autonomy at normal load, no charging at all</p></div>
+      <div class="stat"><span class="v" style="color:var(--green)" data-count="3">0</span><span class="u" data-i18n="u.homes">homes</span><p data-i18n="stat.3">my own, my grandmother's, a family friend's</p></div>
+      <div class="stat"><span class="v" style="color:var(--violet)" data-count="5">0</span><span class="u" data-i18n="u.inv">inverters</span><p data-i18n="stat.4">reworked and sold to DIY builders</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">02</div>
+      <h2 data-i18n="arch.title">How the system is built</h2>
+      <p class="sub" data-i18n="arch.sub">One hybrid inverter connects solar, grid, battery and home. The BMS protects every cell. The Python energy manager watches over everything.</p>
+    </div>
+    <div class="diagram reveal">
+      <svg viewBox="0 0 1100 460" role="img" aria-label="System architecture diagram">
+        <defs><filter id="g"><feGaussianBlur stdDeviation="6"/></filter></defs>
+        <g fill="none" stroke-width="3" stroke-linecap="round">
+          <path d="M290 95 H400 V200 H470" stroke="#f5b82e" opacity=".35"/><path class="flow" d="M290 95 H400 V200 H470" stroke="#f5b82e"/>
+          <path d="M290 305 H400 V240 H470" stroke="#4dff8c" opacity=".35"/><path class="flow" d="M290 305 H400 V240 H470" stroke="#4dff8c"/>
+          <path d="M700 220 H810" stroke="#55e6ff" opacity=".35"/><path class="flow" d="M700 220 H810" stroke="#55e6ff"/>
+          <path d="M585 268 V340" stroke="#f5b82e" opacity=".35"/><path class="flow" d="M585 340 V268" stroke="#f5b82e"/>
+          <path d="M810 385 H700" stroke="#b38cff" stroke-dasharray="8 8"/><path d="M925 340 V268" stroke="#b38cff" stroke-dasharray="8 8"/>
+        </g>
+        <g font-family="Inter,system-ui,sans-serif">
+          <g transform="translate(40,50)"><rect width="250" height="90" rx="18" fill="#131d31" stroke="#f5b82e" stroke-opacity=".5"/><circle cx="42" cy="45" r="13" fill="#f5b82e"/><text x="72" y="40" fill="#e6edf7" font-size="21" font-weight="800" data-i18n="d.pv">Solar PV</text><text x="72" y="66" fill="#8a97ad" font-size="15">~1.8 kWp bifacial</text></g>
+          <g transform="translate(40,260)"><rect width="250" height="90" rx="18" fill="#131d31" stroke="#4dff8c" stroke-opacity=".5"/><circle cx="42" cy="45" r="13" fill="#4dff8c"/><text x="72" y="40" fill="#e6edf7" font-size="21" font-weight="800" data-i18n="d.grid">Grid</text><text x="72" y="66" fill="#8a97ad" font-size="15" data-i18n="d.gridsub">scheduled windows</text></g>
+          <g transform="translate(470,172)"><rect width="230" height="96" rx="18" fill="#131d31" stroke="#55e6ff" stroke-opacity=".6"/><circle cx="40" cy="48" r="13" fill="#55e6ff"/><text x="68" y="42" fill="#e6edf7" font-size="21" font-weight="800" data-i18n="d.inv">Inverter</text><text x="68" y="68" fill="#8a97ad" font-size="15">5 kW · pure sine</text></g>
+          <g transform="translate(470,340)"><rect width="230" height="90" rx="18" fill="#131d31" stroke="#f5b82e" stroke-opacity=".5"/><circle cx="40" cy="45" r="13" fill="#f5b82e"/><text x="68" y="40" fill="#e6edf7" font-size="21" font-weight="800" data-i18n="d.bat">Battery + BMS</text><text x="68" y="66" fill="#8a97ad" font-size="15">14S · ~10 kWh</text></g>
+          <g transform="translate(810,172)"><rect width="250" height="96" rx="18" fill="#131d31" stroke="#e6edf7" stroke-opacity=".35"/><circle cx="42" cy="48" r="13" fill="#e6edf7"/><text x="72" y="42" fill="#e6edf7" font-size="21" font-weight="800" data-i18n="d.home">Home</text><text x="72" y="68" fill="#8a97ad" font-size="15" data-i18n="d.homesub">all circuits</text></g>
+          <g transform="translate(810,340)"><rect width="250" height="90" rx="18" fill="#131d31" stroke="#b38cff" stroke-opacity=".6"/><circle cx="42" cy="45" r="13" fill="#b38cff"/><text x="72" y="40" fill="#e6edf7" font-size="21" font-weight="800">Python EMS</text><text x="72" y="66" fill="#8a97ad" font-size="15" data-i18n="d.emssub">forecast · control</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><b style="color:var(--green)" data-i18n="s1.t">Grid on</b><span data-i18n="s1.d">The home runs from the grid; the battery charges with a strategy chosen from the window length.</span></div>
+      <div class="step"><b style="color:var(--red)" data-i18n="s2.t">Grid off</b><span data-i18n="s2.d">The inverter switches to the battery in about 10 ms. The EMS guards a 3-day reserve.</span></div>
+      <div class="step"><b style="color:var(--amber)" data-i18n="s3.t">Daytime</b><span data-i18n="s3.d">Solar carries the load and tops the battery up, so stored energy is left for the night.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="engineering">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">03</div>
+      <h2 data-i18n="eng.title">Engineering, piece by piece</h2>
+      <p class="sub" data-i18n="eng.sub">Off-the-shelf parts weren't good enough, so they were reworked.</p>
+    </div>
+
+    <div class="feature reveal">
+      <div class="media pad">
+        <svg viewBox="0 0 520 300" width="100%" role="img" aria-label="Output power versus battery voltage, stock and reworked inverter">
+          <g font-family="Inter,system-ui,sans-serif" font-size="13" fill="#8a97ad">
+            <line x1="50" y1="40" x2="500" y2="40" stroke="#ffffff10"/><line x1="50" y1="240" x2="500" y2="240" stroke="#ffffff22"/>
+            <text x="44" y="44" text-anchor="end">5 kW</text><text x="44" y="244" text-anchor="end">0</text>
+            <text x="50" y="268">58.8 V</text><text x="275" y="268" text-anchor="middle">50 V</text><text x="500" y="268" text-anchor="end">42 V</text>
+            <text x="275" y="292" text-anchor="middle" data-i18n="ch.x">battery voltage (full → empty)</text>
+          </g>
+          <polyline points="50,40 272,40 380,240 500,240" fill="none" stroke="#ff5a4d" stroke-width="4"/>
+          <polyline points="50,40 484,40 500,240" fill="none" stroke="#4dff8c" stroke-width="4"/>
+          <text x="300" y="120" fill="#ff5a4d" font-family="Inter,sans-serif" font-weight="800" font-size="15" data-i18n="ch.stock">stock: derates from 48 V</text>
+          <text x="250" y="30" fill="#4dff8c" font-family="Inter,sans-serif" font-weight="800" font-size="15" data-i18n="ch.mod">reworked: full power to 42 V</text>
+        </svg>
+      </div>
+      <div>
+        <span class="tag" data-i18n="f1.tag">Inverter rework</span>
+        <h3 data-i18n="f1.t">Full power down to an empty battery</h3>
+        <p class="muted" data-i18n="f1.d">Stock smart inverters start cutting power around 48 V, long before a 14S Li-ion pack is actually empty at 42 V. A third of the stored energy was only usable at reduced power.</p>
+        <ul class="ticks">
+          <li data-i18n="f1.l1">Voltage sensing and cut-off thresholds re-tuned for a 42–58.8 V window</li>
+          <li data-i18n="f1.l2">The inverter's cut-off now sits below the BMS, so the BMS owns the limits</li>
+          <li data-i18n="f1.l3">Same rework done on 5 more inverters for other builders</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature flip reveal">
+      <div class="media pad bars">
+        <h3 data-i18n="f2.ch">Continuous BMS current</h3>
+        <div class="row"><span data-i18n="f2.stock">stock</span><div class="track"><div class="fill" style="--w:66%;background:var(--muted)"></div></div><span>≈100 A</span></div>
+        <div class="row"><span data-i18n="f2.up">upgraded</span><div class="track"><div class="fill" style="--w:100%;background:var(--amber)"></div></div><span>≈150 A</span></div>
+        <p class="muted" style="margin-top:14px;font-size:15px" data-i18n="f2.note">Lower R<sub>DS(on)</sub> → less heat at the same load</p>
+      </div>
+      <div>
+        <span class="tag" data-i18n="f2.tag">BMS upgrade</span>
+        <h3 data-i18n="f2.t">Stronger MOSFETs, soldered by hand</h3>
+        <p class="muted" data-i18n="f2.d">The MOSFET bank on the stock BMS boards was the bottleneck: under high load it heated up and the BMS limited current.</p>
+        <ul class="ticks">
+          <li data-i18n="f2.l1">Stock MOSFETs desoldered with hot air and controlled preheating</li>
+          <li data-i18n="f2.l2">Replaced with higher-rated, lower-resistance parts</li>
+          <li data-i18n="f2.l3">About 1.5× continuous current, runs cooler</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature reveal">
+      <div class="media"><img src="assets/img/battery-build-v1.jpg" alt="Battery generation 1: cell modules in holders, insulation boards and nickel bus plates laid out before assembly" loading="lazy" width="957" height="969"></div>
+      <div>
+        <span class="tag" data-i18n="f3.tag">Battery · generation 1</span>
+        <h3 data-i18n="f3.t">Cylindrical cells, spot-welded</h3>
+        <p class="muted" data-i18n="f3.d">The first pack, laid out before assembly: cell modules in holders, glass-epoxy insulation boards and perforated nickel bus plates.</p>
+        <ul class="ticks">
+          <li data-i18n="f3.l1">14 parallel groups in series → 14S, 42–58.8 V</li>
+          <li data-i18n="f3.l2">Spot welding: milliseconds of current, almost no heat in the cell</li>
+          <li data-i18n="f3.l3">Copper + nickel on the high-current paths</li>
+          <li data-i18n="f3.l4">Terminals soldered in short, controlled heat bursts</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature flip reveal">
+      <div class="media pad">
+        <svg viewBox="0 0 520 280" width="100%" role="img" aria-label="Cylindrical cells versus LG pouch cells">
+          <g font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="15">
+            <text x="110" y="28" fill="#8a97ad" text-anchor="middle">v1</text>
+            <text x="370" y="28" fill="#f5b82e" text-anchor="middle">v2 · LG pouch</text>
+          </g>
+          <g fill="#4a5568">
+            <circle cx="40" cy="70" r="20"/><circle cx="85" cy="70" r="20"/><circle cx="130" cy="70" r="20"/><circle cx="175" cy="70" r="20"/>
+            <circle cx="40" cy="115" r="20"/><circle cx="85" cy="115" r="20"/><circle cx="130" cy="115" r="20"/><circle cx="175" cy="115" r="20"/>
+            <circle cx="40" cy="160" r="20"/><circle cx="85" cy="160" r="20"/><circle cx="130" cy="160" r="20"/><circle cx="175" cy="160" r="20"/>
+            <circle cx="40" cy="205" r="20"/><circle cx="85" cy="205" r="20"/><circle cx="130" cy="205" r="20"/><circle cx="175" cy="205" r="20"/>
+          </g>
+          <g fill="#f5b82e"><rect x="280" y="55" width="18" height="150" rx="4"/><rect x="304" y="55" width="18" height="150" rx="4"/><rect x="328" y="55" width="18" height="150" rx="4"/><rect x="352" y="55" width="18" height="150" rx="4"/><rect x="376" y="55" width="18" height="150" rx="4"/><rect x="400" y="55" width="18" height="150" rx="4"/><rect x="424" y="55" width="18" height="150" rx="4"/><rect x="448" y="55" width="18" height="150" rx="4"/></g>
+          <text x="260" y="260" fill="#8a97ad" font-family="Inter,sans-serif" font-size="14" text-anchor="middle" data-i18n="f4.ch">same energy, much smaller box</text>
+        </svg>
+      </div>
+      <div>
+        <span class="tag" data-i18n="f4.tag">Battery · generation 2</span>
+        <h3 data-i18n="f4.t">LG lithium-polymer pouch cells</h3>
+        <p class="muted" data-i18n="f4.d">The same family of technology as phone batteries, in high-capacity format. Flat cells stack densely and have short current paths.</p>
+        <ul class="ticks">
+          <li data-i18n="f4.l1">High current for long periods</li>
+          <li data-i18n="f4.l2">Runs cooler than 18650 / 21700 cells</li>
+          <li data-i18n="f4.l3">Much smaller enclosure for the same energy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="software">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">04</div>
+      <h2 data-i18n="sw.title">The brain: a Python energy manager</h2>
+      <p class="sub" data-i18n="sw.sub">It forecasts runtime, protects a 3-day reserve and plans charging around the outage schedule. Tested, linted and simulated.</p>
+    </div>
+    <div class="grid2 reveal">
+      <pre><span class="k">def</span> <span class="n">tick</span>(self, s: SystemState, dt) -&gt; Decision:
+    avg = self.load.update(s.load_w, dt)   <span class="c"># EMA, τ ≈ 1 h</span>
+    rt  = runtime_hours(bat, s.soc, avg - s.pv_w)
+
+    <span class="k">if</span> s.grid <span class="k">is</span> GridState.ONLINE:
+        plan = plan_charge(bat, s.soc,
+                           s.hours_until_outage,
+                           window_length_h=s.grid_window_h)
+        <span class="k">return</span> Decision(plan.mode, plan.current_a, ...)
+
+    <span class="c"># grid off: never touch the 3-day reserve</span>
+    gov = self.governor.step(s.soc, s.load_w, s.pv_w)
+    <span class="k">return</span> Decision(limit=gov.limit_w,
+                    shed=gov.shed_noncritical, ...)</pre>
+      <div>
+        <div class="card" style="margin-bottom:18px">
+          <h3 data-i18n="sw.c1t">Runtime forecast</h3>
+          <p class="muted" data-i18n="sw.c1d">Load smoothed with a one-hour moving average, so a kettle doesn't make the forecast jump. Output like "4 d 21 h", or "unlimited" when the sun covers everything.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="sw.c2t">3-day reserve</h3>
+          <p class="muted" data-i18n="sw.c2d">The battery is split into a protected 72-hour reserve for fridge, router and lights, and free energy for everything else. Load spikes can't eat the reserve.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:60px" class="reveal">
+      <h3 style="font-size:28px" data-i18n="sw.charge">It knows the outage schedule</h3>
+      <div class="modes">
+        <div class="mode b"><div class="w" data-i18n="m.b.w">4 h grid window</div><div class="m">BALANCED</div><div data-i18n="m.b.d">Moderate current spread over the window, cells stay cool, charge to 100 %.</div></div>
+        <div class="mode f"><div class="w" data-i18n="m.f.w">2 h grid window</div><div class="m">FAST</div><div data-i18n="m.f.d">Maximum current, fans + liquid cooling at full power, stop at 80 % to keep the cells cool.</div></div>
+      </div>
+      <div class="figure" style="margin-top:22px"><img src="assets/img/chart-schedule.png" alt="Simulated state of charge over three days with 4 h and 2 h grid windows" loading="lazy" width="1800" height="690"></div>
+      <p class="caption" data-i18n="sw.cap1">Simulated with the included model (python tools/make_charts.py).</p>
+    </div>
+
+    <div class="grid2 reveal" style="margin-top:60px;align-items:center">
+      <div class="figure"><img src="assets/img/chart-autonomy.png" alt="Simulated autonomy: 4.9 days at essential load without grid or sun" loading="lazy" width="1800" height="690"></div>
+      <div>
+        <h3 style="font-size:28px" data-i18n="sw.aut.t">Up to 5 days on battery alone</h3>
+        <p class="muted" data-i18n="sw.aut.d">At about 75 W of essential load (fridge, router, LED lights, phones and laptop), with no grid and no sun, the pack lasts 4.9 days. With sun it's practically unlimited.</p>
+        <ul class="ticks">
+          <li data-i18n="sw.q1">23 automated tests, CI on Python 3.10–3.12</li>
+          <li data-i18n="sw.q2">Command-line tool: status, plan, simulate, autonomy</li>
+          <li data-i18n="sw.q3">No runtime dependencies, typed dataclasses</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">05</div>
+      <h2 data-i18n="pr.title">The process, step by step</h2>
+      <p class="sub" data-i18n="pr.sub">From the first measurement to paying customers.</p>
+    </div>
+    <div class="timeline reveal" id="tl"></div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">06</div>
+      <h2 data-i18n="sf.title">Safety, designed in</h2>
+      <p class="sub" data-i18n="sf.sub">An overheated lithium cell is exactly how batteries fail. Every risk had a countermeasure.</p>
+    </div>
+    <div class="reveal" style="overflow-x:auto"><table id="safety-table"></table></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">07</div>
+      <h2 data-i18n="sk.title">Skills demonstrated</h2>
+    </div>
+    <div class="skills reveal" id="skills-list"></div>
+    <div class="note reveal" data-i18n="note">A note on the numbers: the station was built several times and evolved along the way. Component values describe the representative generation-2 configuration; charts are produced by the included simulator.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>☀️ <span data-i18n="ft">Home Solar Power Station · MIT License</span></span>
+    <span>
+      <a class="repo-link" href="https://github.com/OWNER/REPO" data-i18n="ft.code">Source code</a>
+      <a class="repo-link" href="https://github.com/OWNER/REPO/tree/main/docs/en" id="docslink" data-i18n="ft.docs">Documentation</a>
+      <a href="#top" data-i18n="ft.top">Back to top ↑</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+ en: {
+  "brand":"Solar Station","nav.video":"Video","nav.problem":"Problem","nav.arch":"Architecture","nav.eng":"Engineering","nav.sw":"Software","nav.process":"Process",
+  "hero.eyebrow":"Power electronics · Batteries · Python","hero.title":"Blackouts happen.<br><em>Nobody notices.</em>",
+  "hero.lead":"A home solar power station built from scratch: solar panels, a grid connection, a hand-built lithium battery and a Python energy manager that plans its charging around scheduled power cuts.",
+  "hero.watch":"Watch the 3-minute story","hero.how":"How it works ↓","hero.bubble":"Hi, I'm Volt. Let me show you around!","hero.scroll":"Scroll",
+  "chip.1":"⚡ ~10 ms switchover","chip.2":"🔋 up to 5 days autonomy","chip.3":"🏠 3 homes","chip.4":"🔧 5 inverters sold",
+  "video.title":"The story in 3 minutes","video.sub":"Volt walks through every step: from the problem to the inverter rework, the battery builds, the software and the results. English narration with subtitles.",
+  "video.voice":"English narration","video.subs":"English subtitles","video.dl":"Download 1080p ↓","video.sb":"Storyboard, second by second →",
+  "problem.title":"The problem: scheduled blackouts, every day","problem.sub":"Several outages a day. Sometimes the grid came back for four hours, sometimes for only two. Fridge, router, lights, laptop: everything went dark with it.",
+  "problem.on":"grid on","problem.off":"outage","problem.goal1":"Goal:","problem.goal2":"an outage you never notice. No flicker, no reboot, no counting hours.",
+  "stat.1":"switchover to battery, clean sine wave","stat.2":"autonomy at normal load, no charging at all","stat.3":"my own, my grandmother's, a family friend's","stat.4":"reworked and sold to DIY builders",
+  "u.days":"days","u.homes":"homes","u.inv":"inverters",
+  "arch.title":"How the system is built","arch.sub":"One hybrid inverter connects solar, grid, battery and home. The BMS protects every cell. The Python energy manager watches over everything.",
+  "d.pv":"Solar PV","d.grid":"Grid","d.gridsub":"scheduled windows","d.inv":"Inverter","d.bat":"Battery + BMS","d.home":"Home","d.homesub":"all circuits","d.emssub":"forecast · control",
+  "s1.t":"Grid on","s1.d":"The home runs from the grid; the battery charges with a strategy chosen from the window length.",
+  "s2.t":"Grid off","s2.d":"The inverter switches to the battery in about 10 ms. The EMS guards a 3-day reserve.",
+  "s3.t":"Daytime","s3.d":"Solar carries the load and tops the battery up, so stored energy is left for the night.",
+  "eng.title":"Engineering, piece by piece","eng.sub":"Off-the-shelf parts weren't good enough, so they were reworked.",
+  "ch.x":"battery voltage (full → empty)","ch.stock":"stock: derates from 48 V","ch.mod":"reworked: full power to 42 V",
+  "f1.tag":"Inverter rework","f1.t":"Full power down to an empty battery","f1.d":"Stock smart inverters start cutting power around 48 V, long before a 14S Li-ion pack is actually empty at 42 V. A third of the stored energy was only usable at reduced power.",
+  "f1.l1":"Voltage sensing and cut-off thresholds re-tuned for a 42–58.8 V window","f1.l2":"The inverter's cut-off now sits below the BMS, so the BMS owns the limits","f1.l3":"Same rework done on 5 more inverters for other builders",
+  "f2.ch":"Continuous BMS current","f2.stock":"stock","f2.up":"upgraded","f2.note":"Lower R<sub>DS(on)</sub> → less heat at the same load",
+  "f2.tag":"BMS upgrade","f2.t":"Stronger MOSFETs, soldered by hand","f2.d":"The MOSFET bank on the stock BMS boards was the bottleneck: under high load it heated up and the BMS limited current.",
+  "f2.l1":"Stock MOSFETs desoldered with hot air and controlled preheating","f2.l2":"Replaced with higher-rated, lower-resistance parts","f2.l3":"About 1.5× continuous current, runs cooler",
+  "f3.tag":"Battery · generation 1","f3.t":"Cylindrical cells, spot-welded","f3.d":"The first pack, laid out before assembly: cell modules in holders, glass-epoxy insulation boards and perforated nickel bus plates.",
+  "f3.l1":"14 parallel groups in series → 14S, 42–58.8 V","f3.l2":"Spot welding: milliseconds of current, almost no heat in the cell","f3.l3":"Copper + nickel on the high-current paths","f3.l4":"Terminals soldered in short, controlled heat bursts",
+  "f4.ch":"same energy, much smaller box","f4.tag":"Battery · generation 2","f4.t":"LG lithium-polymer pouch cells","f4.d":"The same family of technology as phone batteries, in high-capacity format. Flat cells stack densely and have short current paths.",
+  "f4.l1":"High current for long periods","f4.l2":"Runs cooler than 18650 / 21700 cells","f4.l3":"Much smaller enclosure for the same energy",
+  "sw.title":"The brain: a Python energy manager","sw.sub":"It forecasts runtime, protects a 3-day reserve and plans charging around the outage schedule. Tested, linted and simulated.",
+  "sw.c1t":"Runtime forecast","sw.c1d":"Load smoothed with a one-hour moving average, so a kettle doesn't make the forecast jump. Output like \"4 d 21 h\", or \"unlimited\" when the sun covers everything.",
+  "sw.c2t":"3-day reserve","sw.c2d":"The battery is split into a protected 72-hour reserve for fridge, router and lights, and free energy for everything else. Load spikes can't eat the reserve.",
+  "sw.charge":"It knows the outage schedule","m.b.w":"4 h grid window","m.b.d":"Moderate current spread over the window, cells stay cool, charge to 100 %.","m.f.w":"2 h grid window","m.f.d":"Maximum current, fans + liquid cooling at full power, stop at 80 % to keep the cells cool.",
+  "sw.cap1":"Simulated with the included model (python tools/make_charts.py).",
+  "sw.aut.t":"Up to 5 days on battery alone","sw.aut.d":"At about 75 W of essential load (fridge, router, LED lights, phones and laptop), with no grid and no sun, the pack lasts 4.9 days. With sun it's practically unlimited.",
+  "sw.q1":"23 automated tests, CI on Python 3.10–3.12","sw.q2":"Command-line tool: status, plan, simulate, autonomy","sw.q3":"No runtime dependencies, typed dataclasses",
+  "pr.title":"The process, step by step","pr.sub":"From the first measurement to paying customers.",
+  "sf.title":"Safety, designed in","sf.sub":"An overheated lithium cell is exactly how batteries fail. Every risk had a countermeasure.",
+  "sk.title":"Skills demonstrated",
+  "note":"A note on the numbers: the station was built several times and evolved along the way. Component values describe the representative generation-2 configuration; charts are produced by the included simulator.",
+  "ft":"Home Solar Power Station · MIT License","ft.code":"Source code","ft.docs":"Documentation","ft.top":"Back to top ↑",
+  "tl":[
+   ["Analysis","Logged the outage schedule and measured what the apartment really needs during an outage.","Essential load ≈ 75–90 W"],
+   ["Architecture","Hybrid inverter (PV + grid + UPS), a 48 V-class Li-ion pack, protection centred on the BMS.","One integrated system"],
+   ["Inverter rework","Voltage sensing and thresholds re-tuned for a 42–58.8 V window.","Full power to an almost empty pack"],
+   ["BMS upgrade","Hot-air rework: stock MOSFETs out, stronger parts in.","≈1.5× continuous current"],
+   ["Battery v1","Sorted cells, 14 parallel groups, insulation boards, nickel plates.","First working pack"],
+   ["Welding & soldering","Spot welding on every cell, copper + nickel paths, short soldering bursts on terminals.","Low resistance, no heat damage"],
+   ["Commissioning","BMS setup, balancing, load tests, switchover tests.","No device reboots during outages"],
+   ["Software","Python EMS: forecast, 3-day reserve, schedule-aware charging, cooling control.","Plans its own charging"],
+   ["Solar","Bifacial PV panels added.","Days run on the sun"],
+   ["Battery v2","Moved to compact LG Li-polymer pouch cells.","Smaller, stronger, cooler"],
+   ["Installations 2 & 3","Grandmother's apartment, then a family friend's home.","Runs without any user action"],
+   ["Inverter sales","Five inverters reworked for other builders' pack voltages.","First paying customers"]
+  ],
+  "sf":[["Risk","Countermeasure"],
+   ["Cell overheating during assembly","Spot welding on cells; soldering only on terminals, in short bursts"],
+   ["Over-charge / over-discharge","BMS cell-level cut-offs; inverter cut-off below the BMS; 8 % planning reserve"],
+   ["Over-current","Upgraded MOSFETs sized above the inverter rating; fused main cable"],
+   ["Heat during fast charge","FAST mode only in short windows, 80 % cap, max cooling, derating from 35 °C, pause at 45 °C"],
+   ["Charging in the cold","Blocked below 0 °C (lithium plating)"],
+   ["Short circuits","Insulated tools, insulation boards, pack built with the main path open"]],
+  "sk":["Power electronics","Li-ion battery design","BMS integration","SMD rework & soldering","Spot welding","Thermal management","Python","Control algorithms","Simulation & testing","CI/CD","Technical writing EN/DE","Real customers"]
+ },
+ de: {
+  "brand":"Solar-Kraftwerk","nav.video":"Video","nav.problem":"Problem","nav.arch":"Architektur","nav.eng":"Technik","nav.sw":"Software","nav.process":"Ablauf",
+  "hero.eyebrow":"Leistungselektronik · Akkus · Python","hero.title":"Der Strom fällt aus.<br><em>Niemand merkt es.</em>",
+  "hero.lead":"Ein Solar-Heimkraftwerk, von Grund auf selbst gebaut: Solarmodule, Netzanschluss, ein selbst gebauter Lithium-Akku und ein Python-Energiemanager, der das Laden nach dem Abschaltplan richtet.",
+  "hero.watch":"Die Geschichte in 3 Minuten","hero.how":"So funktioniert es ↓","hero.bubble":"Hallo, ich bin Volt. Ich führe dich herum!","hero.scroll":"Scrollen",
+  "chip.1":"⚡ ~10 ms Umschaltung","chip.2":"🔋 bis zu 5 Tage Autonomie","chip.3":"🏠 3 Haushalte","chip.4":"🔧 5 Wechselrichter verkauft",
+  "video.title":"Die Geschichte in 3 Minuten","video.sub":"Volt zeigt jeden Schritt: vom Problem über den Umbau des Wechselrichters und die Akkus bis zur Software und den Ergebnissen. Englischer Sprecher mit Untertiteln.",
+  "video.voice":"Englischer Sprecher","video.subs":"Englische Untertitel","video.dl":"1080p herunterladen ↓","video.sb":"Storyboard, Sekunde für Sekunde →",
+  "problem.title":"Das Problem: geplante Abschaltungen, jeden Tag","problem.sub":"Mehrere Stromausfälle am Tag. Mal kam das Netz für vier Stunden zurück, mal nur für zwei. Kühlschrank, Router, Licht, Laptop: alles ging mit aus.",
+  "problem.on":"Netz an","problem.off":"Abschaltung","problem.goal1":"Ziel:","problem.goal2":"ein Stromausfall, den man nicht bemerkt. Kein Flackern, kein Neustart, kein Stundenzählen.",
+  "stat.1":"Umschaltung auf den Akku, sauberer Sinus","stat.2":"Autonomie bei normalem Verbrauch, ganz ohne Laden","stat.3":"meine Wohnung, die meiner Großmutter, die eines Bekannten","stat.4":"umgebaut und an Selbstbauer verkauft",
+  "u.days":"Tage","u.homes":"Haushalte","u.inv":"Wechselrichter",
+  "arch.title":"So ist das System aufgebaut","arch.sub":"Ein Hybrid-Wechselrichter verbindet Solar, Netz, Akku und Wohnung. Das BMS schützt jede Zelle. Der Python-Energiemanager behält alles im Blick.",
+  "d.pv":"Solar-PV","d.grid":"Netz","d.gridsub":"geplante Fenster","d.inv":"Wechselrichter","d.bat":"Akku + BMS","d.home":"Wohnung","d.homesub":"alle Stromkreise","d.emssub":"Prognose · Steuerung",
+  "s1.t":"Netz an","s1.d":"Die Wohnung läuft am Netz; der Akku lädt mit einer Strategie, die sich nach der Fensterlänge richtet.",
+  "s2.t":"Netz aus","s2.d":"Der Wechselrichter schaltet in ca. 10 ms auf den Akku. Das EMS schützt eine 3-Tage-Reserve.",
+  "s3.t":"Tagsüber","s3.d":"Die Sonne trägt den Verbrauch und lädt den Akku nach, damit die Energie für die Nacht bleibt.",
+  "eng.title":"Technik, Stück für Stück","eng.sub":"Serienteile waren nicht gut genug, also wurden sie umgebaut.",
+  "ch.x":"Akkuspannung (voll → leer)","ch.stock":"Serie: drosselt ab 48 V","ch.mod":"umgebaut: volle Leistung bis 42 V",
+  "f1.tag":"Umbau Wechselrichter","f1.t":"Volle Leistung bis zum leeren Akku","f1.d":"Serien-Smart-Wechselrichter drosseln ab etwa 48 V, lange bevor ein 14S-Li-Ionen-Akku bei 42 V wirklich leer ist. Ein Drittel der Energie war nur mit reduzierter Leistung nutzbar.",
+  "f1.l1":"Spannungserfassung und Abschaltschwellen auf 42–58,8 V abgestimmt","f1.l2":"Die Abschaltung des Wechselrichters liegt unter der des BMS, das BMS bestimmt die Grenzen","f1.l3":"Derselbe Umbau an 5 weiteren Wechselrichtern für andere Selbstbauer",
+  "f2.ch":"Dauerstrom des BMS","f2.stock":"Serie","f2.up":"aufgerüstet","f2.note":"Niedrigerer R<sub>DS(on)</sub> → weniger Wärme bei gleicher Last",
+  "f2.tag":"BMS-Upgrade","f2.t":"Stärkere MOSFETs, von Hand gelötet","f2.d":"Die MOSFETs auf den Serien-BMS-Platinen waren der Engpass: Unter hoher Last wurden sie heiß, und das BMS begrenzte den Strom.",
+  "f2.l1":"Serien-MOSFETs mit Heißluft und kontrolliertem Vorheizen ausgelötet","f2.l2":"Durch Bauteile mit höherem Nennstrom und geringerem Widerstand ersetzt","f2.l3":"Etwa 1,5-facher Dauerstrom, läuft kühler",
+  "f3.tag":"Akku · Generation 1","f3.t":"Zylindrische Zellen, punktgeschweißt","f3.d":"Der erste Akku vor der Montage: Zellmodule in Haltern, Isolierplatten aus Glas-Epoxid und gelochte Nickel-Verbinder.",
+  "f3.l1":"14 Parallelgruppen in Reihe → 14S, 42–58,8 V","f3.l2":"Punktschweißen: Strom nur für Millisekunden, kaum Wärme in der Zelle","f3.l3":"Kupfer + Nickel auf den Hochstrompfaden","f3.l4":"Anschlüsse mit kurzen, kontrollierten Wärmeimpulsen gelötet",
+  "f4.ch":"gleiche Energie, viel kleineres Gehäuse","f4.tag":"Akku · Generation 2","f4.t":"LG-Lithium-Polymer-Pouchzellen","f4.d":"Dieselbe Technologiefamilie wie Smartphone-Akkus, im Großformat. Flache Zellen lassen sich dicht stapeln und haben kurze Strompfade.",
+  "f4.l1":"Lange hoher Strom","f4.l2":"Läuft kühler als 18650- / 21700-Zellen","f4.l3":"Viel kleineres Gehäuse bei gleicher Energie",
+  "sw.title":"Das Gehirn: ein Python-Energiemanager","sw.sub":"Er prognostiziert die Laufzeit, schützt eine 3-Tage-Reserve und plant das Laden nach dem Abschaltplan. Getestet, gelintet und simuliert.",
+  "sw.c1t":"Laufzeitprognose","sw.c1d":"Die Last wird über eine Stunde gemittelt, damit ein Wasserkocher die Prognose nicht springen lässt. Ausgabe wie „4 d 21 h“ oder „unbegrenzt“, wenn die Sonne alles deckt.",
+  "sw.c2t":"3-Tage-Reserve","sw.c2d":"Der Akku ist geteilt: eine geschützte 72-Stunden-Reserve für Kühlschrank, Router und Licht, und freie Energie für alles andere. Lastspitzen können die Reserve nicht aufbrauchen.",
+  "sw.charge":"Er kennt den Abschaltplan","m.b.w":"4-h-Netzfenster","m.b.d":"Moderater Strom über das ganze Fenster, die Zellen bleiben kühl, Laden bis 100 %.","m.f.w":"2-h-Netzfenster","m.f.d":"Maximaler Strom, Lüfter + Wasserkühlung auf voller Leistung, Stopp bei 80 %, damit die Zellen kühl bleiben.",
+  "sw.cap1":"Simuliert mit dem enthaltenen Modell (python tools/make_charts.py).",
+  "sw.aut.t":"Bis zu 5 Tage nur mit dem Akku","sw.aut.d":"Bei etwa 75 W Grundlast (Kühlschrank, Router, LED-Licht, Handys und Laptop) hält der Akku ohne Netz und ohne Sonne 4,9 Tage. Mit Sonne praktisch unbegrenzt.",
+  "sw.q1":"23 automatische Tests, CI unter Python 3.10–3.12","sw.q2":"Kommandozeile: status, plan, simulate, autonomy","sw.q3":"Keine Laufzeitabhängigkeiten, typisierte Dataclasses",
+  "pr.title":"Der Ablauf, Schritt für Schritt","pr.sub":"Von der ersten Messung bis zu zahlenden Kunden.",
+  "sf.title":"Sicherheit von Anfang an","sf.sub":"Eine überhitzte Lithiumzelle ist genau der Weg, auf dem Akkus versagen. Für jedes Risiko gab es eine Gegenmaßnahme.",
+  "sk.title":"Gezeigte Kompetenzen",
+  "note":"Hinweis zu den Zahlen: Die Anlage wurde mehrfach gebaut und hat sich weiterentwickelt. Die Bauteilwerte beschreiben die repräsentative Konfiguration der Generation 2; die Diagramme stammen aus dem enthaltenen Simulator.",
+  "ft":"Solar-Heimkraftwerk · MIT-Lizenz","ft.code":"Quellcode","ft.docs":"Dokumentation","ft.top":"Nach oben ↑",
+  "tl":[
+   ["Analyse","Abschaltplan protokolliert und gemessen, was die Wohnung bei Stromausfall wirklich braucht.","Grundlast ≈ 75–90 W"],
+   ["Architektur","Hybrid-Wechselrichter (PV + Netz + USV), Li-Ionen-Akku der 48-V-Klasse, Schutzkonzept rund um das BMS.","Ein integriertes System"],
+   ["Umbau Wechselrichter","Spannungserfassung und Schwellen auf ein Fenster von 42–58,8 V abgestimmt.","Volle Leistung bis fast leer"],
+   ["BMS-Upgrade","Heißluft-Rework: Serien-MOSFETs raus, stärkere rein.","≈1,5-facher Dauerstrom"],
+   ["Akku v1","Zellen sortiert, 14 Parallelgruppen, Isolierplatten, Nickel-Verbinder.","Erster funktionierender Akku"],
+   ["Schweißen & Löten","Jede Zelle punktgeschweißt, Kupfer + Nickel, kurze Lötimpulse an den Anschlüssen.","Geringer Widerstand, keine Wärmeschäden"],
+   ["Inbetriebnahme","BMS-Einrichtung, Zellausgleich, Last- und Umschalttests.","Kein Gerät startet neu"],
+   ["Software","Python-EMS: Prognose, 3-Tage-Reserve, Laden nach Plan, Kühlungssteuerung.","Plant sein Laden selbst"],
+   ["Solar","Bifaziale PV-Module ergänzt.","Tage laufen mit der Sonne"],
+   ["Akku v2","Umstieg auf kompakte LG-Lithium-Polymer-Pouchzellen.","Kleiner, stärker, kühler"],
+   ["Installationen 2 & 3","Wohnung der Großmutter, dann bei einem Bekannten der Familie.","Läuft ohne jede Bedienung"],
+   ["Verkauf von Wechselrichtern","Fünf Wechselrichter für die Akkuspannungen anderer Selbstbauer umgebaut.","Erste zahlende Kunden"]
+  ],
+  "sf":[["Risiko","Gegenmaßnahme"],
+   ["Überhitzung der Zellen bei der Montage","Punktschweißen an Zellen; Löten nur an Anschlüssen, mit kurzen Impulsen"],
+   ["Über- / Tiefentladung","Zellgenaue BMS-Abschaltung; Wechselrichter schaltet unter dem BMS ab; 8 % Planungsreserve"],
+   ["Überstrom","Aufgerüstete MOSFETs über der Wechselrichterleistung ausgelegt; abgesichertes Hauptkabel"],
+   ["Wärme beim Schnellladen","FAST nur in kurzen Fenstern, Grenze 80 %, maximale Kühlung, Drosselung ab 35 °C, Pause bei 45 °C"],
+   ["Laden bei Kälte","Gesperrt unter 0 °C (Lithium-Plating)"],
+   ["Kurzschlüsse","Isoliertes Werkzeug, Isolierplatten, Aufbau mit offenem Hauptpfad"]],
+  "sk":["Leistungselektronik","Li-Ionen-Akkudesign","BMS-Integration","SMD-Rework & Löten","Punktschweißen","Thermomanagement","Python","Regelalgorithmen","Simulation & Tests","CI/CD","Technische Doku DE/EN","Echte Kunden"]
+ }
+};
+const SKILL_COLORS=["#55e6ff","#f5b82e","#4dff8c","#ff5a4d","#f5b82e","#55e6ff","#b38cff","#b38cff","#4dff8c","#8a97ad","#e6edf7","#f5b82e"];
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function setLang(lang){
+  if(!I18N[lang]) lang="en";
+  const d=I18N[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=d[el.dataset.i18n]; if(v!==undefined){ if(/<sub>/.test(v)) el.innerHTML=v; else el.textContent=v; }});
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{const v=d[el.dataset.i18nHtml]; if(v!==undefined) el.innerHTML=v;});
+  document.getElementById("tl").innerHTML=d.tl.map((r,i)=>`<div class="t-item"><h4><small>${String(i+1).padStart(2,"0")}</small>${esc(r[0])}</h4><p>${esc(r[1])}</p><span class="res">→ ${esc(r[2])}</span></div>`).join("");
+  document.getElementById("safety-table").innerHTML=`<thead><tr><th>${esc(d.sf[0][0])}</th><th>${esc(d.sf[0][1])}</th></tr></thead><tbody>`+d.sf.slice(1).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")+"</tbody>";
+  document.getElementById("skills-list").innerHTML=d.sk.map((s,i)=>`<span style="border-color:${SKILL_COLORS[i]}66;background:${SKILL_COLORS[i]}14">${esc(s)}</span>`).join("");
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  document.getElementById("docslink").href=REPO+"/tree/main/docs/"+lang;
+  document.title = lang==="de" ? "Solar-Heimkraftwerk: stromausfallsichere Energie, selbst gebaut" : "Home Solar Power Station: blackout-proof energy, built from scratch";
+  try{localStorage.setItem("lang",lang)}catch(e){}
+  const u=new URL(location); if(lang==="en") u.searchParams.delete("lang"); else u.searchParams.set("lang",lang); history.replaceState(null,"",u);
+}
+// repository URL derived from the GitHub Pages address (owner.github.io/repo)
+const REPO=(()=>{const h=location.hostname, p=location.pathname.split("/").filter(Boolean);
+  if(h.endsWith(".github.io")) return `https://github.com/${h.split(".")[0]}/${p[0]||""}`.replace(/\/$/,"");
+  return "https://github.com/OWNER/REPO";})();
+document.querySelectorAll('a[href^="https://github.com/OWNER/REPO"]').forEach(a=>a.href=a.href.replace("https://github.com/OWNER/REPO",REPO));
+
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+let start="en"; const q=new URLSearchParams(location.search).get("lang");
+if(q) start=q; else { try{ start=localStorage.getItem("lang")||"en"; }catch(e){} }
+setLang(start);
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add("in");
+  e.target.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count,t0=performance.now();
+    const step=t=>{const k=Math.min(1,(t-t0)/1200); el.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step)}; requestAnimationFrame(step)});
+  io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+// nav state, progress, active section
+const nav=document.getElementById("nav"), bar=document.getElementById("progress");
+const links=[...document.querySelectorAll("nav.top ul a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+function onScroll(){const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?y/h*100:0)+"%"; nav.classList.toggle("scrolled",y>20);
+  let cur=-1; secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<innerHeight*.4) cur=i; });
+  links.forEach((a,i)=>a.classList.toggle("on",i===cur));}
+addEventListener("scroll",onScroll,{passive:true}); onScroll();
+</script>
+</body>
+</html>
