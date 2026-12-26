@@ -83,9 +83,14 @@ def make_bg():
 
 BGS = make_bg()
 IMG = {
-    'v1': load_img(f'{REPO}/docs/assets/img/battery-build-v1.jpg'),
-    'v1w': load_img(f'{REPO}/docs/assets/img/battery-build-v1-wide.jpg'),
-    'panel': load_img(f'{REPO}/docs/assets/img/solar-panel-bifacial.png'),
+    'layout': load_img(f'{REPO}/docs/assets/img/pack-layout.jpg'),
+    'modules': load_img(f'{REPO}/docs/assets/img/modules-welded.jpg'),
+    'copper': load_img(f'{REPO}/docs/assets/img/copper-strip.jpg'),
+    'pouch': load_img(f'{REPO}/docs/assets/img/pouch-cells.jpg'),
+    'panels': load_img(f'{REPO}/docs/assets/img/panels.jpg'),
+    'invA': load_img(f'{REPO}/docs/assets/img/inverter-a.jpg'),
+    'invB': load_img(f'{REPO}/docs/assets/img/inverter-b.jpg'),
+    'invC': load_img(f'{REPO}/docs/assets/img/inverter-c.jpg'),
     'sched': load_img(f'{REPO}/docs/assets/img/chart-schedule.png', 1500),
     'auton': load_img(f'{REPO}/docs/assets/img/chart-autonomy.png', 1100),
 }
@@ -103,6 +108,26 @@ def blit(c, surf, x, y, w=None, a=1.0, radius=0):
     c.paint_with_alpha(a)
     c.restore()
     return sw * sc, sh * sc
+
+
+def cover(c, surf, x, y, w, h, zoom=1.0, a=1.0, r=24, fx=.5, fy=.5, border=True):
+    """draw surf to fill the box (object-fit: cover), zoomed around (fx, fy)"""
+    if a <= 0: return
+    sw, sh = surf.get_width(), surf.get_height()
+    sc = max(w / sw, h / sh) * zoom
+    c.save(); rrect(c, x, y, w, h, r); c.clip()
+    c.translate(x + w / 2, y + h / 2); c.scale(sc, sc)
+    c.translate(-sw * fx, -sh * fy)
+    c.set_source_surface(surf, 0, 0); c.get_source().set_filter(cairo.FILTER_GOOD); c.paint_with_alpha(a)
+    c.restore()
+    if border:
+        rrect(c, x, y, w, h, r); c.set_line_width(2); rgba(c, (1, 1, 1), .12 * a); c.stroke()
+
+
+def marker(c, x, y, t, a, col=AMBER):
+    if a <= 0: return
+    c.arc(x, y, 11, 0, 2 * math.pi); rgba(c, col, a); c.fill()
+    c.arc(x, y, 20 + 6 * math.sin(t * 5), 0, 2 * math.pi); c.set_line_width(3); rgba(c, col, .6 * a); c.stroke()
 
 
 def panel(c, x, y, w, h, a=1.0, r=22, border=None):
@@ -194,7 +219,7 @@ def sc_hook(c, t, D, m):
     elif t < back:
         text(c, 'GRID  OUTAGE', W / 2, 920, 34, RED, True, 'center', a=1)
     else:
-        text(c, 'BATTERY  ·  0 ms  INTERRUPTION', W / 2, 920, 34, AMBER, True, 'center', a=ramp(t, back, back + .4))
+        text(c, 'BATTERY  ·  ~10 ms  ·  NO FLICKER', W / 2, 920, 34, AMBER, True, 'center', a=ramp(t, back, back + .4))
     # dim overlay during outage
     if cut <= t < back + .5:
         c.rectangle(0, 0, W, H); rgba(c, (0, 0, 0), .45 * (1 - lit)); c.fill()
@@ -250,7 +275,7 @@ def sc_arch(c, t, D, m):
     label(c, 2, 'Architecture', t)
     heading(c, 'How the system is built', t)
     nodes = {
-        'pv': (120, 300, 'Solar PV', '~1.8 kWp bifacial', AMBER, 2.1),
+        'pv': (120, 300, 'Solar PV', '~1.8 kWp', AMBER, 2.1),
         'grid': (120, 560, 'Grid', 'scheduled windows', GREEN, 2.8),
         'inv': (760, 420, 'Hybrid inverter', '5 kW · pure sine', CYAN, 3.6),
         'bat': (760, 700, 'Li-ion battery', '14S · ~10 kWh · BMS', AMBER, 5.3),
@@ -360,92 +385,65 @@ def sc_v1(c, t, D, m):
     label(c, 5, 'Battery v1', t)
     heading(c, 'Generation 1 — cylindrical cells', t, size=56)
     a = ramp(t, .3, .9)
-    z = 1.0 + .06 * t / D
-    c.save()
-    rrect(c, 90, 280, 1000, 620, 26); c.clip()
-    iw = IMG['v1w'].get_width()
-    sc_ = 1000 / iw * z
-    c.translate(90 + 500, 280 + 310); c.scale(sc_, sc_); c.translate(-iw / 2, -IMG['v1w'].get_height() / 2)
-    c.set_source_surface(IMG['v1w'], 0, 0); c.paint_with_alpha(a)
-    c.restore()
-    rrect(c, 90, 280, 1000, 620, 26); c.set_line_width(2); rgba(c, (1, 1, 1), .12 * a); c.stroke()
-    callouts = [('cells in holders', 2.6, (300, 520)), ('insulation sheets', 5.5, (620, 640)), ('nickel bus plates', 6.6, (920, 600))]
-    for s, st, (px, py) in callouts:
-        aa = ramp(t, st, st + .4)
-        c.arc(px, py, 12, 0, 2 * math.pi); rgba(c, AMBER, aa); c.fill()
-        c.arc(px, py, 22 + 6 * math.sin(t * 5), 0, 2 * math.pi); c.set_line_width(3); rgba(c, AMBER, .6 * aa); c.stroke()
-    for i, (s, st, _) in enumerate(callouts):
-        bullet(c, s, 1180, 420 + i * 90, t, st, 36)
-    bullet(c, '14 parallel groups → 14S', 1180, 690, t, 7.9, 36, MUTED, CYAN)
+    # real photo of the parts laid out (957x969, ~square)
+    x, y, w, h = 90, 270, 640, 648
+    cover(c, IMG['layout'], x, y, w, h, zoom=1.0 + .05 * t / D, a=a)
+    # markers placed on the real objects (relative to photo): cells, insulation boards, nickel plates
+    pts = [('cells in holders', 2.6, (.17, .45)), ('insulation sheets', 5.5, (.50, .62)), ('nickel bus plates', 6.6, (.80, .62))]
+    for s_, st, (fx, fy) in pts:
+        marker(c, x + w * fx, y + h * fy, t, ramp(t, st, st + .4))
+    for i, (s_, st, _) in enumerate(pts):
+        bullet(c, s_, 820, 420 + i * 90, t, st, 36)
+    bullet(c, '14 parallel groups → 14S, 42–58.8 V', 820, 690, t, 7.9, 32, MUTED, CYAN)
 
 
 def sc_weld(c, t, D, m):
     label(c, 6, 'Assembly', t)
     heading(c, 'Spot welding & controlled soldering', t, size=56)
-    ox, oy = 170, 330
-    cols, rows, r = 8, 5, 42
     a = ramp(t, .3, .8)
-    for i in range(cols):
-        for j in range(rows):
-            x, y = ox + i * 100, oy + j * 100
-            c.arc(x + 50, y + 50, r, 0, 2 * math.pi); rgba(c, (.25, .3, .38), a); c.fill()
-            c.arc(x + 50, y + 50, r * .45, 0, 2 * math.pi); rgba(c, (.6, .65, .72), a); c.fill()
-    # nickel strips laying
-    for j in range(rows):
-        p = eout((t - .5 - j * .2) / .5)
-        c.rectangle(ox + 20, oy + j * 100 + 38, (cols * 100 - 40) * p, 24); rgba(c, (.78, .80, .84), .9 * a); c.fill()
-    # welding sparks sequentially
-    n = cols * rows
-    k = int(max(0, (t - 1.6) * 9))
-    for q in range(min(k, n)):
-        i, j = q % cols, q // cols
-        x, y = ox + i * 100 + 50, oy + j * 100 + 50
-        c.arc(x - 12, y, 4, 0, 2 * math.pi); c.arc(x + 12, y, 4, 0, 2 * math.pi); rgba(c, (.45, .45, .5)); c.fill()
-    if 0 < k < n:
-        i, j = k % cols, k // cols
-        x, y = ox + i * 100 + 50, oy + j * 100 + 50
-        glow(c, x, y, 70, (1, .9, .6), .9)
-        rnd = random.Random(k)
-        for _ in range(10):
-            ang = rnd.uniform(0, 2 * math.pi); L = rnd.uniform(20, 60)
-            c.set_line_width(2); rgba(c, (1, .85, .4))
-            c.move_to(x, y); c.line_to(x + math.cos(ang) * L, y + math.sin(ang) * L); c.stroke()
+    # real result: 14 spot-welded modules
+    cover(c, IMG['modules'], 90, 270, 900, 640, zoom=1.04 + .08 * t / D, a=a, fy=.45)
+    # copper strip inset appears with "copper and nickel"
+    ca = ramp(t, 2.7, 3.2)
+    if ca > 0:
+        c.save(); c.translate(0, 30 * (1 - ca))
+        cover(c, IMG['copper'], 700, 560, 330, 330, a=ca, r=20)
+        rrect(c, 700, 845, 330, 45, 0); rgba(c, (0, 0, 0), .55 * ca); c.fill()
+        text(c, '0.30 mm copper strip', 865, 876, 22, INK, True, 'center', a=ca)
+        c.restore()
     bullet(c, 'spot welding: no heat into the cell', 1100, 420, t, 0.6, 32)
     bullet(c, 'copper + nickel on high-current paths', 1100, 500, t, 2.7, 32)
     bullet(c, 'terminals soldered in short bursts', 1100, 580, t, 5.4, 32)
-    s = ramp(t, 9.3, 9.8)
-    panel(c, 1100, 650, 700, 110, s, 20, RED)
-    text(c, 'cell surface kept well below 60 °C', 1450, 718, 30, INK, True, 'center', a=s)
+    s_ = ramp(t, 9.3, 9.8)
+    panel(c, 1100, 650, 700, 110, s_, 20, RED)
+    text(c, 'cell surface kept well below 60 °C', 1450, 718, 30, INK, True, 'center', a=s_)
 
 
 def sc_v2(c, t, D, m):
     label(c, 7, 'Battery v2', t)
     heading(c, 'Generation 2 — LG pouch cells', t, size=56)
-    # cylinders vs pouches
     a = ramp(t, .5, 1)
-    text(c, 'v1  cylindrical', 380, 340, 30, MUTED, True, 'center', a=a)
+    text(c, 'v1  cylindrical', 330, 330, 28, MUTED, True, 'center', a=a)
     for i in range(6):
         for j in range(4):
-            c.arc(220 + i * 64, 400 + j * 64, 28, 0, 2 * math.pi); rgba(c, (.35, .4, .5), a); c.fill()
-    text(c, 'v2  LG pouch (Li-polymer)', 1000, 340, 30, AMBER, True, 'center', a=ramp(t, 2.7, 3.2))
-    for i in range(10):
-        p = eout((t - 2.7 - i * .2) / .5)
-        if p <= 0: continue
-        x = 800 + i * 40; y = 380 + 60 * (1 - p)
-        rrect(c, x, y, 30, 240, 6); rgba(c, AMBER, .85 * p); c.fill()
-        rrect(c, x + 6, y - 18, 18, 22, 3); rgba(c, (.8, .8, .85), p); c.fill()
+            c.arc(170 + i * 64, 390 + j * 64, 28, 0, 2 * math.pi); rgba(c, (.35, .4, .5), a); c.fill()
+    pa = ramp(t, 2.7, 3.3)
+    text(c, 'v2  LG pouch (Li-polymer)', 900, 330, 28, AMBER, True, 'center', a=pa)
+    c.save(); c.translate(0, 40 * (1 - pa))
+    cover(c, IMG['pouch'], 720, 350, 360, 460, zoom=1.02 + .04 * t / D, a=pa, r=20)
+    c.restore()
     rows = [('energy density', .62, .9), ('continuous current', .55, .92), ('heat under load', .8, .45), ('volume', .9, .55)]
     for i, (lab, v1, v2) in enumerate(rows):
-        y = 690 + i * 58
+        y = 660 + i * 62
         aa = ramp(t, 6 + i * .8, 6.5 + i * .8)
-        text(c, lab, 160, y + 30, 28, INK, a=aa)
-        rrect(c, 520, y + 8, 500 * v1 * aa + 1, 18, 9); rgba(c, MUTED, aa); c.fill()
-        rrect(c, 520, y + 32, 500 * v2 * aa + 1, 18, 9); rgba(c, AMBER, aa); c.fill()
-    text(c, 'grey = v1   amber = v2', 520, 676, 22, MUTED, a=ramp(t, 6, 6.5))
-    bullet(c, 'same family as phone batteries', 1300, 450, t, 4.8, 30)
-    bullet(c, 'high current for hours', 1300, 520, t, 7.8, 30)
-    bullet(c, 'runs cooler than 18650/21700', 1300, 590, t, 9.9, 30)
-    bullet(c, 'much smaller enclosure', 1300, 660, t, 12.1, 30)
+        text(c, lab, 110, y + 30, 26, INK, a=aa)
+        rrect(c, 390, y + 8, 290 * v1 * aa + 1, 16, 8); rgba(c, MUTED, aa); c.fill()
+        rrect(c, 390, y + 30, 290 * v2 * aa + 1, 16, 8); rgba(c, AMBER, aa); c.fill()
+    text(c, 'grey = v1   amber = v2', 390, 640, 20, MUTED, a=ramp(t, 6, 6.5))
+    bullet(c, 'same family as phone batteries', 1180, 450, t, 4.8, 30)
+    bullet(c, 'high current for hours', 1180, 520, t, 7.8, 30)
+    bullet(c, 'runs cooler than 18650 / 21700', 1180, 590, t, 9.9, 30)
+    bullet(c, 'much smaller enclosure', 1180, 660, t, 12.1, 30)
 
 
 CODE = [
@@ -456,7 +454,7 @@ CODE = [
     "        plan = plan_charge(bat, s.soc,",
     "                  s.hours_until_outage)",
     "        return Decision(plan.mode, ...)",
-    "    gov = self.governor.step(s.soc, s.load_w)",
+    "    gov = self.governor.step(s.soc, s.load_w, s.pv_w)",
     "    # never touch the 3-day reserve",
     "    return Decision(limit=gov.limit_w, ...)",
 ]
@@ -482,14 +480,16 @@ def sc_software(c, t, D, m):
     # dashboard
     da = ramp(t, 3, 3.6)
     panel(c, 1050, 290, 780, 560, da)
-    soc = .78 - .02 * math.sin(t * .5)
+    soc = .78 - .004 * t                     # slowly discharging at night
+    load = 86 + 6 * math.sin(t * 2)          # essential circuits
+    rt_h = (soc - .08) * 10360 * .93 / load  # same formula as estimator.runtime_hours
     cx, cy = 1250, 520
     c.set_line_width(26); rgba(c, (1, 1, 1), .08 * da); c.arc(cx, cy, 130, 0, 2 * math.pi); c.stroke()
     rgba(c, AMBER, da); c.arc(cx, cy, 130, -math.pi / 2, -math.pi / 2 + 2 * math.pi * soc * eout((t - 3) / 1.5)); c.stroke()
     text(c, f'{int(soc * 100 * eout((t - 3) / 1.5))}%', cx, cy + 22, 64, INK, True, 'center', a=da)
     text(c, 'state of charge', cx, cy + 190, 22, MUTED, align='center', a=da)
-    stats = [('runtime', '4 d 21 h', AMBER), ('load', f'{int(160 + 40 * math.sin(t * 2))} W', INK),
-             ('solar', f'{int(620 + 80 * math.sin(t))} W', GREEN), ('reserve', '72 h locked', CYAN)]
+    stats = [('runtime', f'{int(rt_h // 24)} d {int(rt_h % 24)} h', AMBER), ('load', f'{int(load)} W', INK),
+             ('solar', '0 W · night', MUTED), ('reserve', '72 h locked', CYAN)]
     for i, (k, v, col) in enumerate(stats):
         aa = ramp(t, 5 + i * 1.2, 5.5 + i * 1.2)
         text(c, k, 1460, 410 + i * 105, 22, MUTED, a=aa)
@@ -538,24 +538,22 @@ def sc_solar(c, t, D, m):
     label(c, 10, 'Solar', t)
     heading(c, 'Daytime: the sun carries the load', t, size=56)
     a = ramp(t, .3, .9)
-    # sun
-    sx, sy = 260, 420
-    glow(c, sx, sy, 220, AMBER, .35 * a)
-    c.arc(sx, sy, 70, 0, 2 * math.pi); rgba(c, AMBER, a); c.fill()
+    sx, sy = 200, 400
+    glow(c, sx, sy, 200, AMBER, .35 * a)
+    c.arc(sx, sy, 62, 0, 2 * math.pi); rgba(c, AMBER, a); c.fill()
     for k in range(12):
         ang = k * math.pi / 6 + t * .4
         c.set_line_width(6); rgba(c, AMBER, a)
-        c.move_to(sx + math.cos(ang) * 95, sy + math.sin(ang) * 95); c.line_to(sx + math.cos(ang) * 130, sy + math.sin(ang) * 130); c.stroke()
-    blit(c, IMG['panel'], 470, 300 + 20 * (1 - a), 420, a)
-    arrow(c, [(920, 600), (1250, 600)], eout((t - 1.5) / .8), AMBER, 5, 1, t)
-    # battery icon filling
-    bx, by = 1280, 500
+        c.move_to(sx + math.cos(ang) * 85, sy + math.sin(ang) * 85); c.line_to(sx + math.cos(ang) * 118, sy + math.sin(ang) * 118); c.stroke()
+    cover(c, IMG['panels'], 340, 300, 600, 420, zoom=1.03 + .05 * t / D, a=a, r=22)
+    arrow(c, [(960, 510), (1250, 510)], eout((t - 1.5) / .8), AMBER, 5, 1, t)
+    bx, by = 1280, 410
     rrect(c, bx, by, 360, 200, 22); c.set_line_width(8); rgba(c, INK, a); c.stroke()
     c.rectangle(bx + 360, by + 70, 22, 60); rgba(c, INK, a); c.fill()
     fill = .45 + .45 * eout((t - 2) / 4)
     rrect(c, bx + 16, by + 16, (360 - 32) * fill, 168, 12); rgba(c, GREEN, a); c.fill()
     text(c, f'{int(fill * 100)}%', bx + 180, by + 120, 54, BG, True, 'center', a=a)
-    text(c, 'stored energy saved for the night', 1460, 790, 28, MUTED, align='center', a=ramp(t, 3, 3.5))
+    text(c, 'stored energy saved for the night', 1460, 700, 28, MUTED, align='center', a=ramp(t, 4.6, 5.1))
 
 
 def count(t, st, dur, val):
@@ -571,15 +569,23 @@ def sc_results(c, t, D, m):
     for i, (v, u, d, st, col) in enumerate(stats):
         x = 110 + i * 590
         aa = ramp(t, st, st + .5)
-        panel(c, x, 300, 540, 330, aa, 26, col)
+        panel(c, x, 270, 540, 250, aa, 26, col)
         n = count(t, st, 1.2, int(v))
-        text(c, str(n), x + 50, 480, 150, col, True, a=aa)
-        text(c, u, x + 50 + text_w(c, str(n), 150, True) + 20, 480, 50, INK, True, a=aa)
-        text(c, d, x + 50, 560, 24, MUTED, a=aa)
-    ca = ramp(t, 2.4, 3.0)
-    blit(c, IMG['auton'], 110, 660, 700, ca, 16)
-    text(c, 'at ~75 W essential load (fridge, router, lights, devices)', 860, 760, 26, MUTED, a=ca)
-    text(c, 'with sun: practically unlimited', 860, 810, 26, GREEN, True, a=ramp(t, 3.4, 4))
+        text(c, str(n), x + 46, 420, 130, col, True, a=aa)
+        text(c, u, x + 46 + text_w(c, str(n), 130, True) + 18, 420, 46, INK, True, a=aa)
+        text(c, d, x + 46, 482, 24, MUTED, a=aa)
+    # 0-6 s: simulated autonomy chart, then the three real installations
+    ca = ramp(t, 2.0, 2.6) * (1 - ramp(t, 6.0, 6.6))
+    if ca > 0:
+        blit(c, IMG['auton'], 110, 560, 760, ca, 16)
+        text(c, 'simulated: 4.9 days at ~75 W essential load', 900, 700, 26, MUTED, a=ca)
+        text(c, 'with sun: practically unlimited', 900, 745, 26, GREEN, True, a=ca)
+    for i, k in enumerate(('invC', 'invB', 'invA')):
+        ia = ramp(t, 6.8 + i * .7, 7.3 + i * .7)
+        if ia > 0:
+            c.save(); c.translate(0, 30 * (1 - ia))
+            cover(c, IMG[k], 110 + i * 590, 550, 540, 370, zoom=1.02, a=ia, r=20, fy=.42)
+            c.restore()
 
 
 def sc_skills(c, t, D, m):

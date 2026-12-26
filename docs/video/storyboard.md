@@ -4,11 +4,11 @@
 
 The narrator is **Volt**, an original chrome engineer robot with amber glasses, a sun antenna and a battery gauge on its chest. It is drawn in code (`cairo`), and its LED mouth is driven by the loudness of the narration.
 
-Every visual cue was placed on the exact timestamp of the phrase that mentions it. Times below are in seconds; each scene starts and ends with a 0.3 s fade.
+Rule for every scene: what is on screen is exactly what is being said, at the moment it is said. Real photos are used wherever one exists; only the BMS board and the charts are drawn. Times are in seconds; each scene fades in and out over 0.3 s.
 
 ## 01 · hook  `  0.00 –  10.67 s`
 
-**Visual:** A house with all windows lit, "GRID ONLINE". At the cut, the windows flicker and go dark, "GRID OUTAGE" in red, screen dims. Then the light returns, "BATTERY · 0 ms INTERRUPTION". Volt rises into frame from the bottom right.
+**Visual:** A house with all windows lit, "GRID ONLINE". At the cut the windows flicker and go dark, "GRID OUTAGE" in red, the screen dims. Then the light returns: "BATTERY · ~10 ms · NO FLICKER". Volt rises into frame from the bottom right.
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -19,7 +19,7 @@ Every visual cue was placed on the exact timestamp of the phrase that mentions i
 
 ## 02 · title  ` 10.67 –  21.65 s`
 
-**Visual:** Volt slides in on the left and waves. Title "HOME SOLAR / POWER STATION" builds up. Four chips (Solar PV, Grid-tied, Custom Li-ion battery, Python EMS) pop in on each spoken word. Tagline: designed · built · installed in 3 homes.
+**Visual:** Volt slides in on the left and waves. Title "HOME SOLAR / POWER STATION" builds up. Four chips (Solar PV, Grid-tied, Custom Li-ion battery, Python EMS) pop in as each one is spoken. Tagline: designed · built · installed in 3 homes.
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -31,7 +31,7 @@ Every visual cue was placed on the exact timestamp of the phrase that mentions i
 
 ## 03 · problem  ` 21.63 –  35.22 s`
 
-**Visual:** Section 01. A 24 h timeline: red outage track, green grid windows (4 h / 2 h) grow in one by one, a yellow cursor runs across the day. Goal card: "an outage you never notice".
+**Visual:** Section 01. A 24-hour timeline: red outage track, green grid windows (4 h / 2 h) grow in one by one, a yellow cursor runs across the day. Goal card: "an outage you never notice".
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -43,7 +43,7 @@ Every visual cue was placed on the exact timestamp of the phrase that mentions i
 
 ## 04 · arch  ` 35.23 –  57.43 s`
 
-**Visual:** Section 02. Block diagram builds node by node in sync with the narration: Solar PV, Grid, Hybrid inverter, Home, Li-ion battery, then Python EMS with dashed control lines. Energy dots flow along each link. Callout: grid drop → battery in ~10 ms.
+**Visual:** Section 02. Block diagram builds node by node in sync with the narration: Solar PV (~1.8 kWp), Grid, Hybrid inverter, Home, Li-ion battery, then Python EMS with dashed control lines. Energy dots flow along each link. Callout: grid drop → battery in ~10 ms.
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -70,7 +70,7 @@ Every visual cue was placed on the exact timestamp of the phrase that mentions i
 
 ## 06 · bms  ` 75.20 –  85.86 s`
 
-**Visual:** Section 04. Green BMS PCB with MCU and a row of 8 MOSFETs. Each MOSFET lifts out and comes back amber (replaced), with a glow. Bars: ≈100 A stock → ≈150 A upgraded. "cooler under load".
+**Visual:** Section 04. Drawn BMS PCB with MCU and a row of 8 MOSFETs. Each MOSFET lifts out and comes back amber (replaced). Bars: ≈100 A stock → ≈150 A upgraded. "cooler under load". (No photo of this board exists, so it is drawn.)
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -80,7 +80,7 @@ Every visual cue was placed on the exact timestamp of the phrase that mentions i
 
 ## 07 · v1  ` 85.87 –  95.94 s`
 
-**Visual:** Section 05. Real photo of battery generation 1 with slow Ken Burns zoom. Pulsing markers on cells, insulation boards and nickel plates in sync with the words. Bullets on the right, plus 14 parallel groups → 14S.
+**Visual:** Section 05. Real photo: generation-1 parts laid out (cell modules in holders, yellow glass-epoxy boards, perforated nickel plates). Pulsing markers land on exactly those three objects as each is named. Bullet: 14 parallel groups → 14S, 42–58.8 V.
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -91,7 +91,7 @@ Every visual cue was placed on the exact timestamp of the phrase that mentions i
 
 ## 08 · weld  ` 95.93 – 109.88 s`
 
-**Visual:** Section 06. Top view of a cell grid. Nickel strips slide on, then a welding spark jumps from cell to cell leaving two weld dots each. Bullets: spot welding, copper + nickel, short soldering bursts. Red card: cell surface kept well below 60 °C.
+**Visual:** Section 06. Real photo of the 14 spot-welded modules with a slow zoom. On "copper and nickel" a second real photo slides in: 0.30 mm copper strip under a caliper. Bullets follow the narration; red card: cell surface kept well below 60 °C.
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -103,7 +103,7 @@ Every visual cue was placed on the exact timestamp of the phrase that mentions i
 
 ## 09 · v2  `109.87 – 123.95 s`
 
-**Visual:** Section 07. Left: cylindrical cells. Right: LG pouch cells drop in one by one. Comparison bars v1 (grey) vs v2 (amber): energy density, current, heat, volume. Bullets appear with each phrase.
+**Visual:** Section 07. Left: drawn cylindrical cells (v1). Right: real photo of the flat pouch cells (v2) slides in on "LG lithium polymer pouch cells". Comparison bars v1 (grey) vs v2 (amber). Bullets appear with each phrase.
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -116,7 +116,7 @@ Every visual cue was placed on the exact timestamp of the phrase that mentions i
 
 ## 10 · software  `123.97 – 140.76 s`
 
-**Visual:** Section 08. Code editor types out EnergyManager.tick(). Dashboard on the right: SoC ring fills to ~76 %, runtime 4 d 21 h, live load and solar values, 72 h reserve locked. Card: load spike → discharge capped, 3 days guaranteed.
+**Visual:** Section 08. Code editor types out EnergyManager.tick(). Night-time dashboard: state of charge ~78 % falling slowly, load ~86 W, solar 0 W, and a runtime computed live with the same formula as the Python code (≈2 d 20 h). Card: load spike → discharge capped, 3 days guaranteed.
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -142,7 +142,7 @@ Every visual cue was placed on the exact timestamp of the phrase that mentions i
 
 ## 12 · solar  `157.70 – 165.17 s`
 
-**Visual:** Section 10. Rotating sun, the bifacial panel photo (background removed), energy dots flow into a battery icon that fills from 45 % to 90 %.
+**Visual:** Section 10. Rotating sun, the real photo of the panels, energy dots flow into a battery icon that fills from 45 % to 90 %.
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -152,7 +152,7 @@ Every visual cue was placed on the exact timestamp of the phrase that mentions i
 
 ## 13 · results  `165.17 – 183.26 s`
 
-**Visual:** Section 11. Three stat cards count up: 5 days, 3 homes, 5 inverters. Simulated autonomy chart (4.9 days) below.
+**Visual:** Section 11. Stat cards count up as each is spoken: 5 days, 3 homes, 5 inverters. First the simulated autonomy chart (4.9 days at ~75 W); on "three homes" it is replaced by three real photos of installed inverters.
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -191,5 +191,5 @@ Every visual cue was placed on the exact timestamp of the phrase that mentions i
 
 1. Script written per scene, split into subtitle-sized phrases
 2. Each phrase voiced separately (Kokoro TTS), so subtitle timings are exact
-3. Scenes rendered frame by frame with cairo (vector graphics, robot, charts, photos)
-4. Scenes concatenated, narration mixed with a soft ambient pad that ducks under the voice
+3. Scenes rendered frame by frame with cairo (robot, diagrams, charts, real photos)
+4. Scenes concatenated; narration mixed with a soft ambient pad that ducks under the voice
