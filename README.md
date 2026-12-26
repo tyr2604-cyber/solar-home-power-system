@@ -109,7 +109,7 @@ The EMS smooths the load (EMA, τ ≈ 1 h), forecasts hours and days of runtime,
 ## Quick start (software)
 
 ```bash
-git clone https://github.com/tyr2604-cyber/solar-home-power-system.git && cd REPO
+git clone https://github.com/tyr2604-cyber/solar-home-power-system.git && cd solar-home-power-system
 pip install -e ".[dev]"        # or: make install  (also installs the website tooling)
 
 solar-ems status --soc 0.65 --load 180       # runtime forecast

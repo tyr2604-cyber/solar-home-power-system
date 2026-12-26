@@ -109,7 +109,7 @@ Das EMS glättet den Verbrauch (EMA, τ ≈ 1 h), prognostiziert Stunden und Tag
 ## Schnellstart (Software)
 
 ```bash
-git clone https://github.com/tyr2604-cyber/solar-home-power-system.git && cd REPO
+git clone https://github.com/tyr2604-cyber/solar-home-power-system.git && cd solar-home-power-system
 pip install -e ".[dev]"        # oder: make install  (inkl. Website-Werkzeuge)
 
 solar-ems status --soc 0.65 --load 180       # Laufzeitprognose
