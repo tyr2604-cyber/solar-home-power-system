@@ -1,0 +1,17 @@
+[
+["hook","Imagine the power goes out. The lights die, the fridge goes quiet, the router blinks off. Now imagine that nothing happens at all. That is the system I am about to show you."],
+["title","I'm Volt. And this is the story of a home solar power station, built from scratch: solar panels, a grid connection, a custom battery, and software that thinks ahead."],
+["problem","The problem was simple, and painful: scheduled blackouts, several times a day. Sometimes the grid came back for four hours. Sometimes, for only two. The goal was to make outages impossible to notice."],
+["arch","Here is the architecture. Solar panels and the grid feed a hybrid inverter. A lithium battery stores the energy, a battery management system protects every cell, and a Python controller watches over everything. When the grid drops, the inverter switches to the battery in milliseconds, with a clean sine wave, so even sensitive electronics never notice."],
+["inverter","Off the shelf, smart inverters had one weakness: they cut power as the battery voltage fell. So the inverter was reworked for a lower voltage window. Now the battery management system sets the limits, not the inverter, and full power stays available almost until the battery is empty."],
+["bms","The BMS boards were upgraded too. Their stock MOSFETs were desoldered and replaced with stronger ones, so they carry a higher continuous current without overheating."],
+["v1","This is the first battery generation: cylindrical lithium ion cells in holders, insulation sheets, and nickel bus plates, all laid out before assembly."],
+["weld","Every cell was joined by spot welding, with copper and nickel for the high current paths. Connectors and power terminals were soldered with short, controlled heat, because an overheated lithium cell is exactly how batteries fail."],
+["v2","The second generation moved to compact LG lithium polymer pouch cells, the same family of technology as in phones. They deliver high current for a long time and stay cooler than cylindrical cells, in a much smaller box."],
+["software","Then comes the brain: an energy manager written in Python. It tracks the state of charge, consumption, and solar input, and predicts how many hours and days the battery will last. When the load spikes, it limits the discharge, so the station can still run for at least three days."],
+["charging","It also knows the outage schedule. If the grid returns for four hours, it charges at a moderate current. If it returns for only two, it goes all in: fans and liquid cooling at maximum, fast charging, and a stop at eighty percent to protect the cells from heat."],
+["solar","During the day, the solar panels take the load off the battery and top it up, so the stored energy is saved for the night."],
+["results","The result: up to five days of autonomy at normal consumption, with no charging at all. The system was installed in three homes: my own, my grandmother's apartment, and for a family friend. On top of that, five reworked inverters were sold to people building their own stations."],
+["skills","Power electronics. Battery engineering. Soldering and spot welding. Python software. And above all, designing for safety."],
+["outro","Blackouts still happen. In these homes, nobody notices anymore. Thanks for watching. The full documentation is on GitHub."]
+]

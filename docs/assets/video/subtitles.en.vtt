@@ -1,0 +1,230 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:01.882
+Imagine the power goes out.
+
+00:00:02.002 --> 00:00:05.321
+The lights die, the fridge goes quiet, the router blinks off.
+
+00:00:05.441 --> 00:00:07.716
+Now imagine that nothing happens at all.
+
+00:00:07.836 --> 00:00:10.202
+That is the system I am about to show you.
+
+00:00:11.017 --> 00:00:11.980
+I'm Volt.
+
+00:00:12.100 --> 00:00:15.039
+And this is the story of a home solar power station,
+
+00:00:14.979 --> 00:00:16.225
+built from scratch:
+
+00:00:16.345 --> 00:00:18.398
+solar panels, a grid connection,
+
+00:00:18.338 --> 00:00:21.180
+a custom battery, and software that thinks ahead.
+
+00:00:21.983 --> 00:00:24.083
+The problem was simple, and painful:
+
+00:00:24.203 --> 00:00:26.875
+scheduled blackouts, several times a day.
+
+00:00:26.995 --> 00:00:29.614
+Sometimes the grid came back for four hours.
+
+00:00:29.734 --> 00:00:31.309
+Sometimes, for only two.
+
+00:00:31.429 --> 00:00:34.751
+The goal was to make outages impossible to notice.
+
+00:00:35.583 --> 00:00:37.182
+Here is the architecture.
+
+00:00:37.302 --> 00:00:40.407
+Solar panels and the grid feed a hybrid inverter.
+
+00:00:40.527 --> 00:00:42.644
+A lithium battery stores the energy,
+
+00:00:42.584 --> 00:00:45.532
+a battery management system protects every cell,
+
+00:00:45.472 --> 00:00:48.352
+and a Python controller watches over everything.
+
+00:00:48.472 --> 00:00:49.734
+When the grid drops,
+
+00:00:49.674 --> 00:00:52.488
+the inverter switches to the battery in milliseconds,
+
+00:00:52.428 --> 00:00:56.963
+with a clean sine wave, so even sensitive electronics never notice.
+
+00:00:57.783 --> 00:01:00.655
+Off the shelf, smart inverters had one weakness:
+
+00:01:00.775 --> 00:01:03.248
+they cut power as the battery voltage fell.
+
+00:01:03.368 --> 00:01:06.552
+So the inverter was reworked for a lower voltage window.
+
+00:01:06.672 --> 00:01:10.771
+Now the battery management system sets the limits, not the inverter,
+
+00:01:10.711 --> 00:01:14.731
+and full power stays available almost until the battery is empty.
+
+00:01:15.550 --> 00:01:17.738
+The BMS boards were upgraded too.
+
+00:01:17.858 --> 00:01:21.870
+Their stock MOSFETs were desoldered and replaced with stronger ones,
+
+00:01:21.810 --> 00:01:25.393
+so they carry a higher continuous current without overheating.
+
+00:01:26.217 --> 00:01:28.381
+This is the first battery generation:
+
+00:01:28.501 --> 00:01:31.405
+cylindrical lithium ion cells in holders,
+
+00:01:31.345 --> 00:01:33.779
+insulation sheets, and nickel bus plates,
+
+00:01:33.719 --> 00:01:35.468
+all laid out before assembly.
+
+00:01:36.283 --> 00:01:38.692
+Every cell was joined by spot welding,
+
+00:01:38.632 --> 00:01:41.238
+with copper and nickel for the high current paths.
+
+00:01:41.358 --> 00:01:44.265
+Connectors and power terminals were soldered with short,
+
+00:01:44.205 --> 00:01:45.319
+controlled heat,
+
+00:01:45.259 --> 00:01:49.406
+because an overheated lithium cell is exactly how batteries fail.
+
+00:01:50.217 --> 00:01:52.633
+The second generation moved to compact
+
+00:01:52.573 --> 00:01:54.751
+LG lithium polymer pouch cells,
+
+00:01:54.691 --> 00:01:57.586
+the same family of technology as in phones.
+
+00:01:57.706 --> 00:01:59.837
+They deliver high current for a long time
+
+00:01:59.777 --> 00:02:02.049
+and stay cooler than cylindrical cells,
+
+00:02:01.989 --> 00:02:03.482
+in a much smaller box.
+
+00:02:04.317 --> 00:02:07.889
+Then comes the brain: an energy manager written in Python.
+
+00:02:08.009 --> 00:02:11.532
+It tracks the state of charge, consumption, and solar input,
+
+00:02:11.472 --> 00:02:14.728
+and predicts how many hours and days the battery will last.
+
+00:02:14.848 --> 00:02:17.551
+When the load spikes, it limits the discharge,
+
+00:02:17.491 --> 00:02:20.287
+so the station can still run for at least three days.
+
+00:02:21.117 --> 00:02:23.240
+It also knows the outage schedule.
+
+00:02:23.360 --> 00:02:25.555
+If the grid returns for four hours,
+
+00:02:25.495 --> 00:02:27.619
+it charges at a moderate current.
+
+00:02:27.739 --> 00:02:30.546
+If it returns for only two, it goes all in:
+
+00:02:30.666 --> 00:02:32.873
+fans and liquid cooling at maximum,
+
+00:02:32.813 --> 00:02:33.972
+fast charging,
+
+00:02:33.912 --> 00:02:37.220
+and a stop at eighty percent to protect the cells from heat.
+
+00:02:38.050 --> 00:02:39.038
+During the day,
+
+00:02:38.978 --> 00:02:42.401
+the solar panels take the load off the battery and top it up,
+
+00:02:42.341 --> 00:02:44.695
+so the stored energy is saved for the night.
+
+00:02:45.517 --> 00:02:49.664
+The result: up to five days of autonomy at normal consumption,
+
+00:02:49.604 --> 00:02:51.213
+with no charging at all.
+
+00:02:51.333 --> 00:02:54.445
+The system was installed in three homes: my own,
+
+00:02:54.385 --> 00:02:57.480
+my grandmother's apartment, and for a family friend.
+
+00:02:57.600 --> 00:02:58.689
+On top of that,
+
+00:02:58.629 --> 00:03:00.786
+five reworked inverters were sold to
+
+00:03:00.726 --> 00:03:02.794
+people building their own stations.
+
+00:03:03.617 --> 00:03:04.949
+Power electronics.
+
+00:03:05.069 --> 00:03:06.388
+Battery engineering.
+
+00:03:06.508 --> 00:03:08.207
+Soldering and spot welding.
+
+00:03:08.327 --> 00:03:09.546
+Python software.
+
+00:03:09.666 --> 00:03:11.863
+And above all, designing for safety.
+
+00:03:12.683 --> 00:03:14.089
+Blackouts still happen.
+
+00:03:14.209 --> 00:03:16.772
+In these homes, nobody notices anymore.
+
+00:03:16.892 --> 00:03:18.085
+Thanks for watching.
+
+00:03:18.205 --> 00:03:20.717
+The full documentation is on GitHub.
+
