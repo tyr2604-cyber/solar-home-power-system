@@ -14,7 +14,7 @@ Every step, in the order it happened.
 | **6 · Welding and soldering** | Spot-welded every cell; copper + nickel on high-current paths; soldered terminals and balance leads with short heat bursts | Low-resistance joints with no thermal damage to the cells |
 | **7 · Commissioning** | BMS configuration, cell balancing, first discharge and charge tests under load | Stable switchover, no reboot of any device during outages |
 | **8 · Software** | Python EMS: runtime forecast, 3-day reserve, schedule-aware charging, cooling control | Station plans its own charging around the outage schedule |
-| **9 · Solar** | Added bifacial PV panels | Daytime load from the sun, battery saved for the night |
+| **9 · Solar** | Added monocrystalline PV panels | Daytime load from the sun, battery saved for the night |
 | **10 · Battery v2** | Moved to compact LG Li-polymer pouch cells | Smaller box, more current, less heat |
 | **11 · Installations 2 and 3** | Grandmother's apartment, then a family friend's home | Fully automatic operation by non-technical users |
 | **12 · Inverter sales** | Reworked five inverters for other builders, each for their own pack voltage | First paid customers |

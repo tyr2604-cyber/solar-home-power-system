@@ -14,9 +14,17 @@
 
 **[▶ Watch the 3-minute story](https://OWNER.github.io/REPO/#video)** · **[🌐 Project website](https://OWNER.github.io/REPO/)** · **[📐 Hardware](docs/en/hardware.md)** · **[🧠 Software](docs/en/software.md)** · **[🛠 Build log](docs/en/build-log.md)**
 
-<img src="docs/assets/img/battery-build-v1-wide.jpg" alt="Battery generation 1: cell modules, insulation boards and nickel bus plates laid out before assembly" width="860">
+<img src="docs/assets/img/banner.jpg" alt="Home Solar Power Station: real photos of the battery modules, pouch cells, an installed inverter and the panels" width="900">
 
 </div>
+
+### Build photos
+
+| | | |
+|---|---|---|
+| <img src="docs/assets/img/pack-layout.jpg" width="260" alt="Gen 1 parts laid out"><br><sub>Gen 1: cells, insulation, nickel</sub> | <img src="docs/assets/img/copper-strip.jpg" width="260" alt="0.30 mm copper strip"><br><sub>0.30 mm copper for the current paths</sub> | <img src="docs/assets/img/pouch-cells.jpg" width="260" alt="LG pouch cells"><br><sub>Gen 2: LG pouch cells</sub> |
+| <img src="docs/assets/img/inverter-c.jpg" width="260" alt="Installed inverter"><br><sub>Installed: clean wall mount</sub> | <img src="docs/assets/img/inverter-b.jpg" width="260" alt="Inverter wired into the board"><br><sub>Installed: wired into the board</sub> | <img src="docs/assets/img/panels.jpg" width="260" alt="Solar panels"><br><sub>Solar panels before mounting</sub> |
+
 
 ---
 
@@ -40,7 +48,7 @@ Scheduled power cuts, several times a day. Sometimes the grid came back for **fo
 
 ```mermaid
 flowchart LR
-    PV["☀️ Solar PV<br/>~1.8 kWp bifacial"] --> INV
+    PV["☀️ Solar PV<br/>~1.8 kWp"] --> INV
     GRID["🔌 Grid<br/>scheduled windows"] --> INV
     INV["⚡ Hybrid inverter<br/>5 kW · pure sine<br/>reworked voltage window"] --> HOME["🏠 Home"]
     INV <--> BAT["🔋 Li-ion battery<br/>14S · ~10 kWh"]
@@ -70,7 +78,7 @@ The stock MOSFETs on the BMS boards were desoldered by hand and replaced with st
 <tr><td valign="top">
 
 ### 🔋 Two battery generations
-**v1:** cylindrical Li-ion cells in holders, insulation boards, nickel bus plates (photo above).
+**v1:** cylindrical Li-ion cells in holders, insulation boards, nickel bus plates, 14 spot-welded modules (photo above).
 **v2:** compact **LG lithium-polymer pouch cells**, the same family of technology as phone batteries. They deliver high current for longer, stay cooler and fit in a much smaller box.
 
 </td><td valign="top">
@@ -135,6 +143,8 @@ No grid, no sun, essential loads: 4.9 days
 ├── tools/make_charts.py  regenerates the documentation charts
 ├── tools/video/          code that produced the video (TTS, robot, renderer)
 ├── docs/                 GitHub Pages website (EN/DE), photos, video, docs
+│   ├── index.html        scroll-driven site (GSAP ScrollTrigger + Lenis, vendored)
+│   ├── assets/site.js    i18n, scroll story, interactions
 │   ├── en/  de/          hardware, software, build log, safety
 │   └── video/            storyboard and subtitles
 └── .github/workflows/    CI: lint + tests on Python 3.10-3.12

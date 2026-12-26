@@ -14,7 +14,7 @@ Jeder Schritt, in der Reihenfolge, in der er passiert ist.
 | **6 · Schweißen und Löten** | Jede Zelle punktgeschweißt; Kupfer + Nickel auf Hochstrompfaden; Anschlüsse und Balancer-Leitungen mit kurzen Wärmeimpulsen gelötet | Verbindungen mit geringem Widerstand, ohne Wärmeschäden an den Zellen |
 | **7 · Inbetriebnahme** | BMS-Konfiguration, Zellausgleich, erste Lade- und Entladetests unter Last | Stabile Umschaltung, kein Gerät startet bei Stromausfall neu |
 | **8 · Software** | Python-EMS: Laufzeitprognose, 3-Tage-Reserve, Laden nach Abschaltplan, Kühlungssteuerung | Die Anlage plant ihr Laden selbst nach dem Abschaltplan |
-| **9 · Solar** | Bifaziale PV-Module ergänzt | Tagesverbrauch von der Sonne, Akku bleibt für die Nacht |
+| **9 · Solar** | Monokristalline PV-Module ergänzt | Tagesverbrauch von der Sonne, Akku bleibt für die Nacht |
 | **10 · Akku v2** | Umstieg auf kompakte LG-Lithium-Polymer-Pouchzellen | Kleineres Gehäuse, mehr Strom, weniger Wärme |
 | **11 · Installationen 2 und 3** | Wohnung der Großmutter, dann bei einem Bekannten der Familie | Vollautomatischer Betrieb durch Laien |
 | **12 · Verkauf von Wechselrichtern** | Fünf Wechselrichter für andere Selbstbauer umgebaut, jeweils für deren Akkuspannung | Erste zahlende Kunden |

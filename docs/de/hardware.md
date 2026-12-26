@@ -9,11 +9,11 @@
 | Wechselrichter | 5 kW Hybrid (MPPT + Netzladegerät + USV), reiner Sinus, ~10 ms Umschaltung | Ein Gerät für PV, Netzladen und Notstrom. Sauberer Sinus für Kühlschrank, Router und PC |
 | Akku | 14S Li-Ionen (NMC), 51,8 V nominal, 42–58,8 V, ~200 Ah ≈ 10,4 kWh | Passt zur 48-V-Wechselrichterklasse und nutzt energiedichte Li-Ionen-Zellen |
 | BMS | 14S Smart-BMS, MOSFETs aufgerüstet (≈100 A → ≈150 A Dauerstrom) | Schutz auf Zellebene und genug Strom für die volle Wechselrichterleistung |
-| PV | ~1,8 kWp, bifaziale monokristalline Module | Deckt den Tagesverbrauch und lädt den Akku |
+| PV | ~1,8 kWp monokristalline Module | Deckt den Tagesverbrauch und lädt den Akku |
 | Kühlung | Lüfter + Wasserkühlkreislauf, gesteuert vom EMS | Nur beim Schnellladen in kurzen Netzfenstern nötig |
 | Steuerung | Python-EMS (dieses Repository) | Laufzeitprognose, 3-Tage-Reserve, Laden nach Abschaltplan |
 
-<img src="../assets/img/solar-panel-bifacial.png" alt="Bifaziales monokristallines Solarmodul, Vorder- und Rückseite" width="280" align="right">
+<img src="../assets/img/inverter-c.jpg" alt="Ein installierter Hybrid-Wechselrichter über dem Sicherungskasten" width="260" align="right">
 
 ## 1. Wechselrichter: Umbau des Spannungsfensters
 
@@ -36,7 +36,7 @@ Das BMS schaltet den gesamten Akkustrom über eine Reihe von MOSFETs. Auf den Se
 
 ## 3. Akku Generation 1: zylindrische Zellen
 
-<img src="../assets/img/battery-build-v1.jpg" alt="Teile der Generation 1: Zellmodule in Haltern, Isolierplatten, Nickel-Verbinder" width="420">
+<img src="../assets/img/pack-layout.jpg" alt="Teile der Generation 1: Zellmodule in Haltern, Isolierplatten, Nickel-Verbinder" width="400"> <img src="../assets/img/modules-welded.jpg" alt="Derselbe Akku nach dem Punktschweißen: 14 Module" width="400">
 
 - Zylindrische Li-Ionen-Zellen in Kunststoffhaltern, aufgeteilt in **14 Parallelgruppen → 14S**
 - **Isolierplatten** (gelb, Glas-Epoxid) zwischen Zellpolen und Verbindern
@@ -50,12 +50,14 @@ Das BMS schaltet den gesamten Akkustrom über eine Reihe von MOSFETs. Auf den Se
 - Große Ableiter und kurze Strompfade: **lange hoher Strom**, mit weniger Erwärmung als 18650- oder 21700-Zellen
 - Die Zellen sind in einem Rahmen gleichmäßig verspannt
 
+<img src="../assets/img/pouch-cells.jpg" alt="Lithium-Polymer-Pouchzellen in der Transportschale" width="320">
+
 ## 5. Verbindungstechnik: Punktschweißen, Kupfer + Nickel, Löten
 
 | Verbindung | Verfahren | Warum |
 |---|---|---|
 | Zelle ↔ Verbinder | **Punktschweißen** | Strom nur für Millisekunden, kaum Wärme erreicht die Zelle |
-| Hochstrompfade | **Kupfer + Nickel** im Verbund | Kupfer leitet den Strom, Nickel lässt sich gut schweißen |
+| Hochstrompfade | **Kupfer + Nickel** im Verbund (0,30 mm Kupferband) | Kupfer leitet den Strom, Nickel lässt sich gut schweißen |
 | Stecker, Leistungsanschlüsse, Balancer-Leitungen | **Löten** mit kurzen Wärmeimpulsen, gutem Flussmittel, großer Spitze | nie eine Zelle direkt erhitzen: eine heiße Zelle altert oder gast aus |
 
 ## 6. Thermomanagement

@@ -14,9 +14,17 @@
 
 **[▶ Die Geschichte in 3 Minuten](https://OWNER.github.io/REPO/?lang=de#video)** · **[🌐 Projekt-Website](https://OWNER.github.io/REPO/?lang=de)** · **[📐 Hardware](docs/de/hardware.md)** · **[🧠 Software](docs/de/software.md)** · **[🛠 Bautagebuch](docs/de/build-log.md)**
 
-<img src="docs/assets/img/battery-build-v1-wide.jpg" alt="Akku Generation 1: Zellmodule, Isolierplatten und Nickel-Verbinder vor der Montage" width="860">
+<img src="docs/assets/img/banner.jpg" alt="Solar-Heimkraftwerk: echte Fotos der Akkumodule, Pouchzellen, eines installierten Wechselrichters und der Module" width="900">
 
 </div>
+
+### Fotos vom Aufbau
+
+| | | |
+|---|---|---|
+| <img src="docs/assets/img/pack-layout.jpg" width="260" alt="Gen 1 parts laid out"><br><sub>Gen 1: Zellen, Isolierung, Nickel</sub> | <img src="docs/assets/img/copper-strip.jpg" width="260" alt="0.30 mm copper strip"><br><sub>0,30 mm Kupfer für die Strompfade</sub> | <img src="docs/assets/img/pouch-cells.jpg" width="260" alt="LG pouch cells"><br><sub>Gen 2: LG-Pouchzellen</sub> |
+| <img src="docs/assets/img/inverter-c.jpg" width="260" alt="Installed inverter"><br><sub>Installiert: saubere Wandmontage</sub> | <img src="docs/assets/img/inverter-b.jpg" width="260" alt="Inverter wired into the board"><br><sub>Installiert: am Verteiler angeschlossen</sub> | <img src="docs/assets/img/panels.jpg" width="260" alt="Solar panels"><br><sub>Solarmodule vor der Montage</sub> |
+
 
 ---
 
@@ -40,7 +48,7 @@ Geplante Stromabschaltungen, mehrmals am Tag. Mal kam das Netz für **vier Stund
 
 ```mermaid
 flowchart LR
-    PV["☀️ Solar-PV<br/>~1,8 kWp bifazial"] --> INV
+    PV["☀️ Solar-PV<br/>~1,8 kWp"] --> INV
     GRID["🔌 Netz<br/>geplante Fenster"] --> INV
     INV["⚡ Hybrid-Wechselrichter<br/>5 kW · reiner Sinus<br/>umgebautes Spannungsfenster"] --> HOME["🏠 Wohnung"]
     INV <--> BAT["🔋 Li-Ionen-Akku<br/>14S · ~10 kWh"]
@@ -70,7 +78,7 @@ Die Serien-MOSFETs der BMS-Platinen wurden von Hand ausgelötet und durch stärk
 <tr><td valign="top">
 
 ### 🔋 Zwei Akku-Generationen
-**v1:** zylindrische Li-Ionen-Zellen in Haltern, Isolierplatten, Nickel-Verbinder (Foto oben).
+**v1:** zylindrische Li-Ionen-Zellen in Haltern, Isolierplatten, Nickel-Verbinder, 14 punktgeschweißte Module (Foto oben).
 **v2:** kompakte **LG-Lithium-Polymer-Pouchzellen**, dieselbe Technologiefamilie wie in Smartphones. Sie liefern länger hohen Strom, bleiben kühler und passen in ein viel kleineres Gehäuse.
 
 </td><td valign="top">
@@ -126,6 +134,8 @@ pytest -q                                    # 23 Tests
 ├── tools/make_charts.py  erzeugt die Diagramme der Dokumentation
 ├── tools/video/          Code, der das Video erzeugt hat (TTS, Roboter, Renderer)
 ├── docs/                 GitHub-Pages-Website (EN/DE), Fotos, Video, Doku
+│   ├── index.html        Scroll-Story-Website (GSAP ScrollTrigger + Lenis, lokal eingebunden)
+│   ├── assets/site.js    Übersetzung, Scroll-Animationen, Interaktion
 └── .github/workflows/    CI: Lint + Tests unter Python 3.10-3.12
 ```
 
