@@ -1,4 +1,4 @@
-/** Small, independent UI behaviours: accordion list with hover preview, film play button, repository links. */
+/** Small, independent UI behaviours: accordion list with hover preview, film play button, language-aware links. */
 
 export function initRows() {
   const rows = [...document.querySelectorAll(".row")];
@@ -27,21 +27,19 @@ export function initFilm() {
   const video = document.getElementById("film-video");
   const button = document.getElementById("film-play");
   if (!video || !button) return;
-  const hide = () => button.remove();
+  const hide = () => {
+    video.poster = button.querySelector("img").src; // keep the picture until the first frame arrives
+    button.remove();
+  };
   button.addEventListener("click", () => { hide(); video.play().catch(() => {}); });
   video.addEventListener("play", hide, { once: true });
 }
 
-/** On GitHub Pages (owner.github.io/repo) every [data-repo] link points to the matching repository path. */
-export function initRepoLinks() {
-  const { hostname, pathname } = location;
-  if (!hostname.endsWith(".github.io")) return;
-  const owner = hostname.split(".")[0];
-  const repo = pathname.split("/").filter(Boolean)[0] ?? "";
-  const base = `https://github.com/${owner}/${repo}`;
+/** Links with a German counterpart (data-href-de) follow the active language. */
+export function initLangLinks() {
+  const links = [...document.querySelectorAll("[data-href-de]")].map((a) => ({ a, en: a.href, de: a.dataset.hrefDe }));
   const update = () => {
-    const lang = document.documentElement.lang || "en";
-    for (const a of document.querySelectorAll("[data-repo]")) a.href = base + (a.dataset.repo || "").replace("{lang}", lang);
+    for (const link of links) link.a.href = link[document.documentElement.lang] ?? link.en;
   };
   update();
   document.addEventListener("langchange", update);

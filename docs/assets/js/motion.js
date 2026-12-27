@@ -23,7 +23,8 @@ export async function loadMotion() {
   diagramScene(gsap, ScrollTrigger);
   footerScene(gsap);
 
-  ScrollTrigger.matchMedia({ "(min-width: 901px)": () => desktopScenes(gsap, ScrollTrigger) });
+  // pinned scenes need room; narrow or very low windows get the plain, swipeable layout
+  ScrollTrigger.matchMedia({ "(min-width: 901px) and (min-height: 600px)": () => desktopScenes(gsap, ScrollTrigger) });
 
   document.addEventListener("langchange", () => {
     storyTrigger.kill();
@@ -50,15 +51,16 @@ function powerScene(gsap) {
     .to(".reveal-word__cap", { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.95);
 }
 
-/* Story: words light up as they cross the viewport */
+/* Story: words light up as they cross the viewport. Unlit words stay readable (contrast ≥ 3:1). */
 function storyScene(gsap, ScrollTrigger) {
   const words = gsap.utils.toArray("#story-text .w");
-  gsap.set(words, { opacity: 0.15 });
+  const unlit = words.map((w) => (w.classList.contains("w--accent") ? 0.85 : 0.5));
+  gsap.set(words, { opacity: (i) => unlit[i] });
   return ScrollTrigger.create({
     trigger: "#story-text", start: "top 82%", end: "bottom 45%", scrub: true,
     onUpdate: ({ progress }) => {
       const lit = progress * words.length;
-      words.forEach((w, i) => { w.style.opacity = String(Math.min(1, Math.max(0.15, 0.15 + (lit - i) * 0.85))); });
+      words.forEach((w, i) => { w.style.opacity = String(gsap.utils.clamp(unlit[i], 1, unlit[i] + (lit - i) * (1 - unlit[i]))); });
     },
   });
 }
@@ -74,7 +76,7 @@ function diagramScene(gsap, ScrollTrigger) {
 }
 
 function footerScene(gsap) {
-  gsap.from(".footer__word", { yPercent: 45, autoAlpha: 0, scrollTrigger: { trigger: ".footer", start: "top bottom", end: "top 35%", scrub: true } });
+  gsap.from(".footer__word", { yPercent: 45, autoAlpha: 0, scrollTrigger: { trigger: ".footer", start: "top bottom", end: "bottom bottom", scrub: true } });
 }
 
 /* Desktop only: pinned big numbers and the horizontal build gallery */
@@ -93,15 +95,19 @@ function desktopScenes(gsap, ScrollTrigger) {
     onUpdate: ({ progress }) => { const k = Math.min(items.length - 1, Math.floor(progress * items.length)); dots.forEach((d, i) => d.classList.toggle("is-on", i === k)); },
   } });
   for (let i = 1; i < items.length; i++) {
-    tl.to(items[i - 1], { autoAlpha: 0, y: -60, duration: 0.4, ease: "power2.in" }, i)
-      .fromTo(items[i], { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, i + 0.25)
+    tl.to(items[i - 1], { autoAlpha: 0, y: -50, duration: 0.24, ease: "power2.in" }, i)
+      .fromTo(items[i], { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, i + 0.24)
       .to(media[i - 1], { autoAlpha: 0, scale: 1.06, duration: 0.5 }, i)
       .fromTo(media[i], { autoAlpha: 0, scale: 1.12 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "power2.out" }, i + 0.1);
   }
   tl.to({}, { duration: 0.6 });
 
   const track = document.getElementById("gallery-track");
-  const distance = () => track.scrollWidth - innerWidth;
+  // travel until the last card lines up with the page margin
+  const distance = () => {
+    const last = track.lastElementChild;
+    return Math.max(0, last.offsetLeft + last.offsetWidth + parseFloat(getComputedStyle(track).paddingRight) - innerWidth);
+  };
   gsap.to(track, { x: () => -distance(), scrollTrigger: {
     trigger: gallery, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true,
   } });

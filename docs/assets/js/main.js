@@ -8,7 +8,7 @@
 import { initialLang, setLang, bindSwitch } from "./i18n.js";
 import { initNav } from "./ui/nav.js";
 import { observeReveals } from "./ui/reveal.js";
-import { initRows, initFilm, initRepoLinks } from "./ui/interactions.js";
+import { initRows, initFilm, initLangLinks } from "./ui/interactions.js";
 
 const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const conn = navigator.connection;
@@ -19,7 +19,7 @@ async function boot() {
   initNav();
   initRows();
   initFilm();
-  initRepoLinks();
+  initLangLinks();
   await setLang(initialLang());
   observeReveals();
   document.addEventListener("langchange", () => observeReveals());

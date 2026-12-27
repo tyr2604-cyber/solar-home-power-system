@@ -4,18 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Solar Power Station: blackout-proof energy, built from scratch</title>
-<meta name="claude:search" content="A bright, warm, scroll-driven project showcase for a home solar power station with battery backup, in English and German. Scrolling reveals a giant masked word, big numbers, a horizontal gallery of real build photos, a narrated robot film, the Python energy manager and the results. Portfolio case study in the style of a premium product landing page.">
-<meta name="description" content="Solar panels, grid connection, a hand-built lithium battery and a Python energy manager that plans charging around scheduled blackouts. Up to 5 days of autonomy, installed in 3 homes.">
+<meta name="description" content="Solar panels, grid connection, a hand-built lithium battery and a Python energy manager that plans charging around scheduled blackouts. Up to 5 days of autonomy, installed in 3 homes. Created by tyr2604-cyber.">
+<meta name="author" content="tyr2604-cyber">
 <meta name="theme-color" content="#f7f2e9">
+<link rel="canonical" href="https://tyr2604-cyber.github.io/solar-home-power-system/">
+<link rel="author" href="https://github.com/tyr2604-cyber">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Home Solar Power Station">
+<meta property="og:site_name" content="Home Solar Power Station by tyr2604-cyber">
+<meta property="og:url" content="https://tyr2604-cyber.github.io/solar-home-power-system/">
+<meta property="og:title" content="Home Solar Power Station by tyr2604-cyber">
 <meta property="og:description" content="Blackout-proof energy for an apartment: solar, grid, hand-built Li-ion battery, Python energy manager.">
-<meta property="og:image" content="assets/img/banner.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://tyr2604-cyber.github.io/solar-home-power-system/assets/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blackouts happen. Nobody notices. Home Solar Power Station, created by tyr2604-cyber">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tyr2604-cyber.github.io/solar-home-power-system/assets/img/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Home Solar Power Station",
+  "description": "Home solar power station with battery backup: reworked inverter and BMS, hand-built lithium battery, Python energy manager.",
+  "url": "https://tyr2604-cyber.github.io/solar-home-power-system/",
+  "codeRepository": "https://github.com/tyr2604-cyber/solar-home-power-system",
+  "programmingLanguage": "Python",
+  "license": "https://opensource.org/license/mit",
+  "inLanguage": [
+    "en",
+    "de"
+  ],
+  "image": "https://tyr2604-cyber.github.io/solar-home-power-system/assets/img/og.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "tyr2604-cyber",
+    "url": "https://github.com/tyr2604-cyber"
+  }
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='22' fill='%23ff6a13'/><g stroke='%23ffb21e' stroke-width='7' stroke-linecap='round'><path d='M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M20 80l9-9M71 29l9-9'/></g></svg>">
 <link rel="preload" href="assets/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/avif" href="assets/img/r/panels-1161.avif" imagesrcset="assets/img/r/panels-640.avif 640w, assets/img/r/panels-1161.avif 1161w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="assets/img/r/panels-1161.avif" imagesrcset="assets/img/r/panels-640.avif 640w, assets/img/r/panels-1161.avif 1161w" imagesizes="100vw" fetchpriority="high" media="not all and (max-aspect-ratio: 3/4)">
+<link rel="preload" as="image" type="image/avif" href="assets/img/r/panels-portrait.avif" fetchpriority="high" media="(max-aspect-ratio: 3/4)">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="module" src="assets/js/main.js"></script>
@@ -33,8 +67,9 @@
       <li><a href="#film" data-i18n="nav.film">Film</a></li>
       <li><a href="#software" data-i18n="nav.software">Software</a></li>
       <li><a href="#results" data-i18n="nav.results">Results</a></li>
+      <li><a href="#creator" data-i18n="nav.creator">Creator</a></li>
     </ul>
-    <a class="gh" data-repo href="https://github.com/" rel="noopener">
+    <a class="gh" href="https://github.com/tyr2604-cyber/solar-home-power-system" rel="noopener">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
   </div>
 </nav>
@@ -48,6 +83,8 @@
 <!-- 00 · Hero -->
 <header class="hero" id="top" style="background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCDQ4XmvklGNi9as6ncmC9dYW49jWRaXktlkg/LIOMU3zTIxZskmhJWEtDTlukmt8E4c9TWUEL3QUd+BUm/HarGnRmS7RlXO05puyQbmcebNM9jgU+McUUVMdgY5hWx4dUGck0UVNT4WVHc/9k=)">
   <picture class="hero__media">
+    <source media="(max-aspect-ratio: 3/4)" type="image/avif" srcset="assets/img/r/panels-portrait.avif">
+    <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="assets/img/r/panels-portrait.webp">
     <source type="image/avif" srcset="assets/img/r/panels-640.avif 640w, assets/img/r/panels-1161.avif 1161w" sizes="100vw">
     <source type="image/webp" srcset="assets/img/r/panels-640.webp 640w, assets/img/r/panels-1161.webp 1161w" sizes="100vw">
     <img src="assets/img/panels.jpg" alt="" width="1161" height="721" fetchpriority="high" decoding="async">
@@ -56,6 +93,7 @@
     <span class="kicker" data-i18n="hero.kicker">Solar · Grid · Hand-built battery · Python</span>
     <h1><span class="line"><span data-i18n="hero.l1">Blackouts happen.</span></span><span class="line"><span data-i18n="hero.l2">Nobody notices.</span></span></h1>
     <p data-i18n="hero.text">A home power station built from scratch: it switches to battery in about 10 ms, plans its charging around the outage schedule and keeps the fridge, router and lights running for up to five days.</p>
+    <p class="byline"><span data-i18n="by">Created by</span> <a href="https://github.com/tyr2604-cyber" rel="author noopener">tyr2604-cyber</a></p>
     <div class="hero__cta">
       <a class="btn btn--sun" href="#film"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span data-i18n="hero.watch">Watch the 3-minute film</span></a>
       <a class="btn" href="#story" data-i18n="hero.scroll">Scroll the story</a>
@@ -69,6 +107,8 @@
 <!-- POWER: the word is cut out of a paper-coloured layer; scrolling zooms through it into the photo -->
 <section class="reveal-word" id="power" aria-labelledby="power-title">
   <picture class="reveal-word__photo">
+    <source media="(max-aspect-ratio: 3/5)" type="image/avif" srcset="assets/img/r/modules-welded-portrait.avif">
+    <source media="(max-aspect-ratio: 3/5)" type="image/webp" srcset="assets/img/r/modules-welded-portrait.webp">
     <source type="image/avif" srcset="assets/img/r/modules-welded-640.avif 640w, assets/img/r/modules-welded-956.avif 956w" sizes="100vw">
     <source type="image/webp" srcset="assets/img/r/modules-welded-640.webp 640w, assets/img/r/modules-welded-956.webp 956w" sizes="100vw">
     <img src="assets/img/modules-welded.jpg" alt="Fourteen spot-welded battery modules with nickel plates" width="956" height="1038" loading="lazy" decoding="async">
@@ -106,7 +146,7 @@
       <div class="numbers__stack">
         <div class="num"><div class="num__value">10<small>ms</small></div><h3 data-i18n="n1.title">From grid to battery. No flicker.</h3><p data-i18n="n1.text">A hybrid inverter with a clean sine wave takes over in about ten milliseconds. Routers don't reboot, clocks don't reset.</p><div class="num__photo"><img src="assets/img/r/inverter-c-520.webp" alt="" width="520" height="840" loading="lazy" decoding="async"></div></div>
         <div class="num"><div class="num__value">5<small data-i18n="n2.unit">days</small></div><h3 data-i18n="n2.title">On battery alone.</h3><p data-i18n="n2.text">About ten kilowatt-hours keep the essential circuits running for up to five days with no charging at all.</p><div class="num__photo"><img src="assets/img/r/pack-layout-640.webp" alt="" width="640" height="648" loading="lazy" decoding="async"></div></div>
-        <div class="num"><div class="num__value">1.5<small>×</small></div><h3 data-i18n="n3.title">More current through the BMS.</h3><p data-i18n="n3.text">Stock MOSFETs desoldered by hand and replaced with stronger parts: from about 100 A to about 150 A continuous.</p></div>
+        <div class="num"><div class="num__value"><span data-i18n="n3.value">1.5</span><small>×</small></div><h3 data-i18n="n3.title">More current through the BMS.</h3><p data-i18n="n3.text">Stock MOSFETs desoldered by hand and replaced with stronger parts: from about 100 A to about 150 A continuous.</p></div>
         <div class="num"><div class="num__value">3<small data-i18n="n4.unit">homes</small></div><h3 data-i18n="n4.title">Built, installed, still running.</h3><p data-i18n="n4.text">My home, my grandmother's apartment and a family friend's home. Plus five reworked inverters sold to other builders.</p><div class="num__photo"><img src="assets/img/r/inverter-b-640.webp" alt="" width="640" height="982" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="numbers__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
@@ -114,7 +154,7 @@
     <div class="numbers__media">
       <img src="assets/img/r/inverter-c-520.webp" alt="A hybrid inverter installed on the wall above its breaker box" width="520" height="840" loading="lazy" decoding="async">
       <img src="assets/img/r/pack-layout-957.webp" alt="Battery parts laid out before assembly" width="957" height="969" loading="lazy" decoding="async">
-      <div class="art"><svg viewBox="0 0 420 300" width="78%" role="img" aria-label="BMS board with eight replaced MOSFETs, about 100 A to about 150 A"><rect x="10" y="20" width="400" height="230" rx="18" fill="#0f3d27" stroke="#2f8f5c" stroke-width="3"/><path d="M30 40h80M30 52h80M30 64h80M30 76h80M30 88h80M30 100h80M30 112h80M30 124h80" stroke="#2f8f5c" stroke-opacity=".5" stroke-width="3"/><rect x="140" y="40" width="100" height="70" rx="8" fill="#0a0a0d"/><text x="190" y="82" fill="#9aa3b0" font-family="Inter,sans-serif" font-weight="600" font-size="18" text-anchor="middle">MCU</text><g fill="#ff8a2a"><rect x="40" y="150" width="34" height="40" rx="4"/><rect x="85" y="150" width="34" height="40" rx="4"/><rect x="130" y="150" width="34" height="40" rx="4"/><rect x="175" y="150" width="34" height="40" rx="4"/><rect x="220" y="150" width="34" height="40" rx="4"/><rect x="265" y="150" width="34" height="40" rx="4"/><rect x="310" y="150" width="34" height="40" rx="4"/><rect x="355" y="150" width="34" height="40" rx="4"/></g><text x="30" y="236" fill="#8fe0b0" font-family="Inter,sans-serif" font-weight="600" font-size="14">14S SMART BMS · 8 × MOSFET REPLACED</text><text x="40" y="284" fill="#b8ab97" font-family="Inter,sans-serif" font-weight="600" font-size="16">≈100 A</text><text x="200" y="284" fill="#ffb21e" font-family="Inter Tight,Inter,sans-serif" font-weight="800" font-size="22">→ ≈150 A</text></svg></div>
+      <div class="art"><svg viewBox="0 0 420 300" width="78%" role="img" aria-label="BMS board with eight replaced MOSFETs, about 100 A to about 150 A"><rect x="10" y="20" width="400" height="230" rx="18" fill="#0f3d27" stroke="#2f8f5c" stroke-width="3"/><path d="M30 40h80M30 52h80M30 64h80M30 76h80M30 88h80M30 100h80M30 112h80M30 124h80" stroke="#2f8f5c" stroke-opacity=".5" stroke-width="3"/><rect x="140" y="40" width="100" height="70" rx="8" fill="#0a0a0d"/><text x="190" y="82" fill="#9aa3b0" font-family="Inter,sans-serif" font-weight="600" font-size="18" text-anchor="middle">MCU</text><g fill="#ff8a2a"><rect x="40" y="150" width="34" height="40" rx="4"/><rect x="85" y="150" width="34" height="40" rx="4"/><rect x="130" y="150" width="34" height="40" rx="4"/><rect x="175" y="150" width="34" height="40" rx="4"/><rect x="220" y="150" width="34" height="40" rx="4"/><rect x="265" y="150" width="34" height="40" rx="4"/><rect x="310" y="150" width="34" height="40" rx="4"/><rect x="355" y="150" width="34" height="40" rx="4"/></g><text x="30" y="236" fill="#8fe0b0" font-family="Inter,sans-serif" font-weight="600" font-size="14" data-i18n="art.bms">14S SMART BMS · 8 × MOSFET REPLACED</text><text x="40" y="284" fill="#b8ab97" font-family="Inter,sans-serif" font-weight="600" font-size="16">≈100 A</text><text x="116" y="284" fill="#ffb21e" font-family="Inter Tight,Inter,sans-serif" font-weight="800" font-size="22">→ ≈150 A</text></svg></div>
       <img src="assets/img/r/inverter-b-1043.webp" alt="A second installation: hybrid inverter wired into the distribution board" width="1043" height="1600" loading="lazy" decoding="async">
     </div>
   </div>
@@ -141,13 +181,14 @@
         <g class="nodes" font-family="Inter, system-ui, sans-serif">
           <g transform="translate(40,50)"><rect width="250" height="90" rx="18" fill="#fffaf2" stroke="#ffb21e" stroke-width="2"/><circle cx="42" cy="45" r="13" fill="#ffb21e"/><text x="72" y="40" fill="#17130d" font-size="21" font-weight="600" data-i18n="d.pv">Solar PV</text><text x="72" y="66" fill="#5f5647" font-size="15">~1.8 kWp</text></g>
           <g transform="translate(40,260)"><rect width="250" height="90" rx="18" fill="#fffaf2" stroke="#1f9d6b" stroke-width="2"/><circle cx="42" cy="45" r="13" fill="#1f9d6b"/><text x="72" y="40" fill="#17130d" font-size="21" font-weight="600" data-i18n="d.grid">Grid</text><text x="72" y="66" fill="#5f5647" font-size="15" data-i18n="d.gridsub">scheduled windows</text></g>
-          <g transform="translate(470,172)"><rect width="230" height="96" rx="18" fill="#fffaf2" stroke="#3aa3b8" stroke-width="2"/><circle cx="40" cy="48" r="13" fill="#3aa3b8"/><text x="68" y="42" fill="#17130d" font-size="21" font-weight="600" data-i18n="d.inv">Inverter</text><text x="68" y="68" fill="#5f5647" font-size="15">5 kW · pure sine</text></g>
+          <g transform="translate(470,172)"><rect width="230" height="96" rx="18" fill="#fffaf2" stroke="#3aa3b8" stroke-width="2"/><circle cx="40" cy="48" r="13" fill="#3aa3b8"/><text x="68" y="42" fill="#17130d" font-size="21" font-weight="600" data-i18n="d.inv">Inverter</text><text x="68" y="68" fill="#5f5647" font-size="15" data-i18n="d.invsub">5 kW · pure sine</text></g>
           <g transform="translate(470,340)"><rect width="230" height="90" rx="18" fill="#fffaf2" stroke="#ff6a13" stroke-width="2"/><circle cx="40" cy="45" r="13" fill="#ff6a13"/><text x="68" y="40" fill="#17130d" font-size="21" font-weight="600" data-i18n="d.bat">Battery + BMS</text><text x="68" y="66" fill="#5f5647" font-size="15">14S · ~10 kWh</text></g>
           <g transform="translate(810,172)"><rect width="250" height="96" rx="18" fill="#fffaf2" stroke="#17130d" stroke-opacity=".35" stroke-width="2"/><circle cx="42" cy="48" r="13" fill="#17130d"/><text x="72" y="42" fill="#17130d" font-size="21" font-weight="600" data-i18n="d.home">Home</text><text x="72" y="68" fill="#5f5647" font-size="15" data-i18n="d.homesub">all circuits</text></g>
           <g transform="translate(810,340)"><rect width="250" height="90" rx="18" fill="#fffaf2" stroke="#8b6fd6" stroke-width="2"/><circle cx="42" cy="45" r="13" fill="#8b6fd6"/><text x="72" y="40" fill="#17130d" font-size="21" font-weight="600">Python EMS</text><text x="72" y="66" fill="#5f5647" font-size="15" data-i18n="d.emssub">forecast · control</text></g>
         </g>
       </svg>
     </div>
+    <p class="diagram__hint" data-i18n="arch.hint">Swipe to see the whole diagram →</p>
     <div class="steps">
       <div class="step" data-reveal><b style="color:var(--leaf)" data-i18n="s1.title">Grid on</b><span data-i18n="s1.text">The home runs from the grid. The battery charges, and the window length picks the strategy.</span></div>
       <div class="step" data-reveal style="--delay:.1s"><b style="color:var(--alarm)" data-i18n="s2.title">Grid off</b><span data-i18n="s2.text">The inverter switches to the battery in about 10 ms. The energy manager guards a 3-day reserve.</span></div>
@@ -167,7 +208,7 @@
     <article class="step-card"><div class="step-card__media"><picture><source type="image/webp" srcset="assets/img/r/modules-welded-640.webp 640w, assets/img/r/modules-welded-956.webp 956w" sizes="(max-width: 900px) 80vw, 520px"><img src="assets/img/modules-welded.jpg" alt="Fourteen spot-welded battery modules" width="956" height="1038" loading="lazy" decoding="async"></picture></div><div class="step-card__body"><span class="step-card__no">02</span><h3 data-i18n="c2.title">14 modules, spot-welded</h3><p data-i18n="c2.text">Every cell spot-welded: a few milliseconds of current, almost no heat in the cell. 14 parallel groups in series give 14S, 42–58.8 V.</p></div></article>
     <article class="step-card"><div class="step-card__media"><picture><source type="image/webp" srcset="assets/img/r/copper-strip-640.webp 640w, assets/img/r/copper-strip-795.webp 795w" sizes="(max-width: 900px) 80vw, 520px"><img src="assets/img/copper-strip.jpg" alt="0.30 mm copper strip measured with a caliper" width="795" height="802" loading="lazy" decoding="async"></picture></div><div class="step-card__body"><span class="step-card__no">03</span><h3 data-i18n="c3.title">Copper + nickel for current</h3><p data-i18n="c3.text">0.30 mm copper strip on the high-current paths, nickel on top for clean welds. Terminals soldered in short, controlled bursts.</p></div></article>
     <article class="step-card"><div class="step-card__media"><div class="art"><svg viewBox="0 0 520 290" width="88%" role="img" aria-label="Output power versus battery voltage: the stock inverter derates from 48 V, the reworked one keeps full power to 42 V"><g font-family="Inter,sans-serif" font-size="13" fill="#b8ab97"><line x1="50" y1="50" x2="500" y2="50" stroke="#ffffff14"/><line x1="50" y1="240" x2="500" y2="240" stroke="#ffffff2a"/><text x="44" y="54" text-anchor="end">5 kW</text><text x="44" y="244" text-anchor="end">0</text><text x="50" y="266">58.8 V</text><text x="275" y="266" text-anchor="middle">50 V</text><text x="500" y="266" text-anchor="end">42 V</text></g><polyline points="50,50 272,50 380,240 500,240" fill="none" stroke="#e5432f" stroke-width="4"/><polyline points="50,50 484,50 500,240" fill="none" stroke="#3ccf8e" stroke-width="4"/><g font-family="Inter,sans-serif" font-weight="600" font-size="15"><text x="100" y="150" fill="#ff7a66" data-i18n="ch.stock">stock: derates from 48 V</text><text x="50" y="30" fill="#3ccf8e" data-i18n="ch.mod">reworked: full power to 42 V</text></g></svg></div></div><div class="step-card__body"><span class="step-card__no">04</span><h3 data-i18n="c4.title">Inverter rework</h3><p data-i18n="c4.text">Stock inverters start cutting power at about 48 V, long before a 14S pack is empty. Voltage sensing and thresholds were re-tuned so the BMS, not the inverter, sets the limits.</p></div></article>
-    <article class="step-card"><div class="step-card__media"><div class="art"><svg viewBox="0 0 420 240" width="84%" aria-hidden="true"><rect x="10" y="10" width="400" height="200" rx="18" fill="#0f3d27" stroke="#2f8f5c" stroke-width="3"/><rect x="140" y="30" width="100" height="60" rx="8" fill="#0a0a0d"/><text x="190" y="67" fill="#9aa3b0" font-family="Inter,sans-serif" font-weight="600" font-size="16" text-anchor="middle">MCU</text><g fill="#ff8a2a"><rect x="40" y="120" width="34" height="40" rx="4"/><rect x="85" y="120" width="34" height="40" rx="4"/><rect x="130" y="120" width="34" height="40" rx="4"/><rect x="175" y="120" width="34" height="40" rx="4"/><rect x="220" y="120" width="34" height="40" rx="4"/><rect x="265" y="120" width="34" height="40" rx="4"/><rect x="310" y="120" width="34" height="40" rx="4"/><rect x="355" y="120" width="34" height="40" rx="4"/></g><text x="30" y="195" fill="#8fe0b0" font-family="Inter,sans-serif" font-weight="600" font-size="13">≈100 A → ≈150 A CONTINUOUS</text></svg></div></div><div class="step-card__body"><span class="step-card__no">05</span><h3 data-i18n="c5.title">BMS upgrade</h3><p data-i18n="c5.text">Hot-air rework: stock MOSFETs out, stronger low-resistance parts in. About 1.5× the continuous current, cooler under load.</p></div></article>
+    <article class="step-card"><div class="step-card__media"><div class="art"><svg viewBox="0 0 420 240" width="84%" aria-hidden="true"><rect x="10" y="10" width="400" height="200" rx="18" fill="#0f3d27" stroke="#2f8f5c" stroke-width="3"/><rect x="140" y="30" width="100" height="60" rx="8" fill="#0a0a0d"/><text x="190" y="67" fill="#9aa3b0" font-family="Inter,sans-serif" font-weight="600" font-size="16" text-anchor="middle">MCU</text><g fill="#ff8a2a"><rect x="40" y="120" width="34" height="40" rx="4"/><rect x="85" y="120" width="34" height="40" rx="4"/><rect x="130" y="120" width="34" height="40" rx="4"/><rect x="175" y="120" width="34" height="40" rx="4"/><rect x="220" y="120" width="34" height="40" rx="4"/><rect x="265" y="120" width="34" height="40" rx="4"/><rect x="310" y="120" width="34" height="40" rx="4"/><rect x="355" y="120" width="34" height="40" rx="4"/></g><text x="30" y="195" fill="#8fe0b0" font-family="Inter,sans-serif" font-weight="600" font-size="13" data-i18n="art.amps">≈100 A → ≈150 A CONTINUOUS</text></svg></div></div><div class="step-card__body"><span class="step-card__no">05</span><h3 data-i18n="c5.title">BMS upgrade</h3><p data-i18n="c5.text">Hot-air rework: stock MOSFETs out, stronger low-resistance parts in. About 1.5× the continuous current, cooler under load.</p></div></article>
     <article class="step-card"><div class="step-card__media"><picture><source type="image/webp" srcset="assets/img/r/pouch-cells-640.webp 640w, assets/img/r/pouch-cells-670.webp 670w" sizes="(max-width: 900px) 80vw, 520px"><img src="assets/img/pouch-cells.jpg" alt="Flat lithium-polymer pouch cells in a transport tray" width="670" height="860" loading="lazy" decoding="async"></picture></div><div class="step-card__body"><span class="step-card__no">06</span><h3 data-i18n="c6.title">Generation 2: LG pouch cells</h3><p data-i18n="c6.text">Flat lithium-polymer cells, the same family as phone batteries. High current for hours, cooler than 18650 / 21700 cells, a much smaller box.</p></div></article>
     <article class="step-card"><div class="step-card__media"><picture><source type="image/webp" srcset="assets/img/r/panels-640.webp 640w, assets/img/r/panels-1161.webp 1161w" sizes="(max-width: 900px) 80vw, 520px"><img src="assets/img/panels.jpg" alt="A stack of black monocrystalline solar panels" width="1161" height="721" loading="lazy" decoding="async"></picture></div><div class="step-card__body"><span class="step-card__no">07</span><h3 data-i18n="c7.title">Solar on top</h3><p data-i18n="c7.text">Panels carry the daytime load and top the battery up, so the stored energy is left for the night.</p></div></article>
     <article class="step-card"><div class="step-card__media"><picture><source type="image/webp" srcset="assets/img/r/inverter-a-640.webp 640w, assets/img/r/inverter-a-800.webp 800w" sizes="(max-width: 900px) 80vw, 520px"><img src="assets/img/inverter-a.jpg" alt="Inverter mounted on a wall during wiring" width="800" height="1570" loading="lazy" decoding="async"></picture></div><div class="step-card__body"><span class="step-card__no">08</span><h3 data-i18n="c8.title">Wired in and commissioned</h3><p data-i18n="c8.text">Breakers, cabling, BMS setup, balancing and load tests. Then the real test: the next blackout.</p></div></article>
@@ -181,13 +222,13 @@
   <div class="wrap">
     <div style="text-align:center;margin-bottom:46px"><span class="kicker" data-i18n="film.kicker">04 · The film</span><h2 class="title" data-i18n="film.title" data-reveal>Meet Volt. He explains it in 3 minutes.</h2></div>
     <div class="film__box" data-reveal>
-      <video id="film-video" preload="none" poster="assets/img/r/poster.webp" playsinline controls width="1280" height="720">
+      <video id="film-video" preload="none" playsinline controls width="1280" height="720">
         <source src="assets/video/solar-story-720p.mp4" type="video/mp4">
         <track kind="subtitles" srclang="en" label="English" src="assets/video/subtitles.en.vtt">
       </video>
-      <button class="film__play" id="film-play" type="button" aria-label="Play the video"><span><svg width="34" height="34" viewBox="0 0 24 24" fill="#1c0d00" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+      <button class="film__play" id="film-play" type="button" aria-label="Play the video"><img src="assets/img/r/poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span><svg width="34" height="34" viewBox="0 0 24 24" fill="#1c0d00" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
     </div>
-    <div class="film__meta"><span>3:21</span><span data-i18n="film.lang">English narration · English subtitles</span><a href="assets/video/solar-story-1080p.mp4" data-i18n="film.dl">1080p file ↓</a><a data-repo="/blob/main/docs/video/storyboard.md" href="https://github.com/" data-i18n="film.sb">Storyboard, second by second →</a></div>
+    <div class="film__meta"><span>3:21</span><span data-i18n="film.lang">English narration · English subtitles</span><a href="assets/video/solar-story-1080p.mp4" data-i18n="film.dl">1080p file ↓</a><a href="https://github.com/tyr2604-cyber/solar-home-power-system/blob/main/docs/video/storyboard.md" rel="noopener" data-i18n="film.sb">Storyboard, second by second →</a></div>
   </div>
 </section>
 
@@ -258,14 +299,31 @@
   </div>
 </section>
 
-<!-- 08 · Safety & skills -->
+<!-- 08 · Safety -->
 <section class="section section--tint" id="safety">
   <div class="wrap">
     <span class="kicker" data-i18n="safe.kicker">08 · Safety</span>
     <h2 class="title" data-i18n="safe.title" data-reveal style="max-width:1000px;margin-bottom:48px">An overheated cell is how batteries fail. So nothing gets hot.</h2>
     <div class="risks" id="risks"></div>
-    <div class="skills" id="skills"></div>
     <p class="note" data-i18n="note">A note on the numbers: the station was built several times and evolved along the way. Component values describe the representative generation-2 configuration; the charts come from the included simulator.</p>
+  </div>
+</section>
+
+<!-- 09 · Creator -->
+<section class="section creator" id="creator">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker" data-i18n="cr.kicker">09 · The creator</span><h2 class="title creator__name" data-reveal>tyr2604-cyber</h2></div>
+      <div data-reveal>
+        <p class="lead" data-i18n="cr.text">I designed this station, welded its battery, reworked the inverters and BMS boards by hand and wrote the software that decides how it charges.</p>
+        <div class="creator__links">
+          <a class="btn btn--sun" href="https://github.com/tyr2604-cyber" rel="author noopener" data-i18n="cr.profile">GitHub profile</a>
+          <a class="btn" href="https://github.com/tyr2604-cyber/solar-home-power-system" rel="noopener" data-i18n="cr.code">Source code</a>
+        </div>
+      </div>
+    </div>
+    <h3 class="sr-only" data-i18n="cr.skills">Skills used in this project</h3>
+    <div class="skills" id="skills"></div>
   </div>
 </section>
 </main>
@@ -273,7 +331,7 @@
 <footer class="footer">
   <div class="wrap">
     <div class="footer__word" aria-hidden="true">SOLAR</div>
-    <div class="footer__row"><span data-i18n="ft.text">Home Solar Power Station · MIT License</span><span><a data-repo href="https://github.com/" data-i18n="ft.code">Source code</a><a data-repo="/tree/main/docs/{lang}" href="https://github.com/" data-i18n="ft.docs">Documentation</a><a href="#top" data-i18n="ft.top">Back to top ↑</a></span></div>
+    <div class="footer__row"><span>© 2026 <a href="https://github.com/tyr2604-cyber" rel="author noopener">tyr2604-cyber</a> · <span data-i18n="ft.license">MIT License</span></span><span class="footer__links"><a href="https://github.com/tyr2604-cyber/solar-home-power-system" rel="noopener" data-i18n="ft.code">Source code</a><a href="https://github.com/tyr2604-cyber/solar-home-power-system#documentation" data-href-de="https://github.com/tyr2604-cyber/solar-home-power-system/blob/main/README.de.md#dokumentation" rel="noopener" data-i18n="ft.docs">Documentation</a><a href="#top" data-i18n="ft.top">Back to top ↑</a></span></div>
   </div>
 </footer>
 </body>

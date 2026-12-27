@@ -40,7 +40,6 @@ test("every image file referenced by the page exists (all sizes and formats)", a
       const list = el.getAttribute("srcset") || el.getAttribute("imagesrcset");
       for (const part of list.split(",")) set.add(new URL(part.trim().split(/\s+/)[0], location.href).href);
     }
-    set.add(new URL(document.querySelector("video").getAttribute("poster"), location.href).href);
     return [...set].filter((u) => !u.startsWith("data:"));
   });
   expect(urls.length).toBeGreaterThan(20);
@@ -48,6 +47,14 @@ test("every image file referenced by the page exists (all sizes and formats)", a
     const res = await page.request.get(url);
     expect(res.status(), url).toBe(200);
   }
+});
+
+test("the film starts from the poster button", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#film-play").click();
+  await expect(page.locator("#film-play")).toHaveCount(0);
+  await expect(page.locator("#film-video")).toHaveAttribute("poster", /poster\.webp$/);
+  await page.waitForFunction(() => document.getElementById("film-video").networkState !== HTMLMediaElement.NETWORK_EMPTY);
 });
 
 test("accordion opens one row at a time", async ({ page }) => {
@@ -68,4 +75,22 @@ test("reduced motion: no animation engine, everything readable", async ({ browse
   expect(await page.evaluate(() => Boolean(window.gsap))).toBe(false);
   await expect(page.locator("#power-title")).toBeVisible();
   await context.close();
+});
+
+test("the creator is credited and every GitHub link leads to the project", async ({ page }) => {
+  const profile = "https://github.com/tyr2604-cyber";
+  const repo = `${profile}/solar-home-power-system`;
+  await page.goto("/");
+  await expect(page.locator('meta[name="author"]')).toHaveAttribute("content", "tyr2604-cyber");
+  await expect(page.locator(".hero .byline")).toHaveText("Created by tyr2604-cyber");
+  await expect(page.locator("#creator h2")).toHaveText("tyr2604-cyber");
+  await expect(page.locator(".footer")).toContainText("© 2026 tyr2604-cyber");
+
+  const links = await page.locator('a[href*="github.com"]').evaluateAll((all) => all.map((a) => a.href));
+  expect(links.length).toBeGreaterThanOrEqual(7);
+  for (const href of links) expect(href === profile || href.startsWith(repo), href).toBe(true);
+
+  await page.goto("/?lang=de");
+  await expect(page.locator(".hero .byline")).toHaveText("Entwickelt und gebaut von tyr2604-cyber");
+  await expect(page.locator(".footer a", { hasText: "Dokumentation" })).toHaveAttribute("href", `${repo}/blob/main/README.de.md#dokumentation`);
 });
