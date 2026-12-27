@@ -17,6 +17,8 @@ CYAN = (0.33, 0.9, 1.0)
 GREEN = (0.30, 1.0, 0.55)
 RED = (1.0, 0.35, 0.30)
 FONT = 'Inter'
+CREATOR = 'tyr2604-cyber'
+REPO_URL = f'github.com/{CREATOR}/solar-home-power-system'
 
 
 def ease(x):
@@ -31,6 +33,15 @@ def eout(x):
 
 def ramp(t, a, b):
     return ease((t - a) / max(b - a, 1e-6))
+
+
+def credit(c, x, y, size, a, align='left'):
+    """'Created by <creator>' on one line, the name in bold amber"""
+    lead = 'Created by '
+    w1 = text_w(c, lead, size)
+    if align == 'center': x -= (w1 + text_w(c, CREATOR, size, True)) / 2
+    text(c, lead, x, y, size, INK, a=a)
+    text(c, CREATOR, x + w1, y, size, AMBER, True, a=a)
 
 
 def rgba(c, col, a=1.0):
@@ -229,22 +240,25 @@ def sc_hook(c, t, D, m):
         draw_robot(c, 1560, 560 + 300 * (1 - ra), .62, t, m, gauge=1.0, arm=.0)
 
 
-def sc_title(c, t, D, m):
+def sc_title(c, t, D, m, arm=None, up=0, down=0):
+    """title card; `up` / `down` move the title and the chips apart to make room for a play button (poster)"""
     ra = eout(t / .8)
-    draw_robot(c, 440, 470 + 60 * (1 - ra), .86, t, m, gauge=.9, arm=ramp(t, .6, 1.4) * (1 - ramp(t, 5.5, 6.5)), look=.5)
+    if arm is None: arm = ramp(t, .6, 1.4) * (1 - ramp(t, 5.5, 6.5))
+    draw_robot(c, 440, 470 + 60 * (1 - ra), .86, t, m, gauge=.9, arm=arm, look=.5)
     a = ramp(t, .5, 1.1)
-    text(c, 'HOME SOLAR', 840, 400, 104, INK, True, a=a)
-    text(c, 'POWER STATION', 840, 510, 104, AMBER, True, a=ramp(t, .8, 1.4))
+    text(c, 'HOME SOLAR', 840, 360 - up, 104, INK, True, a=a)
+    text(c, 'POWER STATION', 840, 470 - up, 104, AMBER, True, a=ramp(t, .8, 1.4))
+    credit(c, 844, 548 - up, 40, ramp(t, 4.3, 4.8))  # on "built from scratch"
     items = ['Solar PV', 'Grid-tied', 'Custom Li-ion battery', 'Python EMS']
     x = 844
     for i, s in enumerate(items):
         aa = ramp(t, [5.6, 6.6, 7.6, 8.9][i], [6.0, 7.0, 8.0, 9.3][i])
         w = text_w(c, s, 28) + 44
-        rrect(c, x, 570, w, 56, 28); rgba(c, AMBER if i == 3 else CYAN, .14 * aa); c.fill()
-        rrect(c, x, 570, w, 56, 28); c.set_line_width(2); rgba(c, AMBER if i == 3 else CYAN, .7 * aa); c.stroke()
-        text(c, s, x + 22, 607, 28, INK, a=aa)
+        rrect(c, x, 610 + down, w, 56, 28); rgba(c, AMBER if i == 3 else CYAN, .14 * aa); c.fill()
+        rrect(c, x, 610 + down, w, 56, 28); c.set_line_width(2); rgba(c, AMBER if i == 3 else CYAN, .7 * aa); c.stroke()
+        text(c, s, x + 22, 647 + down, 28, INK, a=aa)
         x += w + 16
-    text(c, 'designed · built · installed in 3 homes', 844, 700, 30, MUTED, a=ramp(t, 9.4, 10.0))
+    text(c, 'designed · built · installed in 3 homes', 844, 730 + down, 30, MUTED, a=ramp(t, 9.4, 10.0))
 
 
 def sc_problem(c, t, D, m):
@@ -606,10 +620,10 @@ def sc_skills(c, t, D, m):
 
 
 def sc_outro(c, t, D, m):
-    draw_robot(c, 960, 380, .7, t, m, gauge=1.0, arm=ramp(t, 4.5, 5.2), look=0)
-    a = ramp(t, 4.6, 5.3)
-    text(c, 'Thanks for watching', 960, 820, 64, INK, True, 'center', a=a)
-    text(c, 'full documentation on GitHub', 960, 880, 30, AMBER, align='center', a=ramp(t, 5.2, 5.8))
+    draw_robot(c, 960, 360, .7, t, m, gauge=1.0, arm=ramp(t, 4.5, 5.2), look=0)
+    text(c, 'Thanks for watching', 960, 784, 64, INK, True, 'center', a=ramp(t, 4.6, 5.3))
+    credit(c, 960, 850, 40, ramp(t, 4.9, 5.5), 'center')
+    text(c, REPO_URL, 960, 908, 30, MUTED, align='center', a=ramp(t, 5.8, 6.3))  # on "documentation is on GitHub"
 
 
 SCENES = {'hook': sc_hook, 'title': sc_title, 'problem': sc_problem, 'arch': sc_arch, 'inverter': sc_inverter,
@@ -672,10 +686,21 @@ def render_scene(meta, only_frames=None):
         return rc
 
 
+def render_poster():
+    """title card with everything visible and Volt waving; the centre stays free for the play button"""
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    c = cairo.Context(surf)
+    c.set_source_surface(BGS, 0, 0); c.paint()
+    sc_title(c, 10.6, 11.0, 0.0, arm=1.0, up=185, down=110)
+    surf.write_to_png(f'{ROOT}/stills/poster.png')
+
+
 if __name__ == '__main__':
     os.makedirs(f'{ROOT}/scenes', exist_ok=True); os.makedirs(f'{ROOT}/stills', exist_ok=True)
-    T = json.load(open(f'{ROOT}/timing.json'))
     mode = sys.argv[1]
+    if mode == 'poster':
+        render_poster(); sys.exit()
+    T = json.load(open(f'{ROOT}/timing.json'))
     names = sys.argv[2:] or [m['name'] for m in T]
     for m in T:
         if m['name'] not in names: continue

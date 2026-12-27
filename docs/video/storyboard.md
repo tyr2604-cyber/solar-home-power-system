@@ -1,6 +1,6 @@
 # Video storyboard
 
-**"Home Solar Power Station: the 3-minute story"** · 1920×1080 · 30 fps · 3:21 · English narration · burned-in English subtitles (+ [SRT](../assets/video/subtitles.en.srt) / [VTT](../assets/video/subtitles.en.vtt))
+**"Home Solar Power Station: the 3-minute story"** · 1920×1080 · 30 fps · 3:21 · created by [tyr2604-cyber](https://github.com/tyr2604-cyber) · English narration · burned-in English subtitles (+ [SRT](../assets/video/subtitles.en.srt) / [VTT](../assets/video/subtitles.en.vtt))
 
 The narrator is **Volt**, an original chrome engineer robot with amber glasses, a sun antenna and a battery gauge on its chest. It is drawn in code (`cairo`), and its LED mouth is driven by the loudness of the narration.
 
@@ -19,7 +19,7 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 
 ## 02 · title  ` 10.67 –  21.65 s`
 
-**Visual:** Volt slides in on the left and waves. Title "HOME SOLAR / POWER STATION" builds up. Four chips (Solar PV, Grid-tied, Custom Li-ion battery, Python EMS) pop in as each one is spoken. Tagline: designed · built · installed in 3 homes.
+**Visual:** Volt slides in on the left and waves. Title "HOME SOLAR / POWER STATION" builds up. On "built from scratch" the credit appears: "Created by tyr2604-cyber". Four chips (Solar PV, Grid-tied, Custom Li-ion battery, Python EMS) pop in as each one is spoken. Tagline: designed · built · installed in 3 homes.
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -178,7 +178,7 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 
 ## 15 · outro  `192.33 – 201.19 s`
 
-**Visual:** Volt centred, waves on "Thanks for watching". Text: full documentation on GitHub. Fade to black.
+**Visual:** Volt centred, waves on "Thanks for watching". Credit: "Created by tyr2604-cyber", then the repository address when the documentation is mentioned. Fade to black.
 
 | from | to | narration / subtitle |
 |---:|---:|---|
@@ -192,4 +192,4 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 1. Script written per scene, split into subtitle-sized phrases
 2. Each phrase voiced separately (Kokoro TTS), so subtitle timings are exact
 3. Scenes rendered frame by frame with cairo (robot, diagrams, charts, real photos)
-4. Scenes concatenated; narration mixed with a soft ambient pad that ducks under the voice
+4. Scenes concatenated; narration mixed with an upbeat 112 bpm track that ducks under the voice

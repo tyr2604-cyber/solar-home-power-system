@@ -15,6 +15,8 @@ How `docs/assets/video/solar-story-*.mp4` was made. Everything is code: no video
 pip install cairocffi kokoro-onnx soundfile numpy pillow
 export KOKORO_MODEL=kokoro-v1.0.onnx KOKORO_VOICES=voices-v1.0.bin
 python tts_chunks.py && python render.py full && python assemble.py
+python render.py full title outro   # re-render single scenes
+python render.py poster             # video poster (stills/poster.png)
 # then concatenate build/scenes/*.mp4 in scene order and mux with build/narration_mix.wav
 ```
 
