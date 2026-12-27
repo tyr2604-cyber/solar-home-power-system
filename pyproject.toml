@@ -1,21 +1,26 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "solar-ems"
-version = "2.1.0"
+version = "2.1.1"
 description = "Energy management for a DIY home solar power station with battery backup and outage-aware charging"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
-authors = [{ name = "Solar Home Power System" }]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "tyr2604-cyber" }]
 keywords = ["solar", "battery", "bms", "inverter", "energy-management", "ups", "off-grid"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
   "Topic :: Scientific/Engineering",
 ]
+
+[project.urls]
+Homepage = "https://tyr2604-cyber.github.io/solar-home-power-system/"
+Repository = "https://github.com/tyr2604-cyber/solar-home-power-system"
+Changelog = "https://github.com/tyr2604-cyber/solar-home-power-system/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=7", "pytest-cov>=5", "ruff>=0.4", "mypy>=1.10", "matplotlib>=3.7"]

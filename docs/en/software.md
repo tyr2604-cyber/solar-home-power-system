@@ -61,7 +61,7 @@ Minute-by-minute model of the battery, PV (sine-shaped day, real-world derate), 
 
 - 35 pytest tests at 99 % line coverage: physics, charge strategy, thermal limits, governor, schedule, CLI, end-to-end weeks
 - `mypy --strict` clean, the package ships `py.typed`
-- 10 Playwright browser tests for the website (desktop + mobile)
+- 14 Playwright browser tests for the website (desktop + mobile)
 - `ruff` lint (pyflakes, bugbear, pyupgrade, isort)
 - GitHub Actions CI on Python 3.10, 3.11 and 3.12
 - Typed dataclasses, no runtime dependencies

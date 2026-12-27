@@ -6,15 +6,17 @@
 
 ### Blackout-proof energy for an apartment: solar, grid, a hand-built lithium battery and a Python brain that plans ahead
 
+Created by **[tyr2604-cyber](https://github.com/tyr2604-cyber)**
+
 [![CI](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-35%20%2B%2010%20browser-2ea44f)
+![Tests](https://img.shields.io/badge/tests-35%20%2B%2014%20browser-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Installs](https://img.shields.io/badge/installed-3%20homes-f5b82e)
 
 **[▶ Watch the 3-minute story](https://tyr2604-cyber.github.io/solar-home-power-system/#film)** · **[🌐 Project website](https://tyr2604-cyber.github.io/solar-home-power-system/)** · **[📐 Hardware](docs/en/hardware.md)** · **[🧠 Software](docs/en/software.md)** · **[🛠 Build log](docs/en/build-log.md)**
 
-<img src="docs/assets/img/banner.jpg" alt="Home Solar Power Station: real photos of the battery modules, pouch cells, an installed inverter and the panels" width="900">
+<img src="docs/assets/img/banner.jpg" alt="Blackouts happen. Nobody notices. Home Solar Power Station, created by tyr2604-cyber: photos of the panels, the battery parts, the copper strip and an installed inverter" width="900">
 
 </div>
 
@@ -22,9 +24,8 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/assets/img/pack-layout.jpg" width="260" alt="Gen 1 parts laid out"><br><sub>Gen 1: cells, insulation, nickel</sub> | <img src="docs/assets/img/copper-strip.jpg" width="260" alt="0.30 mm copper strip"><br><sub>0.30 mm copper for the current paths</sub> | <img src="docs/assets/img/pouch-cells.jpg" width="260" alt="LG pouch cells"><br><sub>Gen 2: LG pouch cells</sub> |
-| <img src="docs/assets/img/inverter-c.jpg" width="260" alt="Installed inverter"><br><sub>Installed: clean wall mount</sub> | <img src="docs/assets/img/inverter-b.jpg" width="260" alt="Inverter wired into the board"><br><sub>Installed: wired into the board</sub> | <img src="docs/assets/img/panels.jpg" width="260" alt="Solar panels"><br><sub>Solar panels before mounting</sub> |
-
+| <img src="docs/assets/img/pack-layout.jpg" width="260" alt="Generation 1 parts laid out: cell modules, insulation boards, nickel plates"><br><sub>Gen 1: cells, insulation, nickel</sub> | <img src="docs/assets/img/modules-welded.jpg" width="260" alt="Fourteen spot-welded battery modules"><br><sub>Gen 1: 14 modules, spot-welded</sub> | <img src="docs/assets/img/copper-strip.jpg" width="260" alt="0.30 mm copper strip under a caliper"><br><sub>0.30 mm copper for the current paths</sub> |
+| <img src="docs/assets/img/pouch-cells.jpg" width="260" alt="LG pouch cells in a transport tray"><br><sub>Gen 2: LG pouch cells</sub> | <img src="docs/assets/img/inverter-b.jpg" width="260" alt="Inverter wired into the distribution board"><br><sub>Installed: wired into the board</sub> | <img src="docs/assets/img/inverter-c.jpg" width="260" alt="Installed inverter above its breaker box"><br><sub>Installed: clean wall mount</sub> |
 
 ---
 
@@ -150,7 +151,7 @@ No grid, no sun, essential loads: 4.9 days
 │   ├── adr/                  architecture decision records
 │   ├── en/  de/              hardware, software, build log, safety
 │   └── video/                storyboard (generated from the film's timing data)
-├── tools/                    chart generator, film pipeline (TTS, robot, renderer, music)
+├── tools/                    chart generator, share cards, film pipeline (TTS, robot, renderer, music)
 ├── Makefile                  make check = everything CI runs
 └── .github/workflows/ci.yml  Python 3.10–3.12 + website job
 ```
@@ -172,8 +173,8 @@ No grid, no sun, essential loads: 4.9 days
 | | |
 |---|---|
 | **Python** | `mypy --strict` clean · 35 tests · 98 %+ branch-aware coverage (CI gate 95 %) · ruff |
-| **Website** | ESLint · html-validate · 10 Playwright tests on desktop and mobile |
-| **Performance** | Lighthouse mobile: 93 performance · 96 accessibility · 100 best practices · 100 SEO · CLS 0 |
+| **Website** | ESLint · html-validate · 14 Playwright tests on desktop and mobile |
+| **Performance** | Lighthouse mobile: 99 performance · 100 accessibility · 100 best practices · 100 SEO · CLS 0 |
 | **Process** | CI on every push · pre-commit hooks · `make check` · decision records |
 
 ## Skills demonstrated
@@ -186,4 +187,8 @@ The station was built several times and evolved along the way. The values in thi
 
 > ⚠️ Lithium batteries and mains voltage can kill. This project is documentation of personal engineering work, not a building guide. See [safety.md](docs/en/safety.md).
 
-<div align="center"><sub>MIT License · Made with a soldering iron, a spot welder and Python</sub></div>
+## Author
+
+**[tyr2604-cyber](https://github.com/tyr2604-cyber)** designed the station, welded the battery, reworked the inverters and BMS boards by hand and wrote the control software.
+
+<div align="center"><sub>© 2026 <a href="https://github.com/tyr2604-cyber">tyr2604-cyber</a> · <a href="LICENSE">MIT License</a> · Made with a soldering iron, a spot welder and Python</sub></div>

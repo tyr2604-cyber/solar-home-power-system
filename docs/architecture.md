@@ -59,7 +59,7 @@ docs/
 │   ├── locales/en.js, de.js
 │   ├── ui/nav.js           progress bar, nav state, current section (IntersectionObserver)
 │   ├── ui/reveal.js        entrance animations + counters, no library
-│   ├── ui/interactions.js  accordion, hover preview, film button, repository links
+│   ├── ui/interactions.js  accordion, hover preview, film button, language-aware links
 │   └── motion.js           GSAP ScrollTrigger scenes (pin, scrub, horizontal gallery)
 ├── assets/img/r/           AVIF / WebP in two widths each, served via <picture> + srcset
 └── assets/vendor/          GSAP, stored locally (no CDN dependency)
@@ -75,9 +75,10 @@ docs/
 | Only `transform` and `opacity` are animated | scrolling never triggers layout |
 | The POWER effect scales a vector overlay with the word cut out, instead of scaling clipped text | GPU-composited, no repaint per frame |
 | AVIF → WebP → JPEG via `<picture>`, explicit `width`/`height`, a 1 KB inline placeholder for the hero | small files, zero layout shift |
+| Phones get their own portrait crops of the two full-screen photos; the film poster is lazy | about half the image data on the first screen, same sharpness |
 | Fonts self-hosted, latin subset, three files, `font-display: swap` | no third-party request, text visible at once |
 
-Lighthouse (mobile, simulated slow 4G, local server without compression): **Performance 93 · Accessibility 96 · Best Practices 100 · SEO 100**, CLS 0, TBT 70 ms.
+Lighthouse (mobile, simulated slow 4G, local server with gzip like GitHub Pages): **Performance 99 · Accessibility 100 · Best Practices 100 · SEO 100**, LCP 2.1 s, CLS 0, TBT below 50 ms.
 
 ## 3. Film (`tools/video`)
 

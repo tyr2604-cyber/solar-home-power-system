@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1
+- Creator credited everywhere it matters: website, README, license, package metadata and the film (title and end card)
+- Link previews: absolute share image, canonical URL and structured data
+- Website: creator section with the skills list; layout fits small laptops; phone header, footer and end card fixed; German labels in the diagrams
+- Faster first screen: portrait photo crops for phones, lazy film poster (Lighthouse mobile 93 → 99, accessibility 96 → 100)
+
 ## 2.1.0
 - Charge strategy decided by the full grid-window length (fixes a switch to FAST mode at the end of long windows)
 - Discharge governor redesigned around a protected 72 h reserve with a smooth ramp

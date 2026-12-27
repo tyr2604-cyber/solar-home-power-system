@@ -6,15 +6,17 @@
 
 ### Stromausfallsichere Energie für eine Wohnung: Solar, Netz, ein selbst gebauter Lithium-Akku und ein Python-Gehirn, das vorausplant
 
+Entwickelt und gebaut von **[tyr2604-cyber](https://github.com/tyr2604-cyber)**
+
 [![CI](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-35%20%2B%2010%20Browser-2ea44f)
+![Tests](https://img.shields.io/badge/tests-35%20%2B%2014%20Browser-2ea44f)
 ![License](https://img.shields.io/badge/Lizenz-MIT-blue)
 ![Installs](https://img.shields.io/badge/installiert-3%20Haushalte-f5b82e)
 
 **[▶ Die Geschichte in 3 Minuten](https://tyr2604-cyber.github.io/solar-home-power-system/?lang=de#film)** · **[🌐 Projekt-Website](https://tyr2604-cyber.github.io/solar-home-power-system/?lang=de)** · **[📐 Hardware](docs/de/hardware.md)** · **[🧠 Software](docs/de/software.md)** · **[🛠 Bautagebuch](docs/de/build-log.md)**
 
-<img src="docs/assets/img/banner.jpg" alt="Solar-Heimkraftwerk: echte Fotos der Akkumodule, Pouchzellen, eines installierten Wechselrichters und der Module" width="900">
+<img src="docs/assets/img/banner.jpg" alt="Solar-Heimkraftwerk von tyr2604-cyber: Fotos der Solarmodule, der Akkuteile, des Kupferbands und eines installierten Wechselrichters" width="900">
 
 </div>
 
@@ -22,9 +24,8 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/assets/img/pack-layout.jpg" width="260" alt="Gen 1 parts laid out"><br><sub>Gen 1: Zellen, Isolierung, Nickel</sub> | <img src="docs/assets/img/copper-strip.jpg" width="260" alt="0.30 mm copper strip"><br><sub>0,30 mm Kupfer für die Strompfade</sub> | <img src="docs/assets/img/pouch-cells.jpg" width="260" alt="LG pouch cells"><br><sub>Gen 2: LG-Pouchzellen</sub> |
-| <img src="docs/assets/img/inverter-c.jpg" width="260" alt="Installed inverter"><br><sub>Installiert: saubere Wandmontage</sub> | <img src="docs/assets/img/inverter-b.jpg" width="260" alt="Inverter wired into the board"><br><sub>Installiert: am Verteiler angeschlossen</sub> | <img src="docs/assets/img/panels.jpg" width="260" alt="Solar panels"><br><sub>Solarmodule vor der Montage</sub> |
-
+| <img src="docs/assets/img/pack-layout.jpg" width="260" alt="Teile der Generation 1: Zellmodule, Isolierplatten, Nickel-Verbinder"><br><sub>Gen 1: Zellen, Isolierung, Nickel</sub> | <img src="docs/assets/img/modules-welded.jpg" width="260" alt="Vierzehn punktgeschweißte Akkumodule"><br><sub>Gen 1: 14 Module, punktgeschweißt</sub> | <img src="docs/assets/img/copper-strip.jpg" width="260" alt="0,30 mm Kupferband im Messschieber"><br><sub>0,30 mm Kupfer für die Strompfade</sub> |
+| <img src="docs/assets/img/pouch-cells.jpg" width="260" alt="LG-Pouchzellen in der Transportschale"><br><sub>Gen 2: LG-Pouchzellen</sub> | <img src="docs/assets/img/inverter-b.jpg" width="260" alt="Wechselrichter am Verteilerkasten"><br><sub>Installiert: am Verteiler angeschlossen</sub> | <img src="docs/assets/img/inverter-c.jpg" width="260" alt="Installierter Wechselrichter über dem Sicherungskasten"><br><sub>Installiert: saubere Wandmontage</sub> |
 
 ---
 
@@ -125,23 +126,23 @@ make check                                   # ruff, mypy --strict, pytest, ESLi
 ├── src/solar_ems/            typisiertes Energiemanagement-Paket (mypy --strict, py.typed)
 │   ├── models.py             Typen für Konfiguration, Zustand, Entscheidung
 │   ├── estimator.py          Lastglättung und Laufzeitprognose
-│   ├── charging.py           Ladeplaner nach Abschaltplan (BALANCED / FAST / thermal limits)
+│   ├── charging.py           Ladeplaner nach Abschaltplan (BALANCED / FAST / Temperaturgrenzen)
 │   ├── discharge.py          Entladebegrenzer mit geschützter 3-Tage-Reserve
 │   ├── schedule.py           Modell des Abschaltplans
 │   ├── controller.py         EnergyManager: eine Entscheidung pro Takt
 │   ├── simulator.py          Simulation von Akku, PV und Haushalt
 │   └── __main__.py           solar-ems CLI
-├── tests/                    pytest (35 tests, 98 %+ coverage)
+├── tests/                    pytest (35 Tests, 98 %+ Abdeckung)
 │   └── web/                  Playwright-Browsertests (Desktop + Mobil)
 ├── docs/                     GitHub-Pages-Website + Dokumentation
 │   ├── index.html            statische Scroll-Story-Website (ohne Build-Schritt)
 │   ├── assets/css/site.css   Cascade Layers, Design-Tokens
-│   ├── assets/js/            ES modules: main, i18n, ui/*, motion (lazy GSAP)
+│   ├── assets/js/            ES-Module: main, i18n, ui/*, motion (GSAP erst bei Bedarf)
 │   ├── architecture.md       Zusammenspiel der Teile, Performance-Budget
 │   ├── adr/                  Architektur-Entscheidungen (ADR)
 │   ├── en/  de/              Hardware, Software, Bautagebuch, Sicherheit
 │   └── video/                Storyboard (aus den Zeitdaten des Films erzeugt)
-├── tools/                    Diagramm-Generator, Film-Pipeline (TTS, Roboter, Renderer, Musik)
+├── tools/                    Diagramm-Generator, Vorschaubilder, Film-Pipeline (TTS, Roboter, Renderer, Musik)
 ├── Makefile                  make check = alles, was die CI prüft
 └── .github/workflows/ci.yml  Python 3.10–3.12 + Website-Job
 ```
@@ -160,8 +161,8 @@ make check                                   # ruff, mypy --strict, pytest, ESLi
 | | |
 |---|---|
 | **Python** | `mypy --strict` ohne Fehler · 35 Tests · 98 %+ Abdeckung (CI-Grenze 95 %) · ruff |
-| **Website** | ESLint · html-validate · 10 Playwright-Tests auf Desktop und Mobil |
-| **Performance** | Lighthouse mobil: 93 Performance · 96 Barrierefreiheit · 100 Best Practices · 100 SEO · CLS 0 |
+| **Website** | ESLint · html-validate · 14 Playwright-Tests auf Desktop und Mobil |
+| **Performance** | Lighthouse mobil: 99 Performance · 100 Barrierefreiheit · 100 Best Practices · 100 SEO · CLS 0 |
 | **Prozess** | CI bei jedem Push · Pre-commit-Hooks · `make check` · Entscheidungsprotokolle |
 
 ## Gezeigte Kompetenzen
@@ -174,4 +175,8 @@ Die Anlage wurde mehrfach gebaut und hat sich dabei weiterentwickelt. Die Werte 
 
 > ⚠️ Lithium-Akkus und Netzspannung können tödlich sein. Dieses Projekt dokumentiert eigene Ingenieursarbeit und ist keine Bauanleitung. Siehe [safety.md](docs/de/safety.md).
 
-<div align="center"><sub>MIT-Lizenz · Gebaut mit Lötkolben, Punktschweißgerät und Python</sub></div>
+## Autor
+
+**[tyr2604-cyber](https://github.com/tyr2604-cyber)** hat die Anlage entworfen, den Akku geschweißt, Wechselrichter und BMS-Platinen von Hand umgebaut und die Steuersoftware geschrieben.
+
+<div align="center"><sub>© 2026 <a href="https://github.com/tyr2604-cyber">tyr2604-cyber</a> · <a href="LICENSE">MIT-Lizenz</a> · Gebaut mit Lötkolben, Punktschweißgerät und Python</sub></div>

@@ -2,11 +2,19 @@
   "name": "solar-home-power-system-site",
   "private": true,
   "description": "Tooling for the GitHub Pages site in docs/ (the site itself has no build step).",
+  "author": "tyr2604-cyber (https://github.com/tyr2604-cyber)",
+  "license": "MIT",
+  "homepage": "https://tyr2604-cyber.github.io/solar-home-power-system/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tyr2604-cyber/solar-home-power-system.git"
+  },
   "type": "module",
   "scripts": {
     "serve": "python3 -m http.server 8765 --directory docs",
-    "lint": "eslint docs/assets/js tests/web && html-validate docs/index.html",
+    "lint": "eslint docs/assets/js tests/web tools/cards && html-validate docs/index.html",
     "test": "playwright test",
+    "cards": "node tools/cards/render.mjs",
     "check": "npm run lint && npm test"
   },
   "devDependencies": {
