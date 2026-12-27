@@ -21,7 +21,8 @@ web:                ## ESLint + html-validate + Playwright (desktop & mobile)
 charts:             ## regenerate the simulation charts used in the docs
 	python tools/make_charts.py
 
-cards:              ## regenerate the README banner and the link-preview image
+cards:              ## regenerate the README badges, the banner and the link-preview image
+	python tools/make_badges.py
 	npm run cards
 
 serve:              ## preview the website on http://localhost:8765

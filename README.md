@@ -9,10 +9,10 @@
 Created by **[tyr2604-cyber](https://github.com/tyr2604-cyber)**
 
 [![CI](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-35%20%2B%2014%20browser-2ea44f)
-![License](https://img.shields.io/badge/license-MIT-blue)
-![Installs](https://img.shields.io/badge/installed-3%20homes-f5b82e)
+[![Python 3.10 – 3.14](docs/assets/badges/python.svg)](pyproject.toml)
+[![35 unit tests + 14 browser tests](docs/assets/badges/tests.svg)](tests)
+[![MIT License](docs/assets/badges/license.svg)](LICENSE)
+[![Installed in 3 homes](docs/assets/badges/installed.svg)](docs/en/build-log.md)
 
 **[▶ Watch the 3-minute story](https://tyr2604-cyber.github.io/solar-home-power-system/#film)** · **[🌐 Project website](https://tyr2604-cyber.github.io/solar-home-power-system/)** · **[📐 Hardware](docs/en/hardware.md)** · **[🧠 Software](docs/en/software.md)** · **[🛠 Build log](docs/en/build-log.md)**
 
@@ -151,7 +151,7 @@ No grid, no sun, essential loads: 4.9 days
 │   ├── adr/                  architecture decision records
 │   ├── en/  de/              hardware, software, build log, safety
 │   └── video/                storyboard (generated from the film's timing data)
-├── tools/                    chart generator, share cards, film pipeline (TTS, robot, renderer, music)
+├── tools/                    charts, badges, share cards, film pipeline (TTS, robot, renderer, music)
 ├── Makefile                  make check = everything CI runs
 └── .github/workflows/ci.yml  Python 3.10–3.14 + website job
 ```

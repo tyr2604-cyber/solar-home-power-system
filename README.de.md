@@ -9,10 +9,10 @@
 Entwickelt und gebaut von **[tyr2604-cyber](https://github.com/tyr2604-cyber)**
 
 [![CI](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-35%20%2B%2014%20Browser-2ea44f)
-![License](https://img.shields.io/badge/Lizenz-MIT-blue)
-![Installs](https://img.shields.io/badge/installiert-3%20Haushalte-f5b82e)
+[![Python 3.10 – 3.14](docs/assets/badges/python.svg)](pyproject.toml)
+[![35 Unit-Tests + 14 Browsertests](docs/assets/badges/tests.de.svg)](tests)
+[![MIT-Lizenz](docs/assets/badges/license.de.svg)](LICENSE)
+[![In 3 Haushalten installiert](docs/assets/badges/installed.de.svg)](docs/de/build-log.md)
 
 **[▶ Die Geschichte in 3 Minuten](https://tyr2604-cyber.github.io/solar-home-power-system/?lang=de#film)** · **[🌐 Projekt-Website](https://tyr2604-cyber.github.io/solar-home-power-system/?lang=de)** · **[📐 Hardware](docs/de/hardware.md)** · **[🧠 Software](docs/de/software.md)** · **[🛠 Bautagebuch](docs/de/build-log.md)**
 
@@ -142,7 +142,7 @@ make check                                   # ruff, mypy --strict, pytest, ESLi
 │   ├── adr/                  Architektur-Entscheidungen (ADR)
 │   ├── en/  de/              Hardware, Software, Bautagebuch, Sicherheit
 │   └── video/                Storyboard (aus den Zeitdaten des Films erzeugt)
-├── tools/                    Diagramm-Generator, Vorschaubilder, Film-Pipeline (TTS, Roboter, Renderer, Musik)
+├── tools/                    Diagramme, Badges, Vorschaubilder, Film-Pipeline (TTS, Roboter, Renderer, Musik)
 ├── Makefile                  make check = alles, was die CI prüft
 └── .github/workflows/ci.yml  Python 3.10–3.14 + Website-Job
 ```
