@@ -63,5 +63,5 @@ Minutengenaues Modell von Akku, PV (sinusförmiger Tag, realistischer Abschlag),
 - `mypy --strict` ohne Fehler, das Paket liefert `py.typed` mit
 - 14 Playwright-Browsertests für die Website (Desktop + Mobil)
 - `ruff`-Lint (pyflakes, bugbear, pyupgrade, isort)
-- GitHub-Actions-CI unter Python 3.10, 3.11 und 3.12
+- GitHub-Actions-CI unter Python 3.10 bis 3.14
 - Typisierte Dataclasses, keine Laufzeitabhängigkeiten

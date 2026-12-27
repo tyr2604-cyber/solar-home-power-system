@@ -153,7 +153,7 @@ No grid, no sun, essential loads: 4.9 days
 │   └── video/                storyboard (generated from the film's timing data)
 ├── tools/                    chart generator, share cards, film pipeline (TTS, robot, renderer, music)
 ├── Makefile                  make check = everything CI runs
-└── .github/workflows/ci.yml  Python 3.10–3.12 + website job
+└── .github/workflows/ci.yml  Python 3.10–3.14 + website job
 ```
 
 ## Documentation

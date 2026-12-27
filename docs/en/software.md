@@ -63,5 +63,5 @@ Minute-by-minute model of the battery, PV (sine-shaped day, real-world derate), 
 - `mypy --strict` clean, the package ships `py.typed`
 - 14 Playwright browser tests for the website (desktop + mobile)
 - `ruff` lint (pyflakes, bugbear, pyupgrade, isort)
-- GitHub Actions CI on Python 3.10, 3.11 and 3.12
+- GitHub Actions CI on Python 3.10 to 3.14
 - Typed dataclasses, no runtime dependencies

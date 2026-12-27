@@ -144,7 +144,7 @@ make check                                   # ruff, mypy --strict, pytest, ESLi
 │   └── video/                Storyboard (aus den Zeitdaten des Films erzeugt)
 ├── tools/                    Diagramm-Generator, Vorschaubilder, Film-Pipeline (TTS, Roboter, Renderer, Musik)
 ├── Makefile                  make check = alles, was die CI prüft
-└── .github/workflows/ci.yml  Python 3.10–3.12 + Website-Job
+└── .github/workflows/ci.yml  Python 3.10–3.14 + Website-Job
 ```
 
 ## Dokumentation

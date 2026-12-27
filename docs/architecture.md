@@ -88,7 +88,7 @@ Lighthouse (mobile, simulated slow 4G, local server with gzip like GitHub Pages)
 
 | Job | Checks |
 |---|---|
-| Python 3.10 / 3.11 / 3.12 | ruff, `mypy --strict`, pytest with coverage ≥ 95 % (currently 98 %), CLI smoke test |
+| Python 3.10–3.14 | ruff, `mypy --strict`, pytest with coverage ≥ 95 % (currently 98 %), CLI smoke test |
 | Website | ESLint, html-validate, Playwright on desktop and mobile (no console errors, every image asset exists, language switch, accordion, reduced-motion path) |
 
 Decision records: [docs/adr](adr/).

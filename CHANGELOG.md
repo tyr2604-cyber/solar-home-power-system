@@ -4,6 +4,7 @@
 - Creator credited everywhere it matters: website, README, license, package metadata and the film (title and end card)
 - Link previews: absolute share image, canonical URL and structured data
 - Website: creator section with the skills list; layout fits small laptops; phone header, footer and end card fixed; German labels in the diagrams
+- CI on Python 3.10–3.14 with current GitHub Actions (Node 24)
 - Faster first screen: portrait photo crops for phones, lazy film poster (Lighthouse mobile 93 → 99, accessibility 96 → 100)
 
 ## 2.1.0
