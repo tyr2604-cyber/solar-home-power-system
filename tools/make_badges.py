@@ -11,10 +11,10 @@ BLUE, GREEN, TEAL, AMBER = "#3776ab", "#1f883d", "#0f7f8f", "#b45309"
 # file name -> (label, value, colour)
 BADGES = {
     "python": ("python", "3.10 – 3.14", BLUE),
-    "tests": ("tests", "35 + 14 browser", GREEN),
+    "tests": ("tests", "41 unit, 11 browser", GREEN),
     "license": ("license", "MIT", TEAL),
     "installed": ("installed", "3 homes", AMBER),
-    "tests.de": ("Tests", "35 + 14 Browser", GREEN),
+    "tests.de": ("Tests", "41 Unit, 11 Browser", GREEN),
     "license.de": ("Lizenz", "MIT", TEAL),
     "installed.de": ("installiert", "3 Haushalte", AMBER),
 }

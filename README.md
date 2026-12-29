@@ -1,194 +1,146 @@
 <div align="center">
 
-**English** · [Deutsch](README.de.md)
+**English** | [Deutsch](README.de.md)
 
-# ☀️ Home Solar Power Station
+<a href="https://tyr2604-cyber.github.io/solar-home-power-system/"><img src="docs/assets/img/banner.jpg" alt="Blackouts happen. Nobody notices. A lit living room in a dark city, powered by the home power station created by tyr2604-cyber. 3D render" width="900"></a>
 
-### Blackout-proof energy for an apartment: solar, grid, a hand-built lithium battery and a Python brain that plans ahead
+# Home Solar Power Station
 
-Created by **[tyr2604-cyber](https://github.com/tyr2604-cyber)**
+**A battery station that takes over in about 10 milliseconds and keeps an apartment running for up to five days.**<br>
+Designed, welded and programmed by [tyr2604-cyber](https://github.com/tyr2604-cyber). Running in three homes.
 
 [![CI](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr2604-cyber/solar-home-power-system/actions/workflows/ci.yml)
 [![Python 3.10 – 3.14](docs/assets/badges/python.svg)](pyproject.toml)
-[![35 unit tests + 14 browser tests](docs/assets/badges/tests.svg)](tests)
+[![Unit and browser tests](docs/assets/badges/tests.svg)](tests)
 [![MIT License](docs/assets/badges/license.svg)](LICENSE)
 [![Installed in 3 homes](docs/assets/badges/installed.svg)](docs/en/build-log.md)
 
-**[▶ Watch the 3-minute story](https://tyr2604-cyber.github.io/solar-home-power-system/#film)** · **[🌐 Project website](https://tyr2604-cyber.github.io/solar-home-power-system/)** · **[📐 Hardware](docs/en/hardware.md)** · **[🧠 Software](docs/en/software.md)** · **[🛠 Build log](docs/en/build-log.md)**
-
-<img src="docs/assets/img/banner.jpg" alt="Blackouts happen. Nobody notices. Home Solar Power Station, created by tyr2604-cyber: photos of the panels, the battery parts, the copper strip and an installed inverter" width="900">
+[**Open the website**](https://tyr2604-cyber.github.io/solar-home-power-system/) | [**Plan your own station**](https://tyr2604-cyber.github.io/solar-home-power-system/#planner) | [**Watch the film, 3 min**](https://tyr2604-cyber.github.io/solar-home-power-system/#film)
 
 </div>
 
-### Build photos
+## Why it exists
 
-| | | |
-|---|---|---|
-| <img src="docs/assets/img/pack-layout.jpg" width="260" alt="Generation 1 parts laid out: cell modules, insulation boards, nickel plates"><br><sub>Gen 1: cells, insulation, nickel</sub> | <img src="docs/assets/img/modules-welded.jpg" width="260" alt="Fourteen spot-welded battery modules"><br><sub>Gen 1: 14 modules, spot-welded</sub> | <img src="docs/assets/img/copper-strip.jpg" width="260" alt="0.30 mm copper strip under a caliper"><br><sub>0.30 mm copper for the current paths</sub> |
-| <img src="docs/assets/img/pouch-cells.jpg" width="260" alt="LG pouch cells in a transport tray"><br><sub>Gen 2: LG pouch cells</sub> | <img src="docs/assets/img/inverter-b.jpg" width="260" alt="Inverter wired into the distribution board"><br><sub>Installed: wired into the board</sub> | <img src="docs/assets/img/inverter-c.jpg" width="260" alt="Installed inverter above its breaker box"><br><sub>Installed: clean wall mount</sub> |
+The power went out on a schedule, several times a day. Sometimes the grid came back for **four hours**, sometimes for only **two**. The goal was simple: nobody at home should notice.
 
----
-
-## The problem
-
-Scheduled power cuts, several times a day. Sometimes the grid came back for **four hours**, sometimes for only **two**. Fridge, router, lights, laptop: everything died with it.
-
-**Goal:** an outage you don't notice. No flicker, no reboot, no counting hours.
-
-## The result
-
-| | |
+| Goal | Result |
 |---|---|
-| ⚡ **0 noticeable interruption** | the hybrid inverter switches to battery in about 10 ms with a clean sine wave |
-| 🔋 **up to 5 days** | of autonomy at normal essential load, with no charging at all |
-| 🏠 **3 installations** | my home, my grandmother's apartment, a family friend's home |
-| 🔧 **5 inverters** | reworked for custom voltage windows and sold to DIY builders |
-| 🧠 **Python EMS** | forecasts runtime, protects a 3-day reserve, plans charging around the outage schedule |
+| No interruption | The inverter switches to the battery in about **10 ms**, with a clean sine wave |
+| Three days in reserve | **72 hours** for the essential circuits stay protected, up to **5 days** at normal essential load without any charging |
+| Charge in any window | The program picks current, cooling and target from the **length of the grid window** |
+| Useful for others | Installed in **3 homes** (mine, my grandmother's, a family friend's) and **5 reworked inverters** sold to people who build their own stations |
+
+It is published for three groups: people who live with outages and want to **estimate** a station, builders who want to **see the decisions** behind one, and developers who want to **reuse the control logic**.
+
+## Inside the battery
+
+<div align="center">
+<img src="docs/assets/img/battery-exploded.webp" alt="The battery opens: lid, BMS, copper links, nickel plates, insulation boards, cells and cooling plate. 3D render" width="640">
+<br><sub>3D render, built in Blender from the photos below: <a href="tools/render">tools/render</a></sub>
+</div>
+
+| Layer | What it does |
+|---|---|
+| **BMS** | Watches all 14 cell groups. I desoldered its transistors (MOSFETs) by hand and fitted stronger ones: about 100 A became about **150 A** continuous |
+| **Copper and nickel** | 0.30 mm copper strip carries the current, nickel on top gives clean spot welds |
+| **Insulation boards** | Keep the metal away from the cell edges |
+| **Cells** | 14 groups in series, 51.8 V, about 10 kWh |
+| **Cooling** | Fans and a liquid loop, at full power only during fast charging |
+
+## The real station
+
+| | | | |
+|---|---|---|---|
+| <img src="docs/assets/img/pack-layout.jpg" width="210" alt="Cell modules in black holders, yellow insulation boards and nickel plates laid out"><br><sub>Generation 1, parts laid out</sub> | <img src="docs/assets/img/modules-welded.jpg" width="210" alt="Fourteen spot-welded modules"><br><sub>14 modules after spot welding</sub> | <img src="docs/assets/img/copper-strip.jpg" width="210" alt="Copper strip under a caliper showing 0.30 mm"><br><sub>0.30 mm copper strip</sub> | <img src="docs/assets/img/pouch-cells.jpg" width="210" alt="Two LG pouch cells in a tray"><br><sub>Generation 2, LG pouch cells</sub> |
+| <img src="docs/assets/img/inverter-c.jpg" width="210" alt="Inverter mounted above its breaker box"><br><sub>Finished installation</sub> | <img src="docs/assets/img/inverter-b.jpg" width="210" alt="Open hybrid inverter with its wiring"><br><sub>Wired into the board</sub> | <img src="docs/assets/img/inverter-a.jpg" width="210" alt="Inverter during commissioning"><br><sub>During commissioning</sub> | <img src="docs/assets/img/panels.jpg" width="210" alt="Stack of solar panels before mounting"><br><sub>Panels before mounting</sub> |
+
+These are my own photos. Everything generated by computer is marked "3D render".
+
+## Four problems, four decisions
+
+| Problem | What I did | Effect |
+|---|---|---|
+| Stock inverters reduce power from about 48 V, long before a 14S pack is empty | Reworked voltage sensing and thresholds to a **42 to 58.8 V** window | The BMS sets the limits, full power until almost empty |
+| The BMS overheated at high load | Replaced the stock MOSFETs with stronger parts | About **1.5 times** the continuous current, less heat |
+| The cylindrical pack was large and warm | Moved to **LG lithium-polymer pouch cells**, the technology family used in phones | High current for longer, cooler, much smaller box |
+| Two hours of grid are not enough for gentle charging | Wrote a schedule-aware charge planner | 4 h: moderate current to 100 %. 2 h: maximum current, **fans and liquid cooling at full power, stop at 80 %** |
+
+Cells were **spot welded**, never soldered. Connectors and power terminals were soldered with short, controlled heat, because an overheated lithium cell is how batteries fail. More in [safety.md](docs/en/safety.md).
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    PV["☀️ Solar PV<br/>~1.8 kWp"] --> INV
-    GRID["🔌 Grid<br/>scheduled windows"] --> INV
-    INV["⚡ Hybrid inverter<br/>5 kW · pure sine<br/>reworked voltage window"] --> HOME["🏠 Home"]
-    INV <--> BAT["🔋 Li-ion battery<br/>14S · ~10 kWh"]
-    BMS["🛡️ Smart BMS<br/>upgraded MOSFETs"] --- BAT
-    EMS["🧠 Python EMS"] -. reads / controls .-> INV
+    PV["Solar panels<br/>about 1.8 kWp"] --> INV
+    GRID["Grid<br/>scheduled windows"] --> INV
+    INV["Hybrid inverter<br/>5 kW, pure sine"] --> HOME["Home"]
+    INV <--> BAT["Battery 14S<br/>about 10 kWh"]
+    BMS["BMS<br/>upgraded MOSFETs"] --- BAT
+    EMS["Python program"] -. controls .-> INV
     EMS -. reads .-> BMS
 ```
 
-1. **Grid on:** the house runs from the grid, the battery charges, with a strategy chosen from the length of the grid window.
-2. **Grid off:** the inverter switches to the battery within milliseconds. The EMS watches consumption and guarantees a 3-day reserve for the essential circuits.
-3. **Daytime:** solar covers the load and tops the battery up, so stored energy is left for the night.
-
-## Engineering highlights
-
-<table>
-<tr><td width="50%" valign="top">
-
-### 🔧 Inverter rework
-Stock smart inverters start reducing power far above the real "empty" point of a Li-ion pack. The voltage sensing and cut-off thresholds were reworked, which moved the battery window down to **42–58.8 V**. Now the **BMS decides the limits**, and full power stays available almost to the end of the charge.
-
-</td><td width="50%" valign="top">
-
-### 🛡️ BMS upgrade
-The stock MOSFETs on the BMS boards were desoldered by hand and replaced with stronger parts: about **1.5× continuous current** (≈100 A → ≈150 A) at lower losses and lower temperature.
-
-</td></tr>
-<tr><td valign="top">
-
-### 🔋 Two battery generations
-**v1:** cylindrical Li-ion cells in holders, insulation boards, nickel bus plates, 14 spot-welded modules (photo above).
-**v2:** compact **LG lithium-polymer pouch cells**, the same family of technology as phone batteries. They deliver high current for longer, stay cooler and fit in a much smaller box.
-
-</td><td valign="top">
-
-### 🔥 Assembly without overheating
-**Spot welding** for every cell connection, **copper + nickel** on the high-current paths, and connectors and power terminals **soldered in short, controlled heat bursts**. The cell surface never got near a dangerous temperature.
-
-</td></tr>
-<tr><td valign="top">
-
-### 🧠 Runtime forecast and 3-day reserve
-The EMS smooths the load (EMA, τ ≈ 1 h), forecasts hours and days of runtime, and splits the battery into a **protected 72-hour reserve** and free energy. A kettle can't eat the reserve.
-
-</td><td valign="top">
-
-### 📅 Outage-aware charging
-**4 h grid window → BALANCED:** moderate current spread over the window, up to 100 %.
-**2 h window → FAST:** maximum current, **fans + liquid cooling at full power**, and a **stop at 80 %** to keep the cells cool.
-
-</td></tr>
-</table>
-
 <div align="center">
-<img src="docs/assets/img/chart-schedule.png" alt="Simulated state of charge over three days with 4 h and 2 h grid windows" width="860">
-<br><sub>Generated by the included simulator: <code>python tools/make_charts.py</code></sub>
+<img src="docs/assets/img/chart-schedule.png" alt="Simulated state of charge over three days with four-hour and two-hour grid windows" width="820">
+<br><sub>Simulated with this repository: <code>python tools/make_charts.py</code></sub>
 </div>
 
-## Quick start (software)
+## Use it
+
+**Without installing anything:** open the [planner](https://tyr2604-cyber.github.io/solar-home-power-system/#planner), set your load, battery and outage timetable, and share the link.
+
+**As a program:**
 
 ```bash
-git clone https://github.com/tyr2604-cyber/solar-home-power-system.git && cd solar-home-power-system
-pip install -e ".[dev]"        # or: make install  (also installs the website tooling)
+git clone https://github.com/tyr2604-cyber/solar-home-power-system.git
+cd solar-home-power-system
+pip install -e .
 
-solar-ems status --soc 0.65 --load 180       # runtime forecast
-solar-ems plan --soc 0.40 --window 2         # charge plan for a 2 h grid window
-solar-ems simulate --days 7 --csv week.csv   # a week of blackouts
-solar-ems autonomy                           # days on battery alone
-make check                                   # ruff, mypy --strict, pytest, ESLint, Playwright
+solar-ems status --soc 0.65 --load 180       # how long will the battery last?
+solar-ems plan --soc 0.40 --window 2         # how to charge in a two-hour window?
+solar-ems simulate --days 7 --csv week.csv   # a week with outages, minute by minute
+solar-ems autonomy                           # days on the battery alone
 ```
 
-```text
-$ solar-ems plan --soc 0.40 --window 2
-FAST: 100.0 A -> 80%, cooling MAX
-short grid window (2.0 h): fast charge to 80%
+**As a library:** [examples](examples) shows one control step. The package has no dependencies and never talks to hardware itself: your driver passes in a measurement and carries out the decision.
 
-$ solar-ems autonomy
-No grid, no sun, essential loads: 4.9 days
-```
+## What is in this repository
 
-## Repository structure
+| Path | Content |
+|---|---|
+| [`src/solar_ems`](src/solar_ems) | Python package: load smoothing, runtime forecast, 72-hour reserve, charge planner, simulator, command line |
+| [`tests`](tests) | Unit tests, a check that the browser planner gives the same results as Python, browser tests |
+| [`site`](site), [`docs`](docs) | Website source and the generated static pages in English and German |
+| [`tools`](tools) | Blender scenes, film pipeline, charts, badges |
 
-```text
-├── src/solar_ems/            typed energy-management package (mypy --strict, py.typed)
-│   ├── models.py             config / state / decision types
-│   ├── estimator.py          load smoothing and runtime forecast
-│   ├── charging.py           outage-aware charge planner (BALANCED / FAST / thermal limits)
-│   ├── discharge.py          discharge governor with the protected 3-day reserve
-│   ├── schedule.py           outage schedule model
-│   ├── controller.py         EnergyManager: one decision per tick
-│   ├── simulator.py          battery + PV + household simulation
-│   └── __main__.py           solar-ems CLI
-├── tests/                    pytest (35 tests, 98 %+ coverage)
-│   └── web/                  Playwright browser tests (desktop + mobile)
-├── docs/                     GitHub Pages site + documentation
-│   ├── index.html            static, scroll-driven site (no build step)
-│   ├── assets/css/site.css   cascade layers, design tokens
-│   ├── assets/js/            ES modules: main, i18n, ui/*, motion (lazy GSAP)
-│   ├── architecture.md       how the parts fit together, performance budget
-│   ├── adr/                  architecture decision records
-│   ├── en/  de/              hardware, software, build log, safety
-│   └── video/                storyboard (generated from the film's timing data)
-├── tools/                    charts, badges, share cards, film pipeline (TTS, robot, renderer, music)
-├── Makefile                  make check = everything CI runs
-└── .github/workflows/ci.yml  Python 3.10–3.14 + website job
-```
-
-## Documentation
-
-| | English | Deutsch |
+| Documentation | English | Deutsch |
 |---|---|---|
 | Hardware: inverter, BMS, batteries, cooling | [hardware.md](docs/en/hardware.md) | [hardware.md](docs/de/hardware.md) |
 | Software: algorithms and design | [software.md](docs/en/software.md) | [software.md](docs/de/software.md) |
-| Build log: every step, in order | [build-log.md](docs/en/build-log.md) | [build-log.md](docs/de/build-log.md) |
-| Safety: what can go wrong and how it's prevented | [safety.md](docs/en/safety.md) | [safety.md](docs/de/safety.md) |
-| Video storyboard (second by second) | [storyboard.md](docs/video/storyboard.md) | |
-| Architecture and performance budget | [architecture.md](docs/architecture.md) | |
-| Decision records (why, not just what) | [docs/adr](docs/adr/) | |
+| Build log, step by step | [build-log.md](docs/en/build-log.md) | [build-log.md](docs/de/build-log.md) |
+| Safety: risks and how they are prevented | [safety.md](docs/en/safety.md) | [safety.md](docs/de/safety.md) |
+| Architecture, decisions, film storyboard | [architecture.md](docs/architecture.md), [adr](docs/adr), [storyboard.md](docs/video/storyboard.md) | |
 
-## Engineering quality
+## Quality
 
-| | |
-|---|---|
-| **Python** | `mypy --strict` clean · 35 tests · 98 %+ branch-aware coverage (CI gate 95 %) · ruff |
-| **Website** | ESLint · html-validate · 14 Playwright tests on desktop and mobile |
-| **Performance** | Lighthouse mobile: 99 performance · 100 accessibility · 100 best practices · 100 SEO · CLS 0 |
-| **Process** | CI on every push · pre-commit hooks · `make check` · decision records |
+- **Python:** `mypy --strict`, ruff, coverage gate at 95 %, tested on Python 3.10 to 3.14
+- **Website:** no framework and no third-party requests. Lighthouse on mobile: 100 for performance, accessibility, best practices and SEO, about 90 KB for the first screen
+- **Browser tests** on desktop and phone: no console errors, no text outside the screen from 320 px up, readable without JavaScript
+- `make check` runs everything that CI runs
 
-## Skills demonstrated
+## Skills shown
 
-`Power electronics` · `Li-ion battery design` · `BMS integration` · `SMD rework and soldering` · `Spot welding` · `Thermal management` · `Python` · `Control algorithms` · `Simulation and testing` · `CI/CD` · `Technical documentation (EN/DE)` · `Working with real customers`
+Power electronics, lithium battery design, BMS integration, SMD rework and soldering, spot welding, thermal management, Python, control algorithms, simulation and testing, CI, web development, technical documentation in English and German, work for real users.
 
-## A note on the numbers
+## About the numbers
 
-The station was built several times and evolved along the way. The values in this repository (14S, ~10 kWh, 5 kW, ~1.8 kWp, ≈150 A) describe the **representative generation-2 configuration**. The charts are produced by the included simulator and are labelled as simulated. The control logic was rewritten as a clean, tested Python package for this repository.
+The station was built several times and kept evolving. The values here (14S, about 10 kWh, 5 kW, about 1.8 kWp, about 150 A) describe the **representative second-generation configuration**. Charts come from the included simulator and are labelled as simulated. The control logic was rewritten as a clean, tested package for this repository.
 
-> ⚠️ Lithium batteries and mains voltage can kill. This project is documentation of personal engineering work, not a building guide. See [safety.md](docs/en/safety.md).
+> [!WARNING]
+> Lithium batteries and mains voltage can kill. This is documentation of personal engineering work, not a building guide.
 
-## Author
+## Creator
 
-**[tyr2604-cyber](https://github.com/tyr2604-cyber)** designed the station, welded the battery, reworked the inverters and BMS boards by hand and wrote the control software.
+**[tyr2604-cyber](https://github.com/tyr2604-cyber)** designed the station, welded the battery, reworked the inverters and BMS boards by hand and wrote the software. Questions are welcome in the [issues](https://github.com/tyr2604-cyber/solar-home-power-system/issues).
 
-<div align="center"><sub>© 2026 <a href="https://github.com/tyr2604-cyber">tyr2604-cyber</a> · <a href="LICENSE">MIT License</a> · Made with a soldering iron, a spot welder and Python</sub></div>
+Code: [MIT License](LICENSE). Images and models: [credits](docs/assets/CREDITS.md).

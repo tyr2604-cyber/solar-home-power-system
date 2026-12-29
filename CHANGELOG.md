@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0
+- New website: a living room where you cut the grid yourself, the battery opening while you scroll, a planner that runs the station's formulas in the browser, separate pages for English and German
+- 3D scenes of the station, scripted in Blender from the build photos and labelled as renders
+- New picture for the film in the style of the website; narration and subtitles unchanged; a smaller AV1 file for slow connections
+- No animation library any more: CSS scroll-driven animations and View Transitions
+- New checks: planner results equal to Python, pages equal to their source, no text outside the screen from 320 px up
+- README rewritten around the goal, the decisions and how to use the project
+
 ## 2.1.1
 - Creator credited everywhere it matters: website, README, license, package metadata and the film (title and end card)
 - README badges are local SVG files, so they load without a third-party service
