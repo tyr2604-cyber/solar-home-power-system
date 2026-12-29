@@ -1,27 +1,27 @@
 # Video storyboard
 
-**"Home Solar Power Station: the 3-minute story"** · 1920×1080 · 30 fps · 3:21 · created by [tyr2604-cyber](https://github.com/tyr2604-cyber) · English narration · burned-in English subtitles (+ [SRT](../assets/video/subtitles.en.srt) / [VTT](../assets/video/subtitles.en.vtt))
+**"Home solar power station, the 3-minute story"**, 1920×1080, 30 fps, created by [tyr2604-cyber](https://github.com/tyr2604-cyber). English narration with burned-in English subtitles, also as [SRT](../assets/video/subtitles.en.srt) and [VTT](../assets/video/subtitles.en.vtt).
 
-The narrator is **Volt**, an original chrome engineer robot with amber glasses, a sun antenna and a battery gauge on its chest. It is drawn in code (`cairo`), and its LED mouth is driven by the loudness of the narration.
+The narrator is **Volt**, an original robot drawn in code. Its mouth follows the loudness of the voice.
 
-Rule for every scene: what is on screen is exactly what is being said, at the moment it is said. Real photos are used wherever one exists; only the BMS board and the charts are drawn. Times are in seconds; each scene fades in and out over 0.3 s.
+Rule for every scene: the picture shows what is being said, at the moment it is said. Photos are the real station. The room, the open battery, the BMS close-up and the pouch pack are computer-generated and labelled "3D render". Times are in seconds.
 
-## 01 · hook  `  0.00 –  10.67 s`
+## 1. A quiet evening (0.00 to 10.67 s)
 
-**Visual:** A house with all windows lit, "GRID ONLINE". At the cut the windows flicker and go dark, "GRID OUTAGE" in red, the screen dims. Then the light returns: "BATTERY · ~10 ms · NO FLICKER". Volt rises into frame from the bottom right.
+The living room, slowly moving towards the window. At "the lights die" the city outside flickers twice and goes dark. The lamp, router and laptop stay on: "Here, the light stays on". The camera moves back and shows the station.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 0.35 | 1.68 | Imagine the power goes out. |
 | 2.00 | 5.12 | The lights die, the fridge goes quiet, the router blinks off. |
 | 5.44 | 7.52 | Now imagine that nothing happens at all. |
 | 7.84 | 10.00 | That is the system I am about to show you. |
 
-## 02 · title  ` 10.67 –  21.65 s`
+## 2. Title (10.67 to 21.65 s)
 
-**Visual:** Volt slides in on the left and waves. Title "HOME SOLAR / POWER STATION" builds up. On "built from scratch" the credit appears: "Created by tyr2604-cyber". Four chips (Solar PV, Grid-tied, Custom Li-ion battery, Python EMS) pop in as each one is spoken. Tagline: designed · built · installed in 3 homes.
+Volt waves. "Home solar power station, created by tyr2604-cyber". Photos of the panels, the grid connection and the battery and a piece of the program appear as each one is named.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 11.02 | 11.78 | I'm Volt. |
 | 12.10 | 14.84 | And this is the story of a home solar power station, |
@@ -29,11 +29,11 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 | 16.34 | 18.20 | solar panels, a grid connection, |
 | 18.34 | 20.98 | a custom battery, and software that thinks ahead. |
 
-## 03 · problem  ` 21.63 –  35.22 s`
+## 3. The problem (21.63 to 35.22 s)
 
-**Visual:** Section 01. A 24-hour timeline: red outage track, green grid windows (4 h / 2 h) grow in one by one, a yellow cursor runs across the day. Goal card: "an outage you never notice".
+One day as a bar: light where the grid is on, dark where it is off. First the four-hour windows stand out, then the two-hour ones. Goal: nobody notices.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 21.98 | 23.88 | The problem was simple, and painful: |
 | 24.20 | 26.68 | scheduled blackouts, several times a day. |
@@ -41,11 +41,11 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 | 29.73 | 31.11 | Sometimes, for only two. |
 | 31.43 | 34.55 | The goal was to make outages impossible to notice. |
 
-## 04 · arch  ` 35.23 –  57.43 s`
+## 4. How it works (35.23 to 57.43 s)
 
-**Visual:** Section 02. Block diagram builds node by node in sync with the narration: Solar PV (~1.8 kWp), Grid, Hybrid inverter, Home, Li-ion battery, then Python EMS with dashed control lines. Energy dots flow along each link. Callout: grid drop → battery in ~10 ms.
+The camera travels through the room: panels (photo) and grid, inverter, battery, BMS, then the laptop with the Python controller. At "when the grid drops" the city goes dark: about 10 ms, then the sine wave draws itself.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 35.58 | 36.98 | Here is the architecture. |
 | 37.30 | 40.21 | Solar panels and the grid feed a hybrid inverter. |
@@ -56,11 +56,11 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 | 49.67 | 52.29 | the inverter switches to the battery in milliseconds, |
 | 52.43 | 56.76 | with a clean sine wave, so even sensitive electronics never notice. |
 
-## 05 · inverter  ` 57.43 –  75.20 s`
+## 5. Inverter rework (57.43 to 75.20 s)
 
-**Visual:** Section 03. Power-vs-voltage chart. Red line: stock inverter derating from 48 V. Green line: reworked inverter, full power to 42 V. Three bullets: re-tuned sensing, BMS owns the limits, no artificial power loss.
+Photo of a real inverter. The stock curve bends down from 48 V, the reworked curve stays at full power until 42 V. The area between them is the energy gained.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 57.78 | 60.46 | Off the shelf, smart inverters had one weakness: |
 | 60.78 | 63.05 | they cut power as the battery voltage fell. |
@@ -68,32 +68,32 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 | 66.67 | 70.57 | Now the battery management system sets the limits, not the inverter, |
 | 70.71 | 74.53 | and full power stays available almost until the battery is empty. |
 
-## 06 · bms  ` 75.20 –  85.86 s`
+## 6. BMS upgrade (75.20 to 85.86 s)
 
-**Visual:** Section 04. Drawn BMS PCB with MCU and a row of 8 MOSFETs. Each MOSFET lifts out and comes back amber (replaced). Bars: ≈100 A stock → ≈150 A upgraded. "cooler under load". (No photo of this board exists, so it is drawn.)
+A close look at the row of transistors. The current counts from 100 A to 150 A.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 75.55 | 77.54 | The BMS boards were upgraded too. |
 | 77.86 | 81.67 | Their stock MOSFETs were desoldered and replaced with stronger ones, |
 | 81.81 | 85.19 | so they carry a higher continuous current without overheating. |
 
-## 07 · v1  ` 85.87 –  95.94 s`
+## 7. Generation 1 (85.87 to 95.94 s)
 
-**Visual:** Section 05. Real photo: generation-1 parts laid out (cell modules in holders, yellow glass-epoxy boards, perforated nickel plates). Pulsing markers land on exactly those three objects as each is named. Bullet: 14 parallel groups → 14S, 42–58.8 V.
+Left: photo of the parts laid out. Right: the battery opens, and each layer is marked when it is named.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 86.22 | 88.18 | This is the first battery generation: |
 | 88.50 | 91.20 | cylindrical lithium ion cells in holders, |
 | 91.34 | 93.58 | insulation sheets, and nickel bus plates, |
 | 93.72 | 95.27 | all laid out before assembly. |
 
-## 08 · weld  ` 95.93 – 109.88 s`
+## 8. Welding and soldering (95.93 to 109.88 s)
 
-**Visual:** Section 06. Real photo of the 14 spot-welded modules with a slow zoom. On "copper and nickel" a second real photo slides in: 0.30 mm copper strip under a caliper. Bullets follow the narration; red card: cell surface kept well below 60 °C.
+Photos of the welded modules and the 0.30 mm copper strip. Labels follow the voice.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 96.28 | 98.49 | Every cell was joined by spot welding, |
 | 98.63 | 101.04 | with copper and nickel for the high current paths. |
@@ -101,11 +101,11 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 | 104.21 | 105.12 | controlled heat, |
 | 105.26 | 109.21 | because an overheated lithium cell is exactly how batteries fail. |
 
-## 09 · v2  `109.87 – 123.95 s`
+## 9. Generation 2 (109.87 to 123.95 s)
 
-**Visual:** Section 07. Left: drawn cylindrical cells (v1). Right: real photo of the flat pouch cells (v2) slides in on "LG lithium polymer pouch cells". Comparison bars v1 (grey) vs v2 (amber). Bullets appear with each phrase.
+The pouch pack, then the photo of the LG cells. Three advantages, each when it is spoken.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 110.22 | 112.43 | The second generation moved to compact |
 | 112.57 | 114.55 | LG lithium polymer pouch cells, |
@@ -114,11 +114,11 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 | 119.78 | 121.85 | and stay cooler than cylindrical cells, |
 | 121.99 | 123.28 | in a much smaller box. |
 
-## 10 · software  `123.97 – 140.76 s`
+## 10. The program (123.97 to 140.76 s)
 
-**Visual:** Section 08. Code editor types out EnergyManager.tick(). Night-time dashboard: state of charge ~78 % falling slowly, load ~86 W, solar 0 W, and a runtime computed live with the same formula as the Python code (≈2 d 20 h). Card: load spike → discharge capped, 3 days guaranteed.
+The real control step as code. Runtime comes from the same formula as in the package. A load spike is capped so that three days stay in reserve.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 124.32 | 127.69 | Then comes the brain: an energy manager written in Python. |
 | 128.01 | 131.33 | It tracks the state of charge, consumption, and solar input, |
@@ -126,11 +126,11 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 | 134.85 | 137.35 | When the load spikes, it limits the discharge, |
 | 137.49 | 140.09 | so the station can still run for at least three days. |
 
-## 11 · charging  `140.77 – 157.69 s`
+## 11. Charging by the timetable (140.77 to 157.69 s)
 
-**Visual:** Section 09. The simulated 3-day chart wipes in from the left. Cards: 4 h window → BALANCED (green), 2 h window → FAST (amber) with a spinning cooling fan icon.
+Two batteries fill: four hours of grid to 100 %, two hours to 80 % with the fan turning at full speed. Currents are calculated by the charge planner.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 141.12 | 143.04 | It also knows the outage schedule. |
 | 143.36 | 145.35 | If the grid returns for four hours, |
@@ -140,21 +140,21 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 | 152.81 | 153.77 | fast charging, |
 | 153.91 | 157.02 | and a stop at eighty percent to protect the cells from heat. |
 
-## 12 · solar  `157.70 – 165.17 s`
+## 12. Solar by day (157.70 to 165.17 s)
 
-**Visual:** Section 10. Rotating sun, the real photo of the panels, energy dots flow into a battery icon that fills from 45 % to 90 %.
+Photo of the panels, the battery fills up for the night.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 158.05 | 158.84 | During the day, |
 | 158.98 | 162.20 | the solar panels take the load off the battery and top it up, |
 | 162.34 | 164.50 | so the stored energy is saved for the night. |
 
-## 13 · results  `165.17 – 183.26 s`
+## 13. Results (165.17 to 183.26 s)
 
-**Visual:** Section 11. Stat cards count up as each is spoken: 5 days, 3 homes, 5 inverters. First the simulated autonomy chart (4.9 days at ~75 W); on "three homes" it is replaced by three real photos of installed inverters.
+5 days without charging, 3 homes with photos of the installations, 5 reworked inverters sold.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 165.52 | 169.46 | The result: up to five days of autonomy at normal consumption, |
 | 169.60 | 171.01 | with no charging at all. |
@@ -164,11 +164,11 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 | 178.63 | 180.59 | five reworked inverters were sold to |
 | 180.73 | 182.59 | people building their own stations. |
 
-## 14 · skills  `183.27 – 192.33 s`
+## 14. Skills (183.27 to 192.33 s)
 
-**Visual:** Section 12. Five skill chips slide in exactly as each skill is named. Volt stands on the right, looking at the list.
+Volt lists them, safety last and in orange.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 183.62 | 184.75 | Power electronics. |
 | 185.07 | 186.19 | Battery engineering. |
@@ -176,20 +176,17 @@ Rule for every scene: what is on screen is exactly what is being said, at the mo
 | 188.33 | 189.35 | Python software. |
 | 189.67 | 191.66 | And above all, designing for safety. |
 
-## 15 · outro  `192.33 – 201.19 s`
+## 15. End (192.33 to 201.19 s)
 
-**Visual:** Volt centred, waves on "Thanks for watching". Credit: "Created by tyr2604-cyber", then the repository address when the documentation is mentioned. Fade to black.
+The same room in a dark city, the lamp still on. Thanks, creator and the address of the repository.
 
-| from | to | narration / subtitle |
+| from | to | narration and subtitle |
 |---:|---:|---|
 | 192.68 | 193.89 | Blackouts still happen. |
 | 194.21 | 196.57 | In these homes, nobody notices anymore. |
 | 196.89 | 197.89 | Thanks for watching. |
 | 198.21 | 200.52 | The full documentation is on GitHub. |
 
-## Production pipeline
+## Production
 
-1. Script written per scene, split into subtitle-sized phrases
-2. Each phrase voiced separately (Kokoro TTS), so subtitle timings are exact
-3. Scenes rendered frame by frame with cairo (robot, diagrams, charts, real photos)
-4. Scenes concatenated; narration mixed with an upbeat 112 bpm track that ducks under the voice
+Every step is code: [tools/video](../../tools/video).

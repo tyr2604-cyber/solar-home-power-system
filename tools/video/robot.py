@@ -1,8 +1,14 @@
 """Volt - original chrome engineer robot, drawn with cairo.
 draw_robot(ctx, cx, cy, s, t, mouth, blink, gauge, arm) - (cx,cy) = neck base, s = scale (1.0 ~ 700px tall)
 """
+import json
 import math
+import os
+from pathlib import Path
+
 import cairocffi as cairo
+import numpy as np
+import soundfile as sf
 
 AMBER = (1.0, 0.76, 0.18)
 CYAN = (0.33, 0.9, 1.0)
@@ -208,13 +214,40 @@ def draw_robot(c, cx, cy, s=1.0, t=0.0, mouth=0.0, blink=0.0, gauge=0.8,
     c.restore()
 
 
-def render_png(path, w=900, h=1100, **kw):
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
-    c = cairo.Context(surf)
-    draw_robot(c, w / 2, h * .40, w / 900, **kw)
-    surf.write_to_png(path)
+def envelope(path, frames, fps=30):
+    """Loudness of the narration per video frame, 0…1. It moves the mouth."""
+    audio, rate = sf.read(path)
+    hop = rate / fps
+    out = np.zeros(frames)
+    for i in range(frames):
+        part = audio[int(i * hop):int((i + 1) * hop)]
+        out[i] = np.sqrt(np.mean(part ** 2)) if len(part) else 0
+    out = np.clip(out / (np.percentile(out[out > 0], 90) + 1e-9), 0, 1)
+    return np.convolve(out, np.ones(3) / 3, 'same')
+
+
+def smooth(t, a, b):
+    k = min(max((t - a) / (b - a), 0), 1)
+    return k * k * (3 - 2 * k)
+
+
+def render_scene(build, name, duration, w=850, h=930):
+    """Transparent PNG per frame: BUILD/robot/<scene>/0000.png"""
+    frames = round(duration * 30)
+    mouth = envelope(build / 'audio' / f'c_{name}.wav', frames)
+    folder = build / 'robot' / name
+    folder.mkdir(parents=True, exist_ok=True)
+    for i in range(frames):
+        t = i / 30
+        surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+        wave = smooth(t, .6, 1.4) * (1 - smooth(t, 5.5, 6.5)) if name == 'title' else 0
+        draw_robot(cairo.Context(surface), w / 2, h * .42, .86, t, float(mouth[i]),
+                   blink=1.0 if t % 3.4 > 3.28 else 0.0, gauge=.95, arm=wave, look=.5 if name == 'title' else -.6)
+        surface.write_to_png(str(folder / f'{i:04d}.png'))
 
 
 if __name__ == '__main__':
-    import sys
-    render_png(sys.argv[1] if len(sys.argv) > 1 else 'robot.png', t=0.3, mouth=0.6, arm=0.0)
+    BUILD = Path(os.environ.get('VIDEO_BUILD', Path(__file__).resolve().parents[2] / 'build'))
+    for scene in json.loads((BUILD / 'timing.json').read_text()):
+        if scene['name'] in ('title', 'skills'):
+            render_scene(BUILD, scene['name'], scene['dur'])

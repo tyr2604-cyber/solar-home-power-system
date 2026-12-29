@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Film stage, 1920 × 1080</title>
+<style>
+@font-face{font-family:Archivo;src:url(/docs/assets/fonts/archivo.woff2) format("woff2");font-weight:400 700;font-stretch:100% 125%}
+:root{--nickel:#e8ebec;--ink:#14181b;--ink-2:#495359;--hv:#ff6a00;--charge:#16813f;--oak:#2b2018}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:var(--nickel);color:var(--ink);font:400 40px/1.35 Archivo}
+h1,h2{font-stretch:120%;font-weight:640;letter-spacing:-.022em;line-height:1.05}
+h1{font-size:128px} h2{font-size:92px}
+b{font-weight:640}
+#scene>*{position:absolute}
+.full{inset:0;width:1920px;height:1080px;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.cam img{position:absolute;display:block}
+.cam>img:first-child{inset:0;width:100%;height:100%;object-fit:cover}
+.ph{overflow:hidden;border-radius:10px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.on-dark{color:#fff;text-shadow:0 2px 26px rgb(20 10 0/.45)}
+.shade{inset:0;background:linear-gradient(rgb(43 32 24/.6),rgb(43 32 24/0) 55%)}
+.chip{background:var(--ink);color:#fff;border-radius:10px;padding:14px 26px;font-weight:600;font-size:38px;white-space:nowrap}
+.chip--hv{background:var(--hv);color:var(--ink)} .chip--ok{background:var(--charge)}
+.pin{width:26px;height:26px;border-radius:50%;background:var(--hv);border:5px solid #fff;box-shadow:0 0 0 3px var(--hv)}
+.tag{right:40px;top:36px;font-size:26px;background:rgb(20 24 27/.62);color:#fff;border-radius:6px;padding:7px 15px;z-index:5}
+.big{font-stretch:125%;font-weight:640;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums}
+.term{background:var(--ink);color:#e8ebec;border-radius:12px;padding:38px 44px;font:400 30px/1.62 "JetBrains Mono","DejaVu Sans Mono",monospace;white-space:pre}
+.term i{font-style:normal;color:#ff9a4d}.term u{text-decoration:none;color:#8fd0a5}
+.cell{border:9px solid var(--ink);border-radius:22px;padding:9px}.cell>i{display:block;height:100%;border-radius:8px;width:0}
+#caption{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);z-index:9;background:rgb(20 24 27/.86);color:#fff;font-weight:560;font-size:42px;line-height:1.2;padding:15px 30px 17px;border-radius:10px;white-space:nowrap}
+#fade{position:absolute;inset:0;background:var(--nickel);z-index:8;pointer-events:none}
+</style>
+</head>
+<body><div id="scene"></div><div id="fade"></div><div id="caption"></div><script type="module" src="film.js"></script></body>
+</html>
