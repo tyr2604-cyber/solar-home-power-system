@@ -1,4 +1,4 @@
-.PHONY: install check test lint typecheck web charts cards serve
+.PHONY: install check test lint typecheck web charts cards site serve
 
 install:            ## Python package + dev tools, and the website tooling
 	pip install -e ".[dev]"
@@ -20,6 +20,10 @@ web:                ## ESLint + html-validate + Playwright (desktop & mobile)
 
 charts:             ## regenerate the simulation charts used in the docs
 	python tools/make_charts.py
+
+site:               ## rebuild docs/index.html and docs/de/index.html from site/
+	python tools/site_golden.py
+	npm run build
 
 cards:              ## regenerate the README badges, the banner and the link-preview image
 	python tools/make_badges.py

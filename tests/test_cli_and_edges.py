@@ -1,6 +1,9 @@
 """CLI, estimator edge cases and controller branches not covered by the physics tests."""
 import csv
+import json
 import math
+import runpy
+from pathlib import Path
 
 import pytest
 
@@ -78,3 +81,10 @@ def test_simulation_is_deterministic():
     sched = OutageSchedule.repeating([(0, 4)], days=1)
     a, b = simulate(sched, 24, seed=1), simulate(sched, 24, seed=1)
     assert a.soc == b.soc
+
+
+def test_golden_file_for_the_browser_planner_is_current():
+    root = Path(__file__).resolve().parent.parent
+    golden = runpy.run_path(str(root / "tools" / "site_golden.py"))["golden"]
+    committed = json.loads((root / "tests" / "web" / "ems-golden.json").read_text())
+    assert committed == json.loads(json.dumps(golden()))

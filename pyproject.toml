@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "solar-ems"
-version = "2.1.1"
+version = "2.2.0"
 description = "Energy management for a DIY home solar power station with battery backup and outage-aware charging"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -54,3 +54,7 @@ extend-exclude = ["tools/video"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
 ignore = ["E702"]
+
+[tool.ruff.lint.per-file-ignores]
+"tools/render/*" = ["E501"]  # geometry tables read better in one line
+"tools/site_*.py" = ["E501"]

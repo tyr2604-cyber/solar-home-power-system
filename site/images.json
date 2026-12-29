@@ -1,0 +1,112 @@
+{
+ "room": {
+  "width": 1920,
+  "height": 1080,
+  "widths": [
+   1100,
+   1920
+  ],
+  "color": "#887159",
+  "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBYdg2aJw2/p9agAAP6dzNS82GeCF0KS14gacIom1SP4WkIlYdlqccj/biC+Gu+fZ+YYEQ1u0OX3mHAsBToetbOnaPdIUvGyG8Us/yCeO0AA"
+ },
+ "room-portrait": {
+  "width": 1000,
+  "height": 1900,
+  "widths": [
+   600,
+   1000
+  ],
+  "color": "#7e664d",
+  "lqip": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBgCdASoYAC4APu1wrFMppiOipWmZMB2JZQDDqYyCdJkv+hLoBXBDbtorVGiMZdlHivDKnr8w2/CwAP7w0T616LCz1+jX1Dp6NRiBmtJcZOlUIFrZmV8p6MebEDPM96Jlwu3TO7jmTj1q/N3Y9xFZQqFFvZ0U2qUk79eqaf6PQ82BtjQjtpspnXB+TxNb+gKA+vKKY+mikOz2tNNPUybogTWMhABm86vQdfBqfauOxQnokTUHC31sJmuXkAAA"
+ },
+ "bms": {
+  "width": 1500,
+  "height": 1125,
+  "widths": [
+   700,
+   1300
+  ],
+  "color": "#7f8989"
+ },
+ "pouch": {
+  "width": 1400,
+  "height": 1050,
+  "widths": [
+   700,
+   1300
+  ],
+  "color": "#b0b0b1"
+ },
+ "pack-layout": {
+  "width": 957,
+  "height": 969,
+  "widths": [
+   480,
+   957
+  ],
+  "color": "#84765f"
+ },
+ "modules-welded": {
+  "width": 956,
+  "height": 1038,
+  "widths": [
+   480,
+   956
+  ],
+  "color": "#43413b"
+ },
+ "copper-strip": {
+  "width": 795,
+  "height": 802,
+  "widths": [
+   480,
+   795
+  ],
+  "color": "#b39c7e"
+ },
+ "pouch-cells": {
+  "width": 670,
+  "height": 860,
+  "widths": [
+   480,
+   670
+  ],
+  "color": "#737370"
+ },
+ "inverter-a": {
+  "width": 800,
+  "height": 1570,
+  "widths": [
+   480,
+   800
+  ],
+  "color": "#737675"
+ },
+ "inverter-b": {
+  "width": 1043,
+  "height": 1600,
+  "widths": [
+   480,
+   1043
+  ],
+  "color": "#5b5b57"
+ },
+ "inverter-c": {
+  "width": 520,
+  "height": 840,
+  "widths": [
+   480,
+   520
+  ],
+  "color": "#959384"
+ },
+ "panels": {
+  "width": 1161,
+  "height": 721,
+  "widths": [
+   480,
+   1100
+  ],
+  "color": "#5f6360"
+ }
+}

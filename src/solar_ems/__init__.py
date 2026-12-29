@@ -6,7 +6,7 @@ from .estimator import LoadEstimator, format_runtime, runtime_hours, usable_ener
 from .models import BatteryConfig, ChargeMode, CoolingLevel, Decision, GridState, InverterConfig, SystemState
 from .schedule import OutageSchedule, Window
 
-__version__ = "2.1.1"
+__version__ = "2.2.0"
 __author__ = "tyr2604-cyber"
 
 __all__ = [

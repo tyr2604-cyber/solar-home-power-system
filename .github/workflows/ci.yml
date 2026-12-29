@@ -46,6 +46,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Pages match their template
+        run: node site/build.mjs --check
       - run: npm run lint
       - run: npx playwright install --with-deps chromium
       - run: npm test

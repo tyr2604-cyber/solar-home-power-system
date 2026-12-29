@@ -2,7 +2,7 @@ import js from "@eslint/js";
 import globals from "globals";
 
 export default [
-  { ignores: ["docs/assets/vendor/**", "node_modules/**"] },
+  { ignores: ["node_modules/**"] },
   js.configs.recommended,
   {
     files: ["docs/assets/js/**/*.js"],
@@ -15,7 +15,7 @@ export default [
     },
   },
   {
-    files: ["tests/web/**/*.js", "tools/cards/**/*.mjs", "playwright.config.js"],
+    files: ["site/**/*.mjs", "tests/web/**/*.js", "tools/**/*.{js,mjs}", "playwright.config.js"],
     languageOptions: { ecmaVersion: 2023, sourceType: "module", globals: { ...globals.node, ...globals.browser } },
   },
 ];

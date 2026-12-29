@@ -1,0 +1,506 @@
+{
+ "runtime": [
+  {
+   "soc": 0.05,
+   "load": 60,
+   "hours": 0.0
+  },
+  {
+   "soc": 0.05,
+   "load": 182,
+   "hours": 0.0
+  },
+  {
+   "soc": 0.05,
+   "load": 900,
+   "hours": 0.0
+  },
+  {
+   "soc": 0.08,
+   "load": 60,
+   "hours": 0.0
+  },
+  {
+   "soc": 0.08,
+   "load": 182,
+   "hours": 0.0
+  },
+  {
+   "soc": 0.08,
+   "load": 900,
+   "hours": 0.0
+  },
+  {
+   "soc": 0.3,
+   "load": 60,
+   "hours": 35.3276
+  },
+  {
+   "soc": 0.3,
+   "load": 182,
+   "hours": 11.646461538461539
+  },
+  {
+   "soc": 0.3,
+   "load": 900,
+   "hours": 2.355173333333333
+  },
+  {
+   "soc": 0.5,
+   "load": 60,
+   "hours": 67.4436
+  },
+  {
+   "soc": 0.5,
+   "load": 182,
+   "hours": 22.234153846153845
+  },
+  {
+   "soc": 0.5,
+   "load": 900,
+   "hours": 4.49624
+  },
+  {
+   "soc": 0.62,
+   "load": 60,
+   "hours": 86.7132
+  },
+  {
+   "soc": 0.62,
+   "load": 182,
+   "hours": 28.58676923076923
+  },
+  {
+   "soc": 0.62,
+   "load": 900,
+   "hours": 5.780880000000001
+  },
+  {
+   "soc": 0.8,
+   "load": 60,
+   "hours": 115.61760000000002
+  },
+  {
+   "soc": 0.8,
+   "load": 182,
+   "hours": 38.11569230769231
+  },
+  {
+   "soc": 0.8,
+   "load": 900,
+   "hours": 7.707840000000002
+  },
+  {
+   "soc": 0.95,
+   "load": 60,
+   "hours": 139.70460000000003
+  },
+  {
+   "soc": 0.95,
+   "load": 182,
+   "hours": 46.05646153846155
+  },
+  {
+   "soc": 0.95,
+   "load": 900,
+   "hours": 9.313640000000001
+  },
+  {
+   "soc": 1.0,
+   "load": 60,
+   "hours": 147.73360000000002
+  },
+  {
+   "soc": 1.0,
+   "load": 182,
+   "hours": 48.70338461538462
+  },
+  {
+   "soc": 1.0,
+   "load": 900,
+   "hours": 9.848906666666668
+  }
+ ],
+ "plan": [
+  {
+   "soc": 0.05,
+   "window": 1.0,
+   "mode": "fast",
+   "currentA": 100.0,
+   "target": 0.8,
+   "cooling": "max"
+  },
+  {
+   "soc": 0.05,
+   "window": 2.0,
+   "mode": "fast",
+   "currentA": 100.0,
+   "target": 0.8,
+   "cooling": "max"
+  },
+  {
+   "soc": 0.05,
+   "window": 2.5,
+   "mode": "balanced",
+   "currentA": 60.0,
+   "target": 1.0,
+   "cooling": "fans"
+  },
+  {
+   "soc": 0.05,
+   "window": 4.0,
+   "mode": "balanced",
+   "currentA": 55.9,
+   "target": 1.0,
+   "cooling": "fans"
+  },
+  {
+   "soc": 0.05,
+   "window": 8.0,
+   "mode": "balanced",
+   "currentA": 27.9,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.08,
+   "window": 1.0,
+   "mode": "fast",
+   "currentA": 100.0,
+   "target": 0.8,
+   "cooling": "max"
+  },
+  {
+   "soc": 0.08,
+   "window": 2.0,
+   "mode": "fast",
+   "currentA": 100.0,
+   "target": 0.8,
+   "cooling": "max"
+  },
+  {
+   "soc": 0.08,
+   "window": 2.5,
+   "mode": "balanced",
+   "currentA": 60.0,
+   "target": 1.0,
+   "cooling": "fans"
+  },
+  {
+   "soc": 0.08,
+   "window": 4.0,
+   "mode": "balanced",
+   "currentA": 54.1,
+   "target": 1.0,
+   "cooling": "fans"
+  },
+  {
+   "soc": 0.08,
+   "window": 8.0,
+   "mode": "balanced",
+   "currentA": 27.1,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.3,
+   "window": 1.0,
+   "mode": "fast",
+   "currentA": 100.0,
+   "target": 0.8,
+   "cooling": "max"
+  },
+  {
+   "soc": 0.3,
+   "window": 2.0,
+   "mode": "fast",
+   "currentA": 100.0,
+   "target": 0.8,
+   "cooling": "max"
+  },
+  {
+   "soc": 0.3,
+   "window": 2.5,
+   "mode": "balanced",
+   "currentA": 60.0,
+   "target": 1.0,
+   "cooling": "fans"
+  },
+  {
+   "soc": 0.3,
+   "window": 4.0,
+   "mode": "balanced",
+   "currentA": 41.2,
+   "target": 1.0,
+   "cooling": "fans"
+  },
+  {
+   "soc": 0.3,
+   "window": 8.0,
+   "mode": "balanced",
+   "currentA": 20.6,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.5,
+   "window": 1.0,
+   "mode": "fast",
+   "currentA": 100.0,
+   "target": 0.8,
+   "cooling": "max"
+  },
+  {
+   "soc": 0.5,
+   "window": 2.0,
+   "mode": "fast",
+   "currentA": 100.0,
+   "target": 0.8,
+   "cooling": "max"
+  },
+  {
+   "soc": 0.5,
+   "window": 2.5,
+   "mode": "balanced",
+   "currentA": 47.1,
+   "target": 1.0,
+   "cooling": "fans"
+  },
+  {
+   "soc": 0.5,
+   "window": 4.0,
+   "mode": "balanced",
+   "currentA": 29.4,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.5,
+   "window": 8.0,
+   "mode": "balanced",
+   "currentA": 14.7,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.62,
+   "window": 1.0,
+   "mode": "fast",
+   "currentA": 100.0,
+   "target": 0.8,
+   "cooling": "max"
+  },
+  {
+   "soc": 0.62,
+   "window": 2.0,
+   "mode": "fast",
+   "currentA": 100.0,
+   "target": 0.8,
+   "cooling": "max"
+  },
+  {
+   "soc": 0.62,
+   "window": 2.5,
+   "mode": "balanced",
+   "currentA": 35.8,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.62,
+   "window": 4.0,
+   "mode": "balanced",
+   "currentA": 22.4,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.62,
+   "window": 8.0,
+   "mode": "balanced",
+   "currentA": 11.2,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.8,
+   "window": 1.0,
+   "mode": "idle",
+   "currentA": 0.0,
+   "target": 0.8,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.8,
+   "window": 2.0,
+   "mode": "idle",
+   "currentA": 0.0,
+   "target": 0.8,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.8,
+   "window": 2.5,
+   "mode": "balanced",
+   "currentA": 18.8,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.8,
+   "window": 4.0,
+   "mode": "balanced",
+   "currentA": 11.8,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.8,
+   "window": 8.0,
+   "mode": "balanced",
+   "currentA": 10.0,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.95,
+   "window": 1.0,
+   "mode": "idle",
+   "currentA": 0.0,
+   "target": 0.8,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.95,
+   "window": 2.0,
+   "mode": "idle",
+   "currentA": 0.0,
+   "target": 0.8,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.95,
+   "window": 2.5,
+   "mode": "balanced",
+   "currentA": 10.0,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.95,
+   "window": 4.0,
+   "mode": "balanced",
+   "currentA": 10.0,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 0.95,
+   "window": 8.0,
+   "mode": "balanced",
+   "currentA": 10.0,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 1.0,
+   "window": 1.0,
+   "mode": "idle",
+   "currentA": 0.0,
+   "target": 0.8,
+   "cooling": "passive"
+  },
+  {
+   "soc": 1.0,
+   "window": 2.0,
+   "mode": "idle",
+   "currentA": 0.0,
+   "target": 0.8,
+   "cooling": "passive"
+  },
+  {
+   "soc": 1.0,
+   "window": 2.5,
+   "mode": "idle",
+   "currentA": 0.0,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 1.0,
+   "window": 4.0,
+   "mode": "idle",
+   "currentA": 0.0,
+   "target": 1.0,
+   "cooling": "passive"
+  },
+  {
+   "soc": 1.0,
+   "window": 8.0,
+   "mode": "idle",
+   "currentA": 0.0,
+   "target": 1.0,
+   "cooling": "passive"
+  }
+ ],
+ "limit": [
+  {
+   "soc": 0.05,
+   "watts": 300.0
+  },
+  {
+   "soc": 0.08,
+   "watts": 300.0
+  },
+  {
+   "soc": 0.3,
+   "watts": 300.0
+  },
+  {
+   "soc": 0.5,
+   "watts": 300.0
+  },
+  {
+   "soc": 0.62,
+   "watts": 300.0
+  },
+  {
+   "soc": 0.8,
+   "watts": 4919.705806451626
+  },
+  {
+   "soc": 0.95,
+   "watts": 5000.0
+  },
+  {
+   "soc": 1.0,
+   "watts": 5000.0
+  }
+ ],
+ "pv": [
+  {
+   "hour": 0,
+   "watts": 0.0
+  },
+  {
+   "hour": 7,
+   "watts": 0.0
+  },
+  {
+   "hour": 8.5,
+   "watts": 515.8498236448658
+  },
+  {
+   "hour": 12,
+   "watts": 1440.0
+  },
+  {
+   "hour": 16,
+   "watts": 312.85245363594026
+  },
+  {
+   "hour": 20,
+   "watts": 0.0
+  }
+ ]
+}

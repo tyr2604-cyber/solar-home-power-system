@@ -1,35 +1,22 @@
-/**
- * Entry point. Order matters for speed:
- *   1. content is already in the HTML (English) → visible immediately
- *   2. light UI modules (nav, reveals, interactions) run right away
- *   3. the animation engine is fetched only after the page has loaded and the browser is idle,
- *      and never for reduced-motion or data-saver users
- */
-import { initialLang, setLang, bindSwitch } from "./i18n.js";
-import { initNav } from "./ui/nav.js";
-import { observeReveals } from "./ui/reveal.js";
-import { initRows, initFilm, initLangLinks } from "./ui/interactions.js";
+/** Entry point: the page works without any of this. Each feature loads only when its section comes near. */
+import { initBar } from "./ui/bar.js";
+import { initHero } from "./ui/hero.js";
+import { initGallery } from "./ui/gallery.js";
+import { initFilm } from "./ui/film.js";
 
-const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const conn = navigator.connection;
-const saveData = Boolean(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "")));
-
-async function boot() {
-  bindSwitch();
-  initNav();
-  initRows();
-  initFilm();
-  initLangLinks();
-  await setLang(initialLang());
-  observeReveals();
-  document.addEventListener("langchange", () => observeReveals());
-
-  const disableMotion = () => document.documentElement.classList.add("no-motion");
-  if (prefersReducedMotion || saveData) return disableMotion();
-  const start = () => import("./motion.js").then((m) => m.loadMotion()).catch((err) => { disableMotion(); console.warn("motion disabled:", err); });
-  const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
-  if (document.readyState === "complete") idle(start, { timeout: 1500 });
-  else addEventListener("load", () => idle(start, { timeout: 1500 }), { once: true });
+/** Runs `load` once, when the element is within `margin` of the viewport. */
+function near(id, margin, load) {
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    load().catch((err) => console.warn(`${id}:`, err));
+  }, { rootMargin: margin });
+  io.observe(document.getElementById(id));
 }
 
-boot();
+initBar();
+initHero();
+initGallery();
+initFilm();
+near("inside", "120% 0px", () => import("./ui/pack.js").then((m) => m.initPack()));
+near("planner", "80% 0px", () => import("./ui/planner.js").then((m) => m.initPlanner()));

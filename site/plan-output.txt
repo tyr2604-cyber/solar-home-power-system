@@ -1,0 +1,2 @@
+FAST: 100.0 A -> 80%, cooling MAX
+short grid window (2.0 h): fast charge to 80%

@@ -12,10 +12,11 @@
   "type": "module",
   "scripts": {
     "serve": "python3 -m http.server 8765 --directory docs",
-    "lint": "eslint docs/assets/js tests/web tools/cards && html-validate docs/index.html",
-    "test": "playwright test",
+    "lint": "eslint site docs/assets/js tests/web tools && html-validate docs/index.html docs/de/index.html",
+    "test": "node --test tests/web/ems.test.js && playwright test",
     "cards": "node tools/cards/render.mjs",
-    "check": "npm run lint && npm test"
+    "check": "node site/build.mjs --check && npm run lint && npm test",
+    "build": "node site/build.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
