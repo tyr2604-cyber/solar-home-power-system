@@ -113,7 +113,9 @@ solar-ems autonomy                           # days on the battery alone
 | [`site`](site), [`docs`](docs) | Website source and the generated static pages in English and German |
 | [`tools`](tools) | Blender scenes, film pipeline, charts, badges |
 
-| Documentation | English | Deutsch |
+## Documentation
+
+| | English | Deutsch |
 |---|---|---|
 | Hardware: inverter, BMS, batteries, cooling | [hardware.md](docs/en/hardware.md) | [hardware.md](docs/de/hardware.md) |
 | Software: algorithms and design | [software.md](docs/en/software.md) | [software.md](docs/de/software.md) |
